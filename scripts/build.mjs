@@ -96,34 +96,6 @@ await cp('public',out,{recursive:true});
 await cp('content/assets',`${out}/assets`,{recursive:true});
 await writeFile(`${out}/.nojekyll`,'');
 
-function personalNotes(note) {
-  const lang = note.lang;
-  return `<section class="personal-notes" id="personal-notes" data-personal-notes="${esc(note.slug)}" aria-labelledby="personal-notes-title" hidden>
-    <header><div><h2 id="personal-notes-title">${t(lang,'ไฮไลต์และโน้ตของฉัน','My highlights and notes')}</h2>
-    <p>${t(lang,'เลือกข้อความในบทเพื่อไฮไลต์หรือจดโน้ต · บันทึกในเบราว์เซอร์นี้','Select text to highlight it or attach a note · Saved in this browser')}</p></div>
-    <button type="button" data-new-note>${t(lang,'จดโน้ต','Add note')}</button></header>
-    <p data-empty-notes>${t(lang,'ยังไม่มีไฮไลต์หรือโน้ตในบทนี้','No highlights or notes in this lesson yet.')}</p>
-    <ul data-notes-list></ul>
-    <p data-notes-status role="status"></p>
-  </section>
-  <div class="selection-tools" aria-label="${t(lang,'เครื่องมือสำหรับข้อความที่เลือก','Selected text actions')}" role="group" hidden>
-    <button type="button" data-highlight>${t(lang,'ไฮไลต์','Highlight')}</button>
-    <button type="button" data-selection-note>${t(lang,'จดโน้ต','Add note')}</button>
-    <button type="button" data-clear-selection aria-label="${t(lang,'ปิดเครื่องมือเลือกข้อความ','Dismiss selection actions')}">×</button>
-  </div>
-  <dialog class="annotation-dialog" aria-labelledby="annotation-title">
-    <form>
-      <div class="dialog-heading"><h2 id="annotation-title">${t(lang,'จดโน้ต','Your note')}</h2><button type="button" data-close-dialog aria-label="${t(lang,'ปิด','Close')}">×</button></div>
-      <blockquote data-note-quote hidden></blockquote>
-      <label for="annotation-text">${t(lang,'ข้อความโน้ต','Note text')}</label>
-      <textarea id="annotation-text" rows="4" maxlength="4000" required></textarea>
-      <p data-note-error role="alert"></p>
-      <div class="annotation-actions"><button type="button" data-close-dialog>${t(lang,'ยกเลิก','Cancel')}</button><button type="submit">${t(lang,'บันทึกโน้ต','Save note')}</button></div>
-    </form>
-  </dialog>
-  <script src="../annotations.js" defer></script>`;
-}
-
 for (const note of notes) {
   note.headings = [];
   const processor = unified().use(remarkParse).use(remarkGfm).use(remarkCloze).use(remarkRehype,{allowDangerousHtml:true}).use(rehypeRaw).use(rehypeSanitize,{...defaultSchema,tagNames:[...defaultSchema.tagNames,'mark']}).use(rehypeSlug).use(decorate(note)).use(rehypeStringify);
@@ -132,7 +104,7 @@ for (const note of notes) {
   const sidebar = `<details class="week-menu" open><summary>${t(lang,'ทุกสัปดาห์','All weeks')}</summary><nav aria-label="${t(lang,'เลือกสัปดาห์','Choose a week')}">${notes.filter(n=>n.lang===lang).map(n=>`<a href="${n.slug}.html" ${n.week===note.week?'aria-current="page"':''}><span class="week-no">${String(n.week).padStart(2,'0')}</span><span>${esc(n.title)}</span></a>`).join('')}</nav></details>`;
   const toc = `<nav class="toc" aria-label="${t(lang,'สารบัญบทนี้','On this page')}"><strong>${t(lang,'ในบทนี้','On this page')}</strong>${note.headings.map(h=>`<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav>`;
   const prev = find(note.week-1,lang), next = find(note.week+1,lang);
-  const body = `<div class="reader-layout"><aside class="reader-sidebar">${sidebar}</aside><main id="main" class="reader"><div class="note-meta">${note.week===13?'DATA VISUALIZATION':`WEEK ${String(note.week).padStart(2,'0')}`} <span>${esc(note.date)}</span></div><h1>${esc(note.title)}</h1><div class="reader-actions"><button data-read-week="${note.week}" aria-pressed="false">${t(lang,'ทำเครื่องหมายว่าอ่านแล้ว','Mark as read')}</button><button data-print>${t(lang,'พิมพ์บทนี้','Print this note')}</button><a href="#personal-notes" data-personal-notes-link hidden>${t(lang,'ไฮไลต์และโน้ต','Highlights &amp; notes')}</a></div><article class="prose">${html}</article>${personalNotes(note)}<nav class="pagination" aria-label="${t(lang,'บทก่อนหน้าและถัดไป','Previous and next notes')}">${prev?`<a href="${prev.slug}.html"><small>← ${t(lang,'บทก่อนหน้า','Previous')}</small>${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><small>${t(lang,'บทถัดไป','Next')} →</small>${esc(next.title)}</a>`:'<span></span>'}</nav></main><aside class="toc-sidebar">${toc}</aside></div>`;
+  const body = `<div class="reader-layout"><aside class="reader-sidebar">${sidebar}</aside><main id="main" class="reader"><div class="note-meta">${note.week===13?'DATA VISUALIZATION':`WEEK ${String(note.week).padStart(2,'0')}`} <span>${esc(note.date)}</span></div><h1>${esc(note.title)}</h1><div class="reader-actions"><button data-read-week="${note.week}" aria-pressed="false">${t(lang,'ทำเครื่องหมายว่าอ่านแล้ว','Mark as read')}</button><button data-print>${t(lang,'พิมพ์บทนี้','Print this note')}</button></div><article class="prose">${html}</article><nav class="pagination" aria-label="${t(lang,'บทก่อนหน้าและถัดไป','Previous and next notes')}">${prev?`<a href="${prev.slug}.html"><small>← ${t(lang,'บทก่อนหน้า','Previous')}</small>${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><small>${t(lang,'บทถัดไป','Next')} →</small>${esc(next.title)}</a>`:'<span></span>'}</nav></main><aside class="toc-sidebar">${toc}</aside></div>`;
   await writeFile(`${out}/notes/${note.slug}.html`,shell({lang,title:note.title,base:'../',toggle:`${find(note.week,lang==='th'?'en':'th').slug}.html`,body,page:'note'}));
   search.push({title:note.title,week:note.week,lang:note.lang,url:href(note),body:note.plain});
 }
