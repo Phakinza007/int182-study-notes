@@ -1,5 +1,5 @@
 ---
-title: "Classification and Model Validation"
+title: "Classification & Clustering after Exam 1"
 week: 6
 type: lecture
 date: 2026-09-18
@@ -127,6 +127,10 @@ Underfitting has high training and test errors; overfitting has low training err
 Slides 46–57 introduce TP, TN, FP, FN, Accuracy, Precision, Recall, F1, Specificity, ROC, and AUC. **Define the positive class first**, and check which axis is actual versus predicted.
 
 *(From the transcript)* In the fishing analogy, precision asks how much of the catch is the desired fish; recall asks how much of all the desired fish in the pond was caught. W07 provides formulas, calculations, and guidance on metric choice.
+
+## 11 Classification and clustering
+
+*(From the 18 September transcript after Exam 1.)* Classification learns to predict an existing category from labeled examples. Clustering groups similar observations without training labels. The lecturer revisits **K-means** as an unsupervised example that represents each cluster with a **centroid**.
 
 ## Glossary
 

@@ -5,25 +5,9 @@ type: lecture
 date: 2026-10-07
 tags: [data-science, ai]
 ---
-> สรุปจาก `INT182_Lecture9_IntroML_UnivToronto.pdf` (49 หน้า; อ้างหมายเลขสไลด์เดิม 1–55 ที่พิมพ์บนหน้า) และบันทึกคาบ **G1 วันที่ 7 ต.ค. 2026** บันทึกนี้มีช่วงโปรเจกต์และ AI Search ก่อนเริ่ม ML; ส่วนท้าย ASR เพี้ยนมาก จึงใช้สไลด์เป็นหลักสำหรับรายละเอียด k-NN สรุปครอบคลุมชุดสไลด์ที่ได้รับ แต่ไม่ได้ยืนยันว่าอาจารย์สอนครบทุกหน้าภายในคาบนี้ ส่วนที่มีเฉพาะในเสียงระบุที่มาไว้
+> อ้างอิง transcript ของ G1 วันที่ 7 ต.ค., เอกสาร AI Search ของ Lecture 9 และสไลด์ Intro ML ของ University of Toronto
 
-## 01 Project Phase 2: สิ่งที่ต้องแสดง
-
-*(จาก transcript)* ให้แสดง pipeline ที่ส่งมอบผลลัพธ์ได้ และความคืบหน้าจาก Phase 1: แหล่งข้อมูล/จำนวน/ผู้ทำ labels, โมเดลที่เลือก, โค้ดหรือโมดูลที่ทำแล้ว, test plan และ references ตัวอย่างข้อมูลภาพควรโชว์ภาพจริง; งานข้อความควรอธิบายเกณฑ์ label
-
-ใช้ pretrained model หรือ API ได้เมื่อเหมาะกับขอบเขต แต่ต้องบอก **ชื่อโมเดล เวอร์ชัน และรูปแบบ prompt** ที่ใช้ รวมถึง architecture ว่าประมวลผลส่วนใดบน frontend/cloud และอธิบายเหตุผลเลือกวิธี
-
-| ประกาศในคาบ G1 | รายละเอียด |
-|---|---|
-| ส่งไฟล์พรีเซนต์ | 21 ต.ค. 2026; transcript ไม่ระบุเวลาปิดรับที่ชัดเจน |
-| นำเสนอ | 22 ต.ค. 2026 เวลา 13:00–18:00; ห้องประกาศภายหลัง |
-| เวลาแต่ละทีม | นำเสนอประมาณ 8 นาที + ถามตอบ 2–3 นาที |
-| ลำดับ | อาจารย์จะสุ่มและประกาศช่วงเย็น 20 ต.ค. |
-| เวอร์ชัน | ใช้ไฟล์ที่ส่งวันที่ 21 ต.ค. เป็นฉบับนำเสนอ |
-
-`ระวัง` แหล่งเสียงนี้เป็น G1 วันที่/เวลาข้างต้นต้องเทียบประกาศ Teams/LEB2 และเงื่อนไขของ G2 ก่อนใช้เป็นกำหนดของตนเอง
-
-## 02 AI Search: แทนปัญหาเป็น states และ actions
+## 01 AI Search: แทนปัญหาเป็น states และ actions
 
 *(จาก transcript ช่วงประมาณ 1:45–2:20; ไม่ได้อยู่ใน PDF ML)* ตัวอย่าง sliding 15-puzzle และเส้นทางเดินทางใช้ส่วนประกอบ:
 
@@ -38,9 +22,18 @@ tags: [data-science, ai]
 
 ![Search แทน current state, action, transition และตรวจ goal พร้อม path cost](./assets/w09-introduction-to-ml-and-nearest-neighbors/w9-search.svg)
 
-Solution เป็น **ลำดับ actions** จาก initial state ถึง goal; หากมีหลาย solution อาจต้องการ path cost ต่ำสุด บันทึกพูดถึง breadth-first, depth-first และ heuristic ด้วย แต่ช่วงอธิบายบางส่วนถอดเสียงคลาดเคลื่อน จึงไม่เติม pseudocode หรือข้อรับประกันที่ตรวจจากไฟล์นี้ไม่ได้
+Solution คือชุด actions จาก initial state ไปถึง goal ส่วน optimal solution มี path cost ต่ำที่สุด เอกสาร AI Search หน้า 4–12 แยกวิธีค้นหาดังนี้
 
-## 03 Machine Learning คืออะไร
+| วิธี | เลือกสำรวจอะไรต่อ |
+|---|---|
+| DFS | โหนดลึกก่อน ใช้ stack แบบ LIFO อาจได้เส้นทางที่ไม่สั้นที่สุด |
+| BFS | โหนดตื้นก่อน ใช้ queue แบบ FIFO ให้เส้นทางสั้นสุดเมื่อแต่ละก้าวมีต้นทุนเท่ากัน |
+| Greedy best-first | เลือก `h(n)` ต่ำสุด โดย `h(n)` ประมาณต้นทุนที่เหลือ |
+| A* | เลือก `g(n) + h(n)` ต่ำสุด โดย `g(n)` คือต้นทุนที่จ่ายมาแล้ว |
+
+Heuristic แบบ admissible ไม่ประเมินเกินต้นทุนที่เหลือจริง ใน **Minimax** ผู้เล่น MAX เลือกค่าที่สูงสุดและ MIN เลือกค่าที่ต่ำสุด **Alpha–beta pruning** ข้ามกิ่งที่ไม่เปลี่ยนคำตอบ ส่วน Minimax แบบจำกัดความลึกใช้ค่าประมาณเมื่อหยุดก่อนจบเกม
+
+## 02 Machine Learning คืออะไร
 
 สไลด์ 11–15 อธิบายการเรียนรู้ผ่านสามองค์ประกอบ: ==Task (T)==, ==Experience (E)== และ ==Performance measure (P)== โปรแกรมเรียนรู้เมื่อผลงานใน T ที่วัดด้วย P ดีขึ้นจาก E
 
@@ -48,7 +41,7 @@ Solution เป็น **ลำดับ actions** จาก initial state ถึ
 
 AI ครอบคลุม symbolic reasoning, rule-based systems และ tree search ด้วย จึงไม่ใช่ทุก AI ที่ต้องเรียนรู้ ML มีส่วนทับซ้อนกับ statistics แต่สไลด์เน้นมุม predictive performance, scalability และ autonomy
 
-## 04 ประเภทการเรียนรู้และการประยุกต์
+## 03 ประเภทการเรียนรู้และการประยุกต์
 
 | ประเภท | สัญญาณที่ใช้เรียนรู้ | ผลที่มุ่งหา |
 |---|---|---|
@@ -58,7 +51,7 @@ AI ครอบคลุม symbolic reasoning, rule-based systems และ tre
 
 สไลด์ 16–23 ยก computer vision, speech-to-text, NLP, games และ recommender systems เป็นตัวอย่าง พร้อมภาพรวมจาก perceptron ไปสู่ probabilistic methods และ deep learning งานหนึ่งอาจใช้หลายแนวทางร่วมกัน ไม่จำเป็นต้องแบ่งตามชนิดข้อมูลอย่างเดียว
 
-## 05 ML Workflow
+## 04 ML Workflow
 
 ![ML workflow ตั้งแต่ตั้งโจทย์ เตรียมข้อมูล baseline เลือกโมเดล optimize และวิเคราะห์ข้อผิดพลาด](./assets/w09-introduction-to-ml-and-nearest-neighbors/w9-workflow.svg)
 
@@ -66,7 +59,7 @@ AI ครอบคลุม symbolic reasoning, rule-based systems และ tre
 
 สไลด์ 24 แนะนำว่าควรลองวิธีพื้นฐาน เช่น Logistic Regression ก่อนกระโดดไป neural network ที่ซับซ้อน ส่วน 27–28 ชี้ว่า NumPy/vectorization และ frameworks ช่วยคำนวณได้ แต่การ debug ยังต้องเข้าใจ algorithm และคณิตศาสตร์ภายใน
 
-## 06 Input vectors และ targets
+## 05 Input vectors และ targets
 
 Represent input เป็นเวกเตอร์ `x ∈ R^d` เพื่อใช้ linear algebra ได้ ข้อมูลภาพอาจใช้ raw pixels หรือ meaningful features (สไลด์ 30–34)
 
@@ -78,7 +71,7 @@ Training set เขียนเป็น `{(x^(1), t^(1)), ..., (x^(N), t^(N))}`
 
 Representation ที่ดีต้องทำให้สิ่งที่ใกล้กันใน feature space มีความหมายต่อโจทย์ มิฉะนั้นการหา nearest neighbors ก็อาจใกล้ในเชิงตัวเลขแต่ไม่เหมือนในสิ่งที่ต้องการ
 
-## 07 1-Nearest Neighbor
+## 06 1-Nearest Neighbor
 
 สำหรับ input ใหม่ x ให้หา training example ที่ใกล้ที่สุดแล้วคัดลอก label ของมัน (สไลด์ 35–39)
 
@@ -88,7 +81,7 @@ Euclidean distance คือ `sqrt(sum_j((x_j - z_j)^2))` เมื่อต้�
 
 Decision boundary คือเส้นแบ่งบริเวณที่ทายเป็นคนละคลาส; 1-NN มองได้เป็น Voronoi regions แต่ไวต่อ noise และ labels ที่ผิด
 
-## 08 k-NN และ majority vote
+## 07 k-NN และ majority vote
 
 แก้ความไวของ 1-NN โดยเลือก **k ตัวอย่างใกล้ที่สุด** แล้วให้โหวต label (สไลด์ 39–41)
 
@@ -96,7 +89,7 @@ Decision boundary คือเส้นแบ่งบริเวณที่�
 
 ภาพเป็นตัวอย่างวาดใหม่เพื่ออธิบายหลักการ ไม่ใช่ผลโมเดลที่วัดจริง เมื่อ k = 3 มีแดง 2/น้ำเงิน 1 จึงทายแดง แต่ k = 5 มีน้ำเงิน 3/แดง 2 จึงทายน้ำเงิน การเปลี่ยน k ทำให้ผลและความเรียบของ boundary เปลี่ยนได้
 
-## 09 เลือก k ด้วย Validation
+## 08 เลือก k ด้วย Validation
 
 | k | พฤติกรรม | ความเสี่ยง |
 |---|---|---|
@@ -105,13 +98,13 @@ Decision boundary คือเส้นแบ่งบริเวณที่�
 
 สไลด์ 42 ให้ rule of thumb `k < sqrt(N)` แต่ค่าที่เหมาะขึ้นกับข้อมูล ให้เลือกด้วย ==validation set== (สไลด์ 44) แล้วใช้ **test set ครั้งสุดท้ายหลังเลือก configuration** เพื่อวัด generalization อย่าเลือก k จากคะแนน test ซ้ำ ๆ
 
-## 10 Curse of Dimensionality
+## 09 Curse of Dimensionality
 
 ในมิติสูง จุดข้อมูลส่วนใหญ่ห่างกันและระยะอาจใกล้เคียงกัน การมีเพื่อนบ้าน “ใกล้จริง” ต้องใช้ข้อมูลมากขึ้นอย่างรวดเร็ว สไลด์ 45–47 ให้ภาพจำนวนบริเวณที่ใช้ครอบพื้นที่เพิ่มในระดับ `(1/ε)^d`
 
 อย่างไรก็ดีข้อมูลอาจมี ==intrinsic dimension== ต่ำกว่าจำนวน features ที่เก็บ เช่น ภาพล้านพิกเซลอาจอยู่ใกล้ manifold ที่มีอิสระจริงน้อยกว่านั้น Neighborhood structure จึงสัมพันธ์กับ intrinsic dimension ด้วย
 
-## 11 Feature scaling
+## 10 Feature scaling
 
 Nearest neighbors ไวต่อ ranges ของ features เช่น feature หน่วยใหญ่ครอบงำระยะ สไลด์ 48 ใช้ zero mean และ unit variance:
 
@@ -119,7 +112,7 @@ Nearest neighbors ไวต่อ ranges ของ features เช่น feature
 
 นี่คือการทำ ==standardization== แม้หัวข้อสไลด์ใช้ชื่อ Normalization และแตกต่างจาก min–max scaling เป็น 0–1 ใน W05 สไลด์เตือนด้วยว่า scale อาจมีความหมายในบางโจทย์ จึงต้องพิจารณาความหมายของ feature ก่อนปรับ
 
-## 12 ค่าใช้จ่ายในการคำนวณและตัวอย่าง
+## 11 ค่าใช้จ่ายในการคำนวณและตัวอย่าง
 
 สไลด์ 49 อธิบาย naive k-NN ที่มี N examples และ D features:
 
@@ -128,7 +121,7 @@ Nearest neighbors ไวต่อ ranges ของ features เช่น feature
 - หากเรียงระยะทั้งหมด: `O(N log N)`
 - ต้องทำซ้ำทุก query และเก็บข้อมูลฝึกในหน่วยความจำ
 
-สไลด์ 50–53 ยก digit recognition และ Tiny Images เพื่อแสดงผลของข้อมูลมากกับ similarity measure ที่ดี ตัวเลข error 0.63% เทียบ 3% เป็นผลจากงานอ้างอิง shape contexts ในสไลด์ ไม่ใช่ผลทดลองของโปรเจกต์นี้
+สไลด์ 50–53 ยก digit recognition และ Tiny Images เพื่อแสดงผลของข้อมูลมากกับ similarity measure ที่ดี ตัวเลข error 0.63% เทียบ 3% เป็นผลจากงานอ้างอิง shape contexts ในสไลด์
 
 ข้อสรุปของชุดสไลด์: k-NN เรียบง่ายและคุมความซับซ้อนด้วย k ได้ แต่ติดมิติสูงและต้นทุนตอน query; เนื้อหาถัดไปในต้นฉบับคือ parametric models ที่เรียนรู้ตัวแทนข้อมูลขนาดกะทัดรัด
 

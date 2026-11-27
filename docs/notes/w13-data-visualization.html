@@ -1,0 +1,90 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="สรุปเฉพาะหัวข้อสอบปลายภาค INT182"><meta name="theme-color" content="#f7f6f3"><title>Data Visualization · INT182</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script></head>
+<body data-base="../" data-page="note"><a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark">182</span><span>INT182 <small>Study notes</small></span></a><nav aria-label="เมนูหลัก"><button class="search-trigger" data-search-open aria-haspopup="dialog">ค้นหาเนื้อหา <kbd>/</kbd></button><a class="lang" href="w13-data-visualization.en.html" lang="en">English</a></nav></div></header>
+<div class="reader-layout"><aside class="reader-sidebar"><details class="week-menu" open><summary>ทุกสัปดาห์</summary><nav aria-label="เลือกสัปดาห์"><a href="w06-classification-and-model-validation.html" ><span class="week-no">06</span><span>Classification &amp; Clustering หลัง Exam#1</span></a><a href="w07-classification-performance-metrics.html" ><span class="week-no">07</span><span>Classification Performance Metrics และการเลือกวิธีประเมิน</span></a><a href="w08-introduction-to-ai-and-agents.html" ><span class="week-no">08</span><span>พื้นฐาน AI, Rational Agents และ PEAS</span></a><a href="w09-introduction-to-ml-and-nearest-neighbors.html" ><span class="week-no">09</span><span>พื้นฐาน Machine Learning, k-NN และ AI Search</span></a><a href="w10-ml-data-preparation.html" ><span class="week-no">10</span><span>Machine Learning และการเตรียมข้อมูล</span></a><a href="w11-neural-networks.html" ><span class="week-no">11</span><span>Neural Networks และ Deep Learning</span></a><a href="w12-ai-trends-and-ethics.html" ><span class="week-no">12</span><span>AI Trends, Generative AI และ AI Ethics</span></a><a href="w13-data-visualization.html" aria-current="page"><span class="week-no">13</span><span>Data Visualization</span></a></nav></details></aside><main id="main" class="reader"><div class="note-meta">DATA VISUALIZATION <span>11/13 พ.ย. 2026</span></div><h1>Data Visualization</h1><div class="reader-actions"><button data-read-week="13" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button><button data-print>พิมพ์บทนี้</button></div><article class="prose"><blockquote>
+<p>ขอบเขตตามประกาศคือ Data Visualization คาบ 11/13 พ.ย. สรุปจากสไลด์ Data Viz. Fundamentals และ All about visualizations (Overview) ของ อ.พรชัย</p>
+</blockquote>
+<h2 id="เลือกกราฟตามคำถาม">เลือกกราฟตามคำถาม</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>อยากเห็นอะไร</th><th>กราฟ</th><th>จุดสังเกต</th></tr></thead><tbody><tr><td>เปรียบเทียบค่าระหว่างหมวด</td><td>Bar chart</td><td>หนึ่งแท่งต่อหมวด ความยาวแทนค่า</td></tr><tr><td>ดูการเปลี่ยนแปลงตามเวลา</td><td>Line chart</td><td>แกนนอนเรียงตามเวลา</td></tr><tr><td>ดูการกระจายของตัวแปรเชิงตัวเลขหนึ่งตัว</td><td>Histogram</td><td>แต่ละแท่งแทนช่วงค่า ความสูงแทนความถี่ในช่วงนั้น</td></tr><tr><td>เปรียบเทียบการกระจายระหว่างกลุ่ม</td><td>Box plot</td><td>ดู median, quartiles และจุดผิดปกติที่แสดง</td></tr><tr><td>ดูความสัมพันธ์ของตัวแปรตัวเลขสองตัว</td><td>Scatter plot</td><td>หนึ่งจุดแทนหนึ่งตัวอย่าง ดูแนวโน้มและจุดที่หลุดจากกลุ่ม</td></tr><tr><td>ดูรูปแบบของค่าในตาราง</td><td>Heatmap</td><td>สีแทนระดับค่า อ่านควบคู่กับสเกลสี</td></tr><tr><td>ดูขนาดของการไหลระหว่างจุด</td><td>Sankey diagram</td><td>ความกว้างของเส้นแทนปริมาณที่ไหล</td></tr></tbody></table></div>
+<h2 id="อ่านและออกแบบกราฟ">อ่านและออกแบบกราฟ</h2>
+<ul>
+<li>เริ่มจากชื่อกราฟ แกน หน่วย และคำอธิบายสัญลักษณ์ แล้วจึงตีความรูปแบบ</li>
+<li>ตำแหน่ง ความยาว สี และรูปร่างเป็นวิธีเข้ารหัสข้อมูล เลือกให้ตรงชนิดข้อมูล เช่น ใช้รูปร่างแยกหมวด และใช้สเกลสีบอกค่าที่เพิ่มหรือลด</li>
+<li>กราฟสำหรับสำรวจข้อมูลช่วยหาลวดลาย กราฟสำหรับสื่อสารต้องให้บริบทแก่ผู้อ่าน เช่น ป้ายกำกับและหน่วยที่เพียงพอ</li>
+</ul>
+<h2 id="ตารางสรุปก่อนสอบ">ตารางสรุปก่อนสอบ</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>โจทย์</th><th>แยกให้ออก</th></tr></thead><tbody><tr><td>จำนวนคนแยกตามสาขา</td><td>Bar chart เพราะสาขาคือหมวด</td></tr><tr><td>การกระจายของอายุ</td><td>Histogram เพราะแบ่งช่วงตัวเลข</td></tr><tr><td>ความสัมพันธ์ระหว่างอายุกับรายได้</td><td>Scatter plot เพราะมีตัวเลขสองตัวต่อจุด</td></tr><tr><td>ค่ากลางและการกระจายของรายได้แต่ละสาขา</td><td>Box plot แยกตามสาขา</td></tr></tbody></table></div></article><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w12-ai-trends-and-ethics.html"><small>← บทก่อนหน้า</small>AI Trends, Generative AI และ AI Ethics</a><span></span></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#เลือกกราฟตามคำถาม">เลือกกราฟตามคำถาม</a><a href="#อ่านและออกแบบกราฟ">อ่านและออกแบบกราฟ</a><a href="#ตารางสรุปก่อนสอบ">ตารางสรุปก่อนสอบ</a></nav></aside></div>
+<footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
+<dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>
+</body></html>

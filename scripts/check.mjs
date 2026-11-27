@@ -31,7 +31,7 @@ for(const file of pages){
   }
 }
 const index=JSON.parse(await readFile(path.join(root,'search.json'),'utf8'));
-if(index.length!==24||index.some(n=>!n.body||!n.title))failures.push('Search index incomplete');
+if(index.length!==16||index.some(n=>!n.body||!n.title||n.week<6||n.week>13))failures.push('Search index incomplete');
 if(files.some(f=>/\.(pdf|docx|mp4|m4a|env)$/.test(f)))failures.push('Unexpected original or private file in public output');
 if(failures.length){console.error(failures.join('\n'));process.exit(1)}
 console.log(`Checked ${pages.length} pages, ${checked} internal links/assets, ${images} images and ${index.length} search entries.`);

@@ -35,13 +35,7 @@ Class labels encoded as 0 and 1 still represent categories. **Features** are mod
 
 Selecting among candidates by test score turns that set into a validation set. Its score may overstate performance on new data. See [Week 7 on evaluation](w07-classification-performance-metrics.en.md).
 
-## 04 The ML project workflow
-
-Define the task and acceptance criteria → collect and organize data → train a model → examine errors and iterate → evaluate before use. The supplements use defect detection to illustrate setting acceptance criteria and speech recognition to illustrate iterations on data and models.
-
-Use a **baseline** for comparison and consider which errors matter in practice. The target and the chosen criteria both inform model selection. Review [ML foundations and k-NN in Week 9](w09-introduction-to-ml-and-nearest-neighbors.en.md).
-
-## 05 Exam review
+## 04 Exam review
 
 | If the question asks about | Think of |
 |---|---|

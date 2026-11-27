@@ -120,27 +120,6 @@ Slides 35 and 43–44 use games and well-defined tasks as examples of success. M
 
 *(From the transcript)* News, generated images, and deployment examples prompt consideration of capability and reliability. Distinguish apparent behavior from performance demonstrated by testing.
 
-## 10 Phase 2 project progress
-
-*(From the transcript)* Progress should show improvement since Phase 1 and movement toward the objective, beyond adding slides:
-
-| Dimension | Evidence to show |
-|---|---|
-| Algorithms | Clearer choices and reasons |
-| Data | Sources, counts per class, tangible examples |
-| Software | Started modules/code, with structural diagrams where available |
-| References | Technical sources, domain knowledge, and related systems |
-| Pipeline | Input-to-output steps and progress at each step |
-| Evaluation | Train/test separation and evidence supporting reliable performance |
-
-Examples such as 80/75/80 rock-paper-scissors images or several hundred spam/non-spam messages illustrate readiness; they are not mandatory minimum counts for every team. This lecture gives the presentation block as 19–26 October; W09 records the later specific announcement.
-
-## 11 Final exam announcement
-
-*(From the opening and closing transcript)* The lecturer permits **one A4 sheet with handwritten or printed notes on both sides**, a calculator, and a printed English dictionary. **Do not borrow or share notes in the exam room.** The note sheet will be collected after the exam.
-
-This 2 October statement is clearer than the tentative discussion in W07. Use the course's official announcement for exam dates, times, and final rules.
-
 ## Glossary
 
 | Term | Meaning |

@@ -1,5 +1,5 @@
 ---
-title: "Classification และการตรวจสอบโมเดล"
+title: "Classification & Clustering หลัง Exam#1"
 week: 6
 type: lecture
 date: 2026-09-18
@@ -123,6 +123,10 @@ Underfitting มีทั้ง train/test error สูง ส่วน overfitt
 สไลด์ 46–57 แนะนำ TP, TN, FP และ FN รวมถึง Accuracy, Precision, Recall, F1, Specificity, ROC และ AUC โดย **ต้องกำหนด positive class ก่อน** และดูทิศของแถว/คอลัมน์ทุกครั้ง
 
 *(จาก transcript)* ใช้อุปมาจับปลา: precision มองสิ่งที่จับมาแล้วว่ามีปลาที่ต้องการจริงเท่าไร; recall มองปลาที่ต้องการทั้งหมดในบ่อว่าเก็บมาได้เท่าไร สูตร ตัวอย่างคำนวณ และเหตุผลเลือก metric อยู่ใน W07
+
+## 11 Classification เทียบกับ Clustering
+
+*(จาก transcript คาบหลัง Exam#1 วันที่ 18 ก.ย.)* Classification เรียนจากตัวอย่างที่มี label เพื่อทำนายประเภท ส่วน clustering จัดตัวอย่างที่คล้ายกันให้อยู่กลุ่มเดียวกันโดยไม่มี label ให้ฝึก อาจารย์ย้ำ **K-means** เป็นตัวอย่างของ unsupervised learning ที่ใช้ **centroid** เป็นตัวแทนของกลุ่ม
 
 ## อภิธานศัพท์ (Glossary)
 

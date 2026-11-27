@@ -134,10 +134,6 @@ When two ROC curves cross, neither model may win at every FPR. Consider the oper
 
 `ระวัง` Page 45 repeats the label FN in `FN = 0.88`; the negative-class totals imply that this should be TN, while FN = 0.5 belongs to the positive class.
 
-## 10 Lecture announcements
-
-*(From the transcript)* Phase 1 feedback is to be returned through the submitting group representative and used to improve Phases 2/3, especially references and system clarity. The final exam format was still under discussion in this lecture: an A4 note sheet, calculator, and printed dictionary were mentioned. W08 records the later clarification; use the latest official course announcement.
-
 ## Glossary
 
 | Term | Meaning |
