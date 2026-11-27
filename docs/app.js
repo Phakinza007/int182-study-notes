@@ -96,15 +96,23 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
 const storageKey = week => `int182-study-notes:read:${week}`;
 const isRead = week => { try { return localStorage.getItem(storageKey(week))==='true'; } catch { return false; } };
 function refreshRead() {
-  document.querySelectorAll('[data-week]').forEach(link=>{
-    const read=isRead(link.dataset.week); const indicator=link.querySelector('.read-indicator');
-    indicator.textContent=read?'✓':''; indicator.hidden=!read;
-  });
-  document.querySelectorAll('[data-read-week]').forEach(button=>{
-    const read=isRead(button.dataset.readWeek);
-    button.setAttribute('aria-pressed',String(read));
-    button.textContent=read?say('อ่านแล้ว ✓','Read ✓'):say('ทำเครื่องหมายว่าอ่านแล้ว','Mark as read');
-  });
+  const buttons = [...document.querySelectorAll('[data-read-week]')];
+  for (const button of buttons) {
+    const read = isRead(button.dataset.readWeek);
+    button.hidden = false;
+    button.setAttribute('aria-pressed', String(read));
+    button.textContent = read ? say('อ่านแล้ว ✓', 'Read ✓') : say('ทำเครื่องหมายว่าอ่านแล้ว', 'Mark as read');
+  }
+  const progress = document.querySelector('[data-outline-progress]');
+  if (progress) {
+    const read = buttons.filter(button => isRead(button.dataset.readWeek)).length;
+    progress.hidden = false;
+    progress.querySelector('progress').value = read;
+    progress.querySelector('[data-progress-text]').textContent = say(
+      `อ่านแล้ว ${read} / ${buttons.length} หัวข้อ`,
+      `${read} of ${buttons.length} topics read`
+    );
+  }
 }
 document.querySelectorAll('[data-read-week]').forEach(button=>button.addEventListener('click',()=>{
   try { localStorage.setItem(storageKey(button.dataset.readWeek),String(!isRead(button.dataset.readWeek))); refreshRead(); }
@@ -112,6 +120,10 @@ document.querySelectorAll('[data-read-week]').forEach(button=>button.addEventLis
 }));
 document.querySelector('[data-print]')?.addEventListener('click',()=>window.print());
 refreshRead();
+window.addEventListener('pageshow', refreshRead);
+window.addEventListener('storage', event => {
+  if (!event.key || event.key.startsWith('int182-study-notes:read:')) refreshRead();
+});
 if(innerWidth<=900) document.querySelector('.week-menu')?.removeAttribute('open');
 const observer = new IntersectionObserver(entries=>{
   for(const entry of entries) if(entry.isIntersecting) {

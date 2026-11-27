@@ -109,15 +109,51 @@ for (const note of notes) {
   search.push({title:note.title,week:note.week,lang:note.lang,url:href(note),body:note.plain});
 }
 
+const outlineTopics = {
+  6: ['k-NN, Decision Tree, Naive Bayes, Logistic Regression, SVM · Clustering และ K-means', 'k-NN, Decision Tree, Naive Bayes, Logistic Regression, SVM · Clustering and K-means'],
+  7: ['Confusion Matrix, Precision / Recall / F1, ROC–AUC, การแบ่งข้อมูล', 'Confusion Matrix, Precision / Recall / F1, ROC–AUC, data splits'],
+  8: ['นิยาม AI, Rational Agent, PEAS, ชนิดของ Environment', 'AI definitions, Rational Agent, PEAS, environment types'],
+  9: ['State และ Path Cost, DFS / BFS, Greedy / A*, Minimax, พื้นฐาน k-NN', 'States and path cost, DFS / BFS, Greedy / A*, Minimax, k-NN foundations'],
+  10: ['Supervised Learning, Classification vs. Regression, Train / Validation / Test', 'Supervised learning, Classification vs. Regression, Train / Validation / Test'],
+  11: ['Perceptron, Activation, Backpropagation, Gradient Descent, CNN', 'Perceptron, Activation, Backpropagation, Gradient Descent, CNN'],
+  12: ['Generative AI, LLM, Agentic AI, ART, Bias, Fairness, Privacy', 'Generative AI, LLM, Agentic AI, ART, Bias, Fairness, Privacy'],
+  13: ['เลือกกราฟตามคำถาม, อ่านการกระจายและความสัมพันธ์, สีและแกน', 'Chart selection, distributions and relationships, color and axes']
+};
+
+function examOutline(lang, groups) {
+  const branches = groups.map(group => {
+    const cards = group.weeks.map(week => {
+      const note = find(week, lang);
+      const summary = t(lang, ...outlineTopics[week]);
+      return `<li class="outline-node">
+        <a href="${href(note)}">${esc(note.title)} <span aria-hidden="true">↗</span></a>
+        <p>${esc(summary)}</p>
+        <button type="button" data-read-week="${week}" aria-pressed="false" aria-label="${esc(t(lang,`อัปเดตสถานะ: ${note.title}`,`Update reading status: ${note.title}`))}" hidden>${t(lang,'ทำเครื่องหมายว่าอ่านแล้ว','Mark as read')}</button>
+      </li>`;
+    }).join('');
+    return `<section class="outline-branch"><h3>${group.title}</h3><ul>${cards}</ul></section>`;
+  }).join('');
+  return `<section id="weeks" class="exam-outline" aria-labelledby="outline-title">
+    <div class="outline-root"><h2 id="outline-title">${t(lang,'แผนผังหัวข้อสอบทั้งหมด','Final exam topic map')}</h2>
+      <div class="outline-progress" data-outline-progress hidden>
+        <span data-progress-text aria-live="polite"></span>
+        <progress max="${examWeeks.length}" value="0" aria-label="${t(lang,'ความคืบหน้าในการอ่าน','Reading progress')}"></progress>
+        <small>${t(lang,'กดที่สถานะใต้แต่ละหัวข้อเพื่ออัปเดต · บันทึกในเบราว์เซอร์นี้','Use the status button under each topic to update progress · Saved in this browser')}</small>
+      </div>
+    </div>
+    <div class="outline-branches">${branches}</div>
+  </section>`;
+}
+
 for (const lang of ['th','en']) {
   const en = lang==='en';
   const topics = [
     {title:t(lang,'อ.ชาคริดา · 50 ข้อ','Chakarida · 50 questions'),weeks:[7,8,9,10,11,12]},
     {title:t(lang,'อ.พรชัย · 10 ข้อ','Pornchai · 10 questions'),weeks:[6,13]}
   ];
-  const start = find(7,lang);
-  const body = `<main id="main" class="home"><section class="hero"><div><p class="eyebrow">DATA SCIENCE & ARTIFICIAL INTELLIGENCE</p><h1>${t(lang,'สรุปสอบปลายภาค<br>INT182','INT182<br>Final exam review')}</h1><p class="hero-copy">${t(lang,'เฉพาะหัวข้อในประกาศสอบปลายภาค 60 ข้อ เวลา 2 ชั่วโมง','Announced final exam topics. 60 multiple-choice questions in 2 hours.')}</p><a class="primary" href="${href(start)}">${t(lang,'เริ่มทบทวน','Start reviewing')} <span>↗</span></a><a class="secondary" href="#diagrams">${t(lang,'ดูไดอะแกรม','Browse diagrams')} ↓</a></div><figure class="hero-visual"><span>08 / RATIONAL AGENT</span><a class="diagram-link" href="assets/w08-introduction-to-ai-and-agents/w8-agent-loop.svg" target="_blank" rel="noopener" aria-label="${t(lang,'ขยายวงจร AI Agent','Enlarge AI agent loop')}"><img src="assets/w08-introduction-to-ai-and-agents/w8-agent-loop.svg" alt="${t(lang,'วงจรการรับรู้และการกระทำของ AI Agent','AI agent perception and action loop')}"></a><figcaption>${t(lang,'มองภาพรวม แล้วค่อยลงรายละเอียด','Start with the big picture.')}</figcaption></figure></section>
-<section id="weeks" class="course-section"><h2>${t(lang,'เลือกบทที่อยากทบทวน','Choose a topic to review')}</h2><p class="section-intro">${t(lang,'อ.ชาคริดาออก 50 ข้อ และ อ.พรชัยออก 10 ข้อ ตามประกาศรายวิชา','The course announcement allocates 50 questions to Chakarida and 10 to Pornchai.')}</p><div class="topic-grid">${topics.map((group,i)=>`<section class="topic-group"><span class="topic-index">0${i+1}</span><h3>${group.title}</h3><div class="week-list">${group.weeks.map(w=>{const n=find(w,lang);return `<a href="${href(n)}" data-week="${w}"><span class="week-no">${w===13?'VIZ':`W${String(w).padStart(2,'0')}`}</span><span>${esc(n.title)}<small>${esc(n.date)}</small></span><span class="read-indicator" aria-label="${t(lang,'อ่านแล้ว','Read')}"></span><span aria-hidden="true">↗</span></a>`}).join('')}</div></section>`).join('')}</div></section>
+
+  const body = `<main id="main" class="home"><section class="hero"><div><p class="eyebrow">DATA SCIENCE & ARTIFICIAL INTELLIGENCE</p><h1>${t(lang,'สรุปสอบปลายภาค<br>INT182','INT182<br>Final exam review')}</h1><p class="hero-copy">${t(lang,'เฉพาะหัวข้อในประกาศสอบปลายภาค 60 ข้อ เวลา 2 ชั่วโมง','Announced final exam topics. 60 multiple-choice questions in 2 hours.')}</p><a class="primary" href="#weeks">${t(lang,'ดูแผนผังข้อสอบ','View topic map')} <span>↗</span></a><a class="secondary" href="#diagrams">${t(lang,'ดูไดอะแกรม','Browse diagrams')} ↓</a></div><figure class="hero-visual"><span>08 / RATIONAL AGENT</span><a class="diagram-link" href="assets/w08-introduction-to-ai-and-agents/w8-agent-loop.svg" target="_blank" rel="noopener" aria-label="${t(lang,'ขยายวงจร AI Agent','Enlarge AI agent loop')}"><img src="assets/w08-introduction-to-ai-and-agents/w8-agent-loop.svg" alt="${t(lang,'วงจรการรับรู้และการกระทำของ AI Agent','AI agent perception and action loop')}"></a><figcaption>${t(lang,'มองภาพรวม แล้วค่อยลงรายละเอียด','Start with the big picture.')}</figcaption></figure></section>
+${examOutline(lang, topics)}
 <section id="diagrams" class="diagrams-section"><h2>${t(lang,'ทบทวนด้วยไดอะแกรม','Review with diagrams')}</h2><p class="section-intro">${t(lang,'กดภาพเพื่อขยาย แล้วเลือกอ่านคำอธิบายในบทเรียน','Enlarge a diagram or read its explanation in the note.')}</p><div class="diagram-filters" role="group" aria-label="${t(lang,'กรองไดอะแกรมตามสัปดาห์','Filter diagrams by week')}">${['all','6','7','8','9'].map((w,i)=>`<button data-filter="${w}" aria-pressed="${i===0}">${w==='all'?t(lang,'ทั้งหมด','All'):`Week ${w}`}</button>`).join('')}</div><div class="diagram-grid">${gallery.map(g=>`<figure data-diagram-week="${g.week}"><a class="diagram-link diagram-thumb" href="${g.src}" target="_blank" rel="noopener" aria-label="${esc(t(lang,`ขยายภาพ: ${g.caption}`,`Enlarge Week ${g.week} diagram`))}"><img src="${g.src}" alt="${esc(en?path.basename(g.src,'.svg').replace(/^w\d+-/,'').replaceAll('-',' '):g.caption)}" loading="lazy"></a><figcaption><span>WEEK ${g.week}</span><a href="${href(find(g.week,lang))}">${esc(en?path.basename(g.src,'.svg').replace(/^w\d+-/,'').replaceAll('-',' '):g.caption)} ↗</a></figcaption></figure>`).join('')}</div></section>
 <section class="source-note"><h2>${t(lang,'เกี่ยวกับสรุปนี้','About these notes')}</h2><p>${t(lang,'อิงขอบเขตจากประกาศรายวิชา Classification & Clustering ใช้เนื้อหาหลัง Exam#1 และ Data Visualization ใช้ขอบเขตคาบ 11/13 พ.ย.','The course announcement limits Classification & Clustering to material after Exam 1 and Data Visualization to the 11/13 November classes.')}</p></section></main>`;
   await writeFile(`${out}/${en?'en':'index'}.html`,shell({lang,title:t(lang,'สรุปบทเรียน','Study notes'),toggle:en?'index.html':'en.html',body}));
