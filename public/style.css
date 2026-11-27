@@ -43,3 +43,26 @@ dialog{border:1px solid var(--line);border-radius:var(--radius);padding:24px;bac
   .outline-branch ul { margin-left: 10px; padding-left: 14px; }
   .outline-node::before { left: -15px; width: 14px; }
 }
+
+.reader-actions [data-personal-notes-link] { align-self: center; color: var(--accent); font-size: 13px; }
+.personal-notes { margin: 40px 0 28px; padding: clamp(16px,4vw,27px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.personal-notes header { display: flex; align-items: start; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.personal-notes h2 { font-size: 21px; }
+.personal-notes header p, .personal-notes [data-empty-notes] { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.personal-notes button, .annotation-actions button { font-size: 13px; min-height: 40px; }
+.personal-notes ul { list-style: none; margin: 0; padding: 0; }
+.personal-notes li { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.personal-notes blockquote, .annotation-dialog blockquote { margin: 0 0 9px; border-left: 3px solid #d8aa42; padding: 7px 12px; background: #fff6d9; font-size: 14px; max-height: 9em; overflow: auto; white-space: pre-wrap; }
+.personal-notes li p { white-space: pre-wrap; }
+.personal-notes li small { color: var(--muted); }
+.personal-notes [data-notes-status] { color: var(--muted); font-size: 13px; }
+.annotation-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.annotation-dialog textarea { display: block; width: 100%; margin-top: 5px; padding: 9px; resize: vertical; font: inherit; border: 1px solid #aab4ac; border-radius: 5px; }
+.annotation-dialog [data-note-error] { margin-top: 5px; color: #a12d27; font-size: 13px; }
+.annotation-dialog .annotation-actions { justify-content: flex-end; }
+.annotation-dialog button[type=submit], .selection-tools button:first-child { color: white; background: var(--accent); border-color: var(--accent); }
+.selection-tools { position: fixed; z-index: 20; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 5px; max-width: calc(100vw - 24px); width: max-content; padding: 5px; border: 1px solid #bbcabb; border-radius: var(--radius); background: var(--paper); box-shadow: 0 3px 16px #262d2e28; }
+.selection-tools button { font-size: 13px; min-height: 44px; }
+.prose mark[data-user-highlight] { background: #ffe079; color: inherit; }
+.prose mark[data-user-highlight]:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { .personal-notes,.selection-tools,.annotation-dialog { display: none !important; } }
