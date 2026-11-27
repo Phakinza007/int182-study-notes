@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="INT182 Data Science and AI notes for weeks 1–12, with diagrams and key formulas"><meta name="theme-color" content="#f7f6f3"><title>AI Trends, Generative AI, and AI Ethics · INT182</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script></head>
+<body data-base="../" data-page="note"><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../en.html"><span class="brand-mark">182</span><span>INT182 <small>Study notes</small></span></a><nav aria-label="Main menu"><button class="search-trigger" data-search-open aria-haspopup="dialog">Search notes <kbd>/</kbd></button><a class="lang" href="w12-ai-trends-and-ethics.html" lang="th">ภาษาไทย</a></nav></div></header>
+<div class="reader-layout"><aside class="reader-sidebar"><details class="week-menu" open><summary>All weeks</summary><nav aria-label="Choose a week"><a href="w01-course-intro.en.html" ><span class="week-no">01</span><span>Course Introduction and Project Structure</span></a><a href="w02-ds-ai-landscape-and-tools.en.html" ><span class="week-no">02</span><span>The DS/AI Landscape (continued) and the Orange Toolkit</span></a><a href="w03-eda-and-model-fitting.en.html" ><span class="week-no">03</span><span>EDA and Model Fitting — Box Plot, Correlation, Linear Regression</span></a><a href="w04-association-rules.en.html" ><span class="week-no">04</span><span>Association Rules — Market Basket Analysis, Apriori and Support/Confidence/Lift</span></a><a href="w05-decision-trees-and-k-means.en.html" ><span class="week-no">05</span><span>Decision Trees, K-means Clustering, and the Exam 1 scope review</span></a><a href="w06-classification-and-model-validation.en.html" ><span class="week-no">06</span><span>Classification and Model Validation</span></a><a href="w07-classification-performance-metrics.en.html" ><span class="week-no">07</span><span>Classification Performance Metrics and Evaluation Methods</span></a><a href="w08-introduction-to-ai-and-agents.en.html" ><span class="week-no">08</span><span>Introduction to AI, Rational Agents, and PEAS</span></a><a href="w09-introduction-to-ml-and-nearest-neighbors.en.html" ><span class="week-no">09</span><span>Introduction to Machine Learning, k-NN, and AI Search</span></a><a href="w10-ml-data-preparation.en.html" ><span class="week-no">10</span><span>Machine Learning and Data Preparation</span></a><a href="w11-neural-networks.en.html" ><span class="week-no">11</span><span>Neural Networks and Deep Learning</span></a><a href="w12-ai-trends-and-ethics.en.html" aria-current="page"><span class="week-no">12</span><span>AI Trends, Generative AI, and AI Ethics</span></a></nav></details></aside><main id="main" class="reader"><div class="note-meta">WEEK 12 <span>2026-11-06</span></div><h1>AI Trends, Generative AI, and AI Ethics</h1><div class="reader-actions"><button data-read-week="12" aria-pressed="false">Mark as read</button><button data-print>Print this note</button></div><article class="prose"><blockquote>
+<p>Based on Lecture 12, AI Trends &#x26; AI Ethics, the Intro to Generative AI supplement, and the G2 transcript from 6 November 2026. Page references count from the first page of the main slides.</p>
+</blockquote>
+<h2 id="01-from-deep-learning-to-generative-ai">01 From deep learning to generative AI</h2>
+<p>The class reviews neural networks with a simulator and connects DNNs and CNNs to generative AI, LLMs, and agentic AI (PDF pp. 5–11). The slides use video generation and speech recognition to illustrate progress on different AI tasks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Term</th><th>What it describes</th></tr></thead><tbody><tr><td>CNN</td><td>An architecture that learns local patterns, for example in images</td></tr><tr><td>Generative AI</td><td>Systems that generate content such as text, images, or video</td></tr><tr><td>LLM</td><td>A large language model that processes and generates text in context</td></tr><tr><td>Agentic AI</td><td>Systems that pursue a goal through multiple steps and may use tools</td></tr></tbody></table></div>
+<p>To classify a task, identify its <strong>input and output</strong>. Speech recognition produces text from existing speech, while video generation from a prompt produces new video content.</p>
+<h2 id="02-ai-ethics-and-responsible-ai">02 AI ethics and responsible AI</h2>
+<p><strong>AI ethics</strong> examines how developing and using a system affects people, including who benefits, who may be harmed, and whether outcomes are fair. <strong>Responsible AI</strong> applies these questions to design, data selection, evaluation, and the roles of people involved (pp. 12–22, 28–42).</p>
+<p>The slides discuss responsibility in three places. Consider societal effects <strong>in the design process</strong>, incorporate ethical reasoning <strong>in system behavior</strong>, and define responsibilities <strong>for designers and institutions</strong>. Written principles are a starting point. Processes and outcomes show how they are put into practice.</p>
+<h2 id="03-art-and-explanations-for-users">03 ART and explanations for users</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Principle</th><th>Distinguishing question</th></tr></thead><tbody><tr><td>Accountability</td><td>How is a decision explained and justified? How can a user contest or correct it?</td></tr><tr><td>Responsibility</td><td>Who decides, oversees the system, or responds when something goes wrong?</td></tr><tr><td>Transparency</td><td>What relevant data, processes, algorithms, or limitations are disclosed?</td></tr></tbody></table></div>
+<p>The slides emphasize tailoring explanations to the audience and context. An explanation can cover both an individual decision and the system’s overall capabilities and limits (pp. 43–49).</p>
+<h2 id="04-analyze-bias-fairness-and-privacy">04 Analyze bias, fairness, and privacy</h2>
+<ul>
+<li><strong>Bias</strong> can arise in data selection, labels, modeling choices, or reporting. The class mentions reporting that omits groups and trying only one modeling approach.</li>
+<li><strong>Fairness</strong> calls for checking how outcomes and errors are distributed across relevant groups. An aggregate score can conceal group differences.</li>
+<li><strong>Privacy</strong> concerns why data is collected, who can access it, and how it is used. Consider these questions when deciding what data the system needs.</li>
+</ul>
+<p>The slides pose a tradeoff between accuracy and explainability. Compare a more accurate system that cannot explain its decisions with a less accurate one that can. Consider who bears the consequences of errors and what they need an explanation to do.</p>
+<h2 id="05-exam-review">05 Exam review</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Situation</th><th>Relevant idea</th></tr></thead><tbody><tr><td>New text or video is produced from a prompt</td><td>Generative AI</td></tr><tr><td>A system plans multiple steps and calls tools</td><td>Agentic AI</td></tr><tr><td>A decision has to be explained and justified</td><td>Accountability</td></tr><tr><td>Someone must respond when the system fails</td><td>Responsibility</td></tr><tr><td>Data sources and limitations should be disclosed</td><td>Transparency</td></tr><tr><td>Aggregate scores are good but errors are high for one group</td><td>Check bias and fairness across groups</td></tr></tbody></table></div></article><nav class="pagination" aria-label="Previous and next notes"><a href="w11-neural-networks.en.html"><small>← Previous</small>Neural Networks and Deep Learning</a><span></span></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#01-from-deep-learning-to-generative-ai">01 From deep learning to generative AI</a><a href="#02-ai-ethics-and-responsible-ai">02 AI ethics and responsible AI</a><a href="#03-art-and-explanations-for-users">03 ART and explanations for users</a><a href="#04-analyze-bias-fairness-and-privacy">04 Analyze bias, fairness, and privacy</a><a href="#05-exam-review">05 Exam review</a></nav></aside></div>
+<footer class="site-footer"><span>INT182 · Data Science & AI<br>Study summaries based on course materials</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Search the notes</h2><button data-close-dialog aria-label="Close search">×</button></div><label for="search-input">Keyword, e.g. precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">Type a keyword to start</p><ul id="search-results"></ul></dialog>
+<dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">Diagram</h2><button data-close-dialog aria-label="Close image">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="reset">Fit</button><a id="image-original" target="_blank" rel="noopener">Open original ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>
+</body></html>

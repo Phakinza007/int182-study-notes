@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="INT182 Data Science and AI notes for weeks 1–12, with diagrams and key formulas"><meta name="theme-color" content="#f7f6f3"><title>Neural Networks and Deep Learning · INT182</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script></head>
+<body data-base="../" data-page="note"><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../en.html"><span class="brand-mark">182</span><span>INT182 <small>Study notes</small></span></a><nav aria-label="Main menu"><button class="search-trigger" data-search-open aria-haspopup="dialog">Search notes <kbd>/</kbd></button><a class="lang" href="w11-neural-networks.html" lang="th">ภาษาไทย</a></nav></div></header>
+<div class="reader-layout"><aside class="reader-sidebar"><details class="week-menu" open><summary>All weeks</summary><nav aria-label="Choose a week"><a href="w01-course-intro.en.html" ><span class="week-no">01</span><span>Course Introduction and Project Structure</span></a><a href="w02-ds-ai-landscape-and-tools.en.html" ><span class="week-no">02</span><span>The DS/AI Landscape (continued) and the Orange Toolkit</span></a><a href="w03-eda-and-model-fitting.en.html" ><span class="week-no">03</span><span>EDA and Model Fitting — Box Plot, Correlation, Linear Regression</span></a><a href="w04-association-rules.en.html" ><span class="week-no">04</span><span>Association Rules — Market Basket Analysis, Apriori and Support/Confidence/Lift</span></a><a href="w05-decision-trees-and-k-means.en.html" ><span class="week-no">05</span><span>Decision Trees, K-means Clustering, and the Exam 1 scope review</span></a><a href="w06-classification-and-model-validation.en.html" ><span class="week-no">06</span><span>Classification and Model Validation</span></a><a href="w07-classification-performance-metrics.en.html" ><span class="week-no">07</span><span>Classification Performance Metrics and Evaluation Methods</span></a><a href="w08-introduction-to-ai-and-agents.en.html" ><span class="week-no">08</span><span>Introduction to AI, Rational Agents, and PEAS</span></a><a href="w09-introduction-to-ml-and-nearest-neighbors.en.html" ><span class="week-no">09</span><span>Introduction to Machine Learning, k-NN, and AI Search</span></a><a href="w10-ml-data-preparation.en.html" ><span class="week-no">10</span><span>Machine Learning and Data Preparation</span></a><a href="w11-neural-networks.en.html" aria-current="page"><span class="week-no">11</span><span>Neural Networks and Deep Learning</span></a><a href="w12-ai-trends-and-ethics.en.html" ><span class="week-no">12</span><span>AI Trends, Generative AI, and AI Ethics</span></a></nav></details></aside><main id="main" class="reader"><div class="note-meta">WEEK 11 <span>2026-10-30</span></div><h1>Neural Networks and Deep Learning</h1><div class="reader-actions"><button data-read-week="11" aria-pressed="false">Mark as read</button><button data-print>Print this note</button></div><article class="prose"><blockquote>
+<p>Based on Lecture 11, An Introduction to Neural Networks, and the G2 transcript from 30 October 2026. Page references count from the first PDF page.</p>
+</blockquote>
+<h2 id="01-the-perceptron-and-class-boundaries">01 The perceptron and class boundaries</h2>
+<p>A perceptron computes the weighted sum <code>z = w·x + b</code> and applies an activation function to produce an output. Here <code>w</code> contains the weights and <code>b</code> is the bias. In the slides’ AND-gate example, the output is 1 when both inputs are 1.</p>
+<p>A single perceptron uses a linear boundary and works with <strong>linearly separable</strong> classes. AND can be separated by one line, while XOR requires a more complex boundary (PDF pp. 6–7, 23–39).</p>
+<h2 id="02-from-one-neuron-to-multiple-layers">02 From one neuron to multiple layers</h2>
+<p>The <strong>input layer</strong> receives features, <strong>hidden layers</strong> form intermediate representations, and the <strong>output layer</strong> produces predictions. Each layer computes <code>h = f(Wx + b)</code>, where <code>f</code> is an activation such as sigmoid, tanh, or ReLU. Composing linear transformations and biases alone still gives a single affine transformation. <strong>Nonlinear activations</strong> let the model learn more complex boundaries (pp. 39–52).</p>
+<h2 id="03-how-models-learn">03 How models learn</h2>
+<ol>
+<li>The <strong>forward pass</strong> computes the prediction from the input through the layers.</li>
+<li>The <strong>loss</strong> measures discrepancy between the prediction and the target.</li>
+<li><strong>Backpropagation</strong> computes gradients of the loss backward through the layers.</li>
+<li><strong>Gradient descent</strong> uses the gradients to update parameters, e.g. <code>w_new = w_old − η × gradient</code>, where <code>η</code> is the learning rate.</li>
+</ol>
+<p>The learning rate sets the scale of the step. A very small step can slow training, while a very large one can overshoot a low-loss region. The class discusses SGD, and the slides compare updates based on subsets of the training data (pp. 54–63).</p>
+<h2 id="04-match-architectures-to-tasks">04 Match architectures to tasks</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Architecture</th><th>Idea and example from the slides</th></tr></thead><tbody><tr><td>MLP</td><td>Feedforward layers for input–output relationships such as predicting house prices</td></tr><tr><td>CNN</td><td>Learns kernels for local patterns, such as distinguishing cats from dogs in images</td></tr><tr><td>RNN</td><td>Reuses state across steps in sequential data</td></tr><tr><td>Autoencoder</td><td>Encodes an input into a representation and reconstructs it, as in image compression</td></tr></tbody></table></div>
+<h2 id="05-read-training-curves">05 Read training curves</h2>
+<ul>
+<li><strong>Underfitting</strong> occurs when the model fits the training data poorly and training loss remains high.</li>
+<li><strong>Overfitting</strong> is suggested by low training loss with much higher validation loss, or by validation loss rising as training loss continues to fall.</li>
+<li>Inspect the values and trends across epochs. The gap alone is insufficient to diagnose the model (pp. 78–84).</li>
+</ul>
+<h2 id="06-exam-review">06 Exam review</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Question</th><th>Key idea</th></tr></thead><tbody><tr><td>Can a single perceptron separate XOR?</td><td>No single linear boundary separates it</td></tr><tr><td>Why use nonlinear activation in hidden layers?</td><td>To represent more complex relationships</td></tr><tr><td>What does backpropagation do?</td><td>Computes gradients</td></tr><tr><td>What does gradient descent do?</td><td>Uses gradients to update weights</td></tr><tr><td>Training loss falls while validation loss rises</td><td>A sign of overfitting</td></tr></tbody></table></div></article><nav class="pagination" aria-label="Previous and next notes"><a href="w10-ml-data-preparation.en.html"><small>← Previous</small>Machine Learning and Data Preparation</a><a href="w12-ai-trends-and-ethics.en.html"><small>Next →</small>AI Trends, Generative AI, and AI Ethics</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#01-the-perceptron-and-class-boundaries">01 The perceptron and class boundaries</a><a href="#02-from-one-neuron-to-multiple-layers">02 From one neuron to multiple layers</a><a href="#03-how-models-learn">03 How models learn</a><a href="#04-match-architectures-to-tasks">04 Match architectures to tasks</a><a href="#05-read-training-curves">05 Read training curves</a><a href="#06-exam-review">06 Exam review</a></nav></aside></div>
+<footer class="site-footer"><span>INT182 · Data Science & AI<br>Study summaries based on course materials</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Search the notes</h2><button data-close-dialog aria-label="Close search">×</button></div><label for="search-input">Keyword, e.g. precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">Type a keyword to start</p><ul id="search-results"></ul></dialog>
+<dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">Diagram</h2><button data-close-dialog aria-label="Close image">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="reset">Fit</button><a id="image-original" target="_blank" rel="noopener">Open original ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>
+</body></html>

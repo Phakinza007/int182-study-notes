@@ -1,0 +1,87 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="สรุป INT182 Data Science และ AI สัปดาห์ 1–12 พร้อมไดอะแกรมและสูตรสำคัญ"><meta name="theme-color" content="#f7f6f3"><title>Neural Networks และ Deep Learning · INT182</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script></head>
+<body data-base="../" data-page="note"><a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark">182</span><span>INT182 <small>Study notes</small></span></a><nav aria-label="เมนูหลัก"><button class="search-trigger" data-search-open aria-haspopup="dialog">ค้นหาเนื้อหา <kbd>/</kbd></button><a class="lang" href="w11-neural-networks.en.html" lang="en">English</a></nav></div></header>
+<div class="reader-layout"><aside class="reader-sidebar"><details class="week-menu" open><summary>ทุกสัปดาห์</summary><nav aria-label="เลือกสัปดาห์"><a href="w01-course-intro.html" ><span class="week-no">01</span><span>แนะนำวิชา + โครงสร้างโปรเจกต์</span></a><a href="w02-ds-ai-landscape-and-tools.html" ><span class="week-no">02</span><span>ภาพรวม DS/AI (ต่อ) + เครื่องมือ Orange</span></a><a href="w03-eda-and-model-fitting.html" ><span class="week-no">03</span><span>EDA และ Model Fitting — Box Plot, Correlation, Linear Regression</span></a><a href="w04-association-rules.html" ><span class="week-no">04</span><span>Association Rules — Market Basket Analysis, Apriori และ Support/Confidence/Lift</span></a><a href="w05-decision-trees-and-k-means.html" ><span class="week-no">05</span><span>Decision Trees, K-means Clustering และการทวนขอบเขต Exam 1</span></a><a href="w06-classification-and-model-validation.html" ><span class="week-no">06</span><span>Classification และการตรวจสอบโมเดล</span></a><a href="w07-classification-performance-metrics.html" ><span class="week-no">07</span><span>Classification Performance Metrics และการเลือกวิธีประเมิน</span></a><a href="w08-introduction-to-ai-and-agents.html" ><span class="week-no">08</span><span>พื้นฐาน AI, Rational Agents และ PEAS</span></a><a href="w09-introduction-to-ml-and-nearest-neighbors.html" ><span class="week-no">09</span><span>พื้นฐาน Machine Learning, k-NN และ AI Search</span></a><a href="w10-ml-data-preparation.html" ><span class="week-no">10</span><span>Machine Learning และการเตรียมข้อมูล</span></a><a href="w11-neural-networks.html" aria-current="page"><span class="week-no">11</span><span>Neural Networks และ Deep Learning</span></a><a href="w12-ai-trends-and-ethics.html" ><span class="week-no">12</span><span>AI Trends, Generative AI และ AI Ethics</span></a></nav></details></aside><main id="main" class="reader"><div class="note-meta">WEEK 11 <span>2026-10-30</span></div><h1>Neural Networks และ Deep Learning</h1><div class="reader-actions"><button data-read-week="11" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button><button data-print>พิมพ์บทนี้</button></div><article class="prose"><blockquote>
+<p>อ้างอิงสไลด์ Lecture 11 An Introduction to Neural Networks และ transcript คาบ G2 วันที่ 30 ต.ค. 2026 เลขหน้าด้านล่างนับจากหน้าแรกของ PDF</p>
+</blockquote>
+<h2 id="01-perceptron-และเส้นแบ่งคลาส">01 Perceptron และเส้นแบ่งคลาส</h2>
+<p>Perceptron คำนวณผลรวมถ่วงน้ำหนัก <code>z = w·x + b</code> แล้วใช้ activation function กำหนด output โดย <code>w</code> คือ weights และ <code>b</code> คือ bias ตัวอย่าง AND gate ในสไลด์มี output เป็น 1 เมื่อ input ทั้งสองเป็น 1</p>
+<p>Perceptron เดี่ยวใช้เส้นหรือระนาบแบ่งคลาส จึงทำงานได้กับคลาสที่ <strong>linearly separable</strong> ตัวอย่างสำคัญคือ AND แยกได้ด้วยเส้นเดียว แต่ XOR แยกด้วยเส้นเดียวไม่ได้ (PDF หน้า 6–7, 23–39)</p>
+<h2 id="02-จาก-neuron-เดียวเป็นหลายชั้น">02 จาก neuron เดียวเป็นหลายชั้น</h2>
+<p><strong>Input layer</strong> รับ features, <strong>hidden layers</strong> สร้างตัวแทนข้อมูลระหว่างทาง และ <strong>output layer</strong> ให้ค่าทำนาย ในแต่ละชั้นคำนวณ <code>h = f(Wx + b)</code> โดย <code>f</code> เป็น activation เช่น sigmoid, tanh หรือ ReLU สไลด์ย้ำว่าเมื่อซ้อนเพียงการแปลงเชิงเส้นและ bias ผลรวมยังยุบเป็นการแปลงแบบเดียวได้ จึงต้องมี <strong>nonlinear activation</strong> เพื่อเรียนรู้ขอบเขตที่ซับซ้อนขึ้น (หน้า 39–52)</p>
+<h2 id="03-โมเดลเรียนรู้อย่างไร">03 โมเดลเรียนรู้อย่างไร</h2>
+<ol>
+<li><strong>Forward pass</strong> คำนวณ prediction จาก input ผ่านแต่ละชั้น</li>
+<li><strong>Loss</strong> วัดความคลาดเคลื่อนระหว่าง prediction กับ target</li>
+<li><strong>Backpropagation</strong> คำนวณ gradient ของ loss ย้อนผ่านชั้นต่าง ๆ</li>
+<li><strong>Gradient descent</strong> ใช้ gradient ปรับพารามิเตอร์ เช่น <code>w_new = w_old − η × gradient</code> โดย <code>η</code> คือ learning rate</li>
+</ol>
+<p>Learning rate กำหนดขนาดก้าวเมื่อเทียบกับ gradient ก้าวเล็กมากฝึกได้ช้า ส่วนก้าวใหญ่มากอาจข้ามบริเวณ loss ต่ำ ในคาบมีการพูดถึง SGD และสไลด์เปรียบเทียบการใช้ข้อมูลย่อยเพื่ออัปเดตพารามิเตอร์ (หน้า 54–63)</p>
+<h2 id="04-จับคู่สถาปัตยกรรมกับงาน">04 จับคู่สถาปัตยกรรมกับงาน</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>สถาปัตยกรรม</th><th>แนวคิดและตัวอย่างจากสไลด์</th></tr></thead><tbody><tr><td>MLP</td><td>ชั้นรับส่งข้อมูลไปข้างหน้า ใช้กับความสัมพันธ์ input–output เช่น ทำนายราคาบ้าน</td></tr><tr><td>CNN</td><td>เรียนรู้ kernels เพื่อจับลวดลายเฉพาะที่ เช่น จำแนกภาพแมวกับสุนัข</td></tr><tr><td>RNN</td><td>ส่งสถานะย้อนกลับไปใช้กับข้อมูลลำดับ</td></tr><tr><td>Autoencoder</td><td>เข้ารหัสข้อมูลเป็นตัวแทนแล้วถอดกลับ เช่น งานบีบอัดภาพ</td></tr></tbody></table></div>
+<h2 id="05-อ่าน-training-curves">05 อ่าน training curves</h2>
+<ul>
+<li><strong>Underfitting</strong> เมื่อโมเดลยังเรียนรู้ข้อมูลฝึกได้ไม่ดีและ training loss ยังสูง</li>
+<li><strong>Overfitting</strong> เมื่อ training loss ต่ำ แต่ validation loss สูงกว่ามาก หรือเริ่มสูงขึ้นขณะที่ training loss ลดต่อ</li>
+<li>ดูทั้งระดับ loss และแนวโน้มตาม epoch ความต่างระหว่างเส้นอย่างเดียวไม่พอสำหรับสรุปสภาพโมเดล (หน้า 78–84)</li>
+</ul>
+<h2 id="06-ตารางสรุปก่อนสอบ">06 ตารางสรุปก่อนสอบ</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>คำถาม</th><th>จุดจำ</th></tr></thead><tbody><tr><td>Perceptron เดี่ยวแยก XOR ได้ไหม</td><td>ไม่ได้ด้วยเส้นแบ่งเดียว</td></tr><tr><td>ทำไม hidden layer ใช้ nonlinear activation</td><td>ให้โมเดลแทนความสัมพันธ์ที่ซับซ้อนขึ้น</td></tr><tr><td>Backpropagation ทำอะไร</td><td>คำนวณ gradients</td></tr><tr><td>Gradient descent ทำอะไร</td><td>ใช้ gradients อัปเดต weights</td></tr><tr><td>Training loss ลด แต่ validation loss สูงขึ้น</td><td>สัญญาณของ overfitting</td></tr></tbody></table></div></article><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w10-ml-data-preparation.html"><small>← บทก่อนหน้า</small>Machine Learning และการเตรียมข้อมูล</a><a href="w12-ai-trends-and-ethics.html"><small>บทถัดไป →</small>AI Trends, Generative AI และ AI Ethics</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#01-perceptron-และเส้นแบ่งคลาส">01 Perceptron และเส้นแบ่งคลาส</a><a href="#02-จาก-neuron-เดียวเป็นหลายชั้น">02 จาก neuron เดียวเป็นหลายชั้น</a><a href="#03-โมเดลเรียนรู้อย่างไร">03 โมเดลเรียนรู้อย่างไร</a><a href="#04-จับคู่สถาปัตยกรรมกับงาน">04 จับคู่สถาปัตยกรรมกับงาน</a><a href="#05-อ่าน-training-curves">05 อ่าน training curves</a><a href="#06-ตารางสรุปก่อนสอบ">06 ตารางสรุปก่อนสอบ</a></nav></aside></div>
+<footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
+<dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>
+</body></html>
