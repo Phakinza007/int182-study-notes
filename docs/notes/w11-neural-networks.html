@@ -16,6 +16,7 @@
 <li><strong>Backpropagation</strong> คำนวณ gradient ของ loss ย้อนผ่านชั้นต่าง ๆ</li>
 <li><strong>Gradient descent</strong> ใช้ gradient ปรับพารามิเตอร์ เช่น <code>w_new = w_old − η × gradient</code> โดย <code>η</code> คือ learning rate</li>
 </ol>
+<figure class="figure"><a href="../assets/w11-neural-networks/w11-training-loop.svg" target="_blank" rel="noopener" class="diagram-link" aria-label="ขยายภาพ: วงจรฝึก Neural Network จากทำนายและวัด loss ไปสู่การหา gradient และอัปเดต weights"><img src="../assets/w11-neural-networks/w11-training-loop.svg" alt="วงจรฝึก Neural Network จากทำนายและวัด loss ไปสู่การหา gradient และอัปเดต weights" loading="lazy" decoding="async"></a><figcaption>วงจรฝึก Neural Network จากทำนายและวัด loss ไปสู่การหา gradient และอัปเดต weights<a href="../assets/w11-neural-networks/w11-training-loop.svg" target="_blank" rel="noopener" class="diagram-link figure-open">ขยายภาพ ↗</a></figcaption></figure>
 <p>Learning rate กำหนดขนาดก้าวเมื่อเทียบกับ gradient ก้าวเล็กมากฝึกได้ช้า ส่วนก้าวใหญ่มากอาจข้ามบริเวณ loss ต่ำ ในคาบมีการพูดถึง SGD และสไลด์เปรียบเทียบการใช้ข้อมูลย่อยเพื่ออัปเดตพารามิเตอร์ (หน้า 54–63)</p>
 <h2 id="04-จับคู่สถาปัตยกรรมกับงาน">04 จับคู่สถาปัตยกรรมกับงาน</h2>
 

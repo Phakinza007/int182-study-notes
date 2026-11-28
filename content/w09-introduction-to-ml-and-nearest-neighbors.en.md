@@ -35,7 +35,17 @@ A solution is a sequence of actions from the initial state to a goal. The optima
 | Greedy best-first | Lowest `h(n)`, the estimated cost to reach the goal. |
 | A* | Lowest `g(n) + h(n)`, including the cost incurred so far. |
 
-An admissible heuristic never overestimates the true remaining cost. In **minimax**, MAX chooses the largest value and MIN chooses the smallest. **Alpha–beta pruning** skips branches that cannot affect the choice. Depth-limited minimax estimates a position’s value when it stops before the end of the game.
+**Admissible** means `h(n)` never exceeds the true remaining cost. **Consistent** means `h(n) ≤ c(n, n′) + h(n′)` for every step from `n` to `n′`. The lecture notes discuss these conditions when explaining optimal A* graph search (pp. 7–8).
+
+### Worked example: Greedy and A*
+
+Suppose the frontier contains A with `g = 6, h = 1` and B with `g = 2, h = 3`. Greedy expands A because `1 < 3`. A* expands B because `2 + 3 < 6 + 1`. This example shows the next expansion, rather than the final solution.
+
+![Greedy picks A by h, while A* picks B by g plus h](./assets/w09-introduction-to-ml-and-nearest-neighbors/w9-greedy-vs-astar.svg)
+
+### Adversarial search
+
+In **minimax**, MAX chooses the largest value and MIN chooses the smallest. **Alpha–beta pruning** skips branches that cannot affect the choice. Depth-limited minimax estimates a position’s value when it stops before the end of the game.
 
 ## 02 What is machine learning?
 

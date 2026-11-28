@@ -24,6 +24,8 @@ The **input layer** receives features, **hidden layers** form intermediate repre
 3. **Backpropagation** computes gradients of the loss backward through the layers.
 4. **Gradient descent** uses the gradients to update parameters, e.g. `w_new = w_old − η × gradient`, where `η` is the learning rate.
 
+![Neural network training loop from prediction and loss to gradients and weight updates](./assets/w11-neural-networks/w11-training-loop.svg)
+
 The learning rate sets the scale of the step. A very small step can slow training, while a very large one can overshoot a low-loss region. The class discusses SGD, and the slides compare updates based on subsets of the training data (pp. 54–63).
 
 ## 04 Match architectures to tasks

@@ -20,6 +20,10 @@ The class reviews neural networks with a simulator and connects DNNs and CNNs to
 
 To classify a task, identify its **input and output**. Speech recognition produces text from existing speech, while video generation from a prompt produces new video content.
 
+**Trends in the lecture slides (pp. 3–4).** The reported AI performance increased while costs fell, and the performance gaps between leading models narrowed. These are observations from the examples referenced in class.
+
+![Three reported AI trends: higher performance, lower cost, and narrower gaps among leading models](./assets/w12-ai-trends-and-ethics/w12-trend-directions.svg)
+
 ## 02 AI ethics and responsible AI
 
 **AI ethics** examines how developing and using a system affects people, including who benefits, who may be harmed, and whether outcomes are fair. **Responsible AI** applies these questions to design, data selection, evaluation, and the roles of people involved (pp. 12–22, 28–42).

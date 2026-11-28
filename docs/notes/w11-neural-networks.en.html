@@ -16,6 +16,7 @@
 <li><strong>Backpropagation</strong> computes gradients of the loss backward through the layers.</li>
 <li><strong>Gradient descent</strong> uses the gradients to update parameters, e.g. <code>w_new = w_old − η × gradient</code>, where <code>η</code> is the learning rate.</li>
 </ol>
+<figure class="figure"><a href="../assets/w11-neural-networks/w11-training-loop.svg" target="_blank" rel="noopener" class="diagram-link" aria-label="Enlarge image: Neural network training loop from prediction and loss to gradients and weight updates"><img src="../assets/w11-neural-networks/w11-training-loop.svg" alt="Neural network training loop from prediction and loss to gradients and weight updates" loading="lazy" decoding="async"></a><figcaption>Neural network training loop from prediction and loss to gradients and weight updates<a href="../assets/w11-neural-networks/w11-training-loop.svg" target="_blank" rel="noopener" class="diagram-link figure-open">Enlarge ↗</a></figcaption></figure>
 <p>The learning rate sets the scale of the step. A very small step can slow training, while a very large one can overshoot a low-loss region. The class discusses SGD, and the slides compare updates based on subsets of the training data (pp. 54–63).</p>
 <h2 id="04-match-architectures-to-tasks">04 Match architectures to tasks</h2>
 

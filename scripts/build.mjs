@@ -38,6 +38,7 @@ const find = (week,lang) => notes.find(n => n.week === week && n.lang === lang);
 const href = n => `notes/${n.slug}.html`;
 const t = (lang,th,en) => lang === 'en' ? en : th;
 const gallery = [];
+const diagramCaptions = new Map();
 const search = [];
 
 function decorate(note) {
@@ -67,7 +68,10 @@ function decorate(note) {
         el.tagName = 'figure';
         el.properties = {className:['figure']};
         el.children = [node('a',{href:`../${asset}`, target:'_blank', rel:'noopener', className:['diagram-link'], 'aria-label':t(note.lang,`ขยายภาพ: ${caption}`,`Enlarge image: ${caption}`)},[img]), node('figcaption',{},[text(caption),node('a',{href:`../${asset}`,target:'_blank',rel:'noopener',className:['diagram-link','figure-open']},[text(t(note.lang,'ขยายภาพ ↗','Enlarge ↗'))])])];
-        if (note.lang === 'th' && img.properties.src.endsWith('.svg')) gallery.push({src:asset,caption,week:note.week,link:href(note)});
+        if (img.properties.src.endsWith('.svg')) {
+          diagramCaptions.set(`${note.lang}:${asset}`, caption);
+          if (note.lang === 'th') gallery.push({src:asset,caption,week:note.week});
+        }
       }
       if (el.tagName === 'table' && parent?.tagName !== 'div') {
         parent.children[index] = node('div',{className:['table-scroll'],tabIndex:0,role:'region','aria-label':t(note.lang,'ตาราง เลื่อนแนวนอนได้','Table, scroll horizontally')},[el]);
@@ -152,9 +156,9 @@ for (const lang of ['th','en']) {
     {title:t(lang,'อ.พรชัย · 10 ข้อ','Pornchai · 10 questions'),weeks:[6,13]}
   ];
 
-  const body = `<main id="main" class="home"><section class="hero"><div><p class="eyebrow">DATA SCIENCE & ARTIFICIAL INTELLIGENCE</p><h1>${t(lang,'สรุปสอบปลายภาค<br>INT182','INT182<br>Final exam review')}</h1><p class="hero-copy">${t(lang,'เฉพาะหัวข้อในประกาศสอบปลายภาค 60 ข้อ เวลา 2 ชั่วโมง','Announced final exam topics. 60 multiple-choice questions in 2 hours.')}</p><a class="primary" href="#weeks">${t(lang,'ดูแผนผังข้อสอบ','View topic map')} <span>↗</span></a><a class="secondary" href="#diagrams">${t(lang,'ดูไดอะแกรม','Browse diagrams')} ↓</a></div><figure class="hero-visual"><span>08 / RATIONAL AGENT</span><a class="diagram-link" href="assets/w08-introduction-to-ai-and-agents/w8-agent-loop.svg" target="_blank" rel="noopener" aria-label="${t(lang,'ขยายวงจร AI Agent','Enlarge AI agent loop')}"><img src="assets/w08-introduction-to-ai-and-agents/w8-agent-loop.svg" alt="${t(lang,'วงจรการรับรู้และการกระทำของ AI Agent','AI agent perception and action loop')}"></a><figcaption>${t(lang,'มองภาพรวม แล้วค่อยลงรายละเอียด','Start with the big picture.')}</figcaption></figure></section>
+  const body = `<main id="main" class="home"><header class="exam-intro"><h1>${t(lang,'สรุปสอบปลายภาค INT182','INT182 final exam review')}</h1><p>${t(lang,'ปรนัย 60 ข้อ · 2 ชั่วโมง','60 multiple-choice questions · 2 hours')}</p><a href="#diagrams">${t(lang,'ไดอะแกรมประกอบบทเรียน','Lesson diagrams')} ↓</a></header>
 ${examOutline(lang, topics)}
-<section id="diagrams" class="diagrams-section"><h2>${t(lang,'ทบทวนด้วยไดอะแกรม','Review with diagrams')}</h2><p class="section-intro">${t(lang,'กดภาพเพื่อขยาย แล้วเลือกอ่านคำอธิบายในบทเรียน','Enlarge a diagram or read its explanation in the note.')}</p><div class="diagram-filters" role="group" aria-label="${t(lang,'กรองไดอะแกรมตามสัปดาห์','Filter diagrams by week')}">${['all','6','7','8','9'].map((w,i)=>`<button data-filter="${w}" aria-pressed="${i===0}">${w==='all'?t(lang,'ทั้งหมด','All'):`Week ${w}`}</button>`).join('')}</div><div class="diagram-grid">${gallery.map(g=>`<figure data-diagram-week="${g.week}"><a class="diagram-link diagram-thumb" href="${g.src}" target="_blank" rel="noopener" aria-label="${esc(t(lang,`ขยายภาพ: ${g.caption}`,`Enlarge Week ${g.week} diagram`))}"><img src="${g.src}" alt="${esc(en?path.basename(g.src,'.svg').replace(/^w\d+-/,'').replaceAll('-',' '):g.caption)}" loading="lazy"></a><figcaption><span>WEEK ${g.week}</span><a href="${href(find(g.week,lang))}">${esc(en?path.basename(g.src,'.svg').replace(/^w\d+-/,'').replaceAll('-',' '):g.caption)} ↗</a></figcaption></figure>`).join('')}</div></section>
+<section id="diagrams" class="diagrams-section"><h2>${t(lang,'ทบทวนด้วยไดอะแกรม','Review with diagrams')}</h2><p class="section-intro">${t(lang,'กดภาพเพื่อขยาย แล้วเลือกอ่านคำอธิบายในบทเรียน','Enlarge a diagram or read its explanation in the note.')}</p><div class="diagram-filters" role="group" aria-label="${t(lang,'กรองไดอะแกรมตามสัปดาห์','Filter diagrams by week')}">${['all',...new Set(gallery.map(g=>String(g.week)))].map((w,i)=>`<button data-filter="${w}" aria-pressed="${i===0}">${w==='all'?t(lang,'ทั้งหมด','All'):w==='13'?t(lang,'Data Visualization','Data Visualization'):`Week ${w}`}</button>`).join('')}</div><div class="diagram-grid">${gallery.map(g=>`<figure data-diagram-week="${g.week}"><a class="diagram-link diagram-thumb" href="${g.src}" target="_blank" rel="noopener" aria-label="${esc(t(lang,`ขยายภาพ: ${g.caption}`,`Enlarge Week ${g.week} diagram`))}"><img src="${g.src}" alt="${esc(diagramCaptions.get(`${lang}:${g.src}`) ?? g.caption)}" loading="lazy"></a><figcaption><span>${g.week===13?'DATA VISUALIZATION':`WEEK ${g.week}`}</span><a href="${href(find(g.week,lang))}">${esc(diagramCaptions.get(`${lang}:${g.src}`) ?? g.caption)} ↗</a></figcaption></figure>`).join('')}</div></section>
 <section class="source-note"><h2>${t(lang,'เกี่ยวกับสรุปนี้','About these notes')}</h2><p>${t(lang,'อิงขอบเขตจากประกาศรายวิชา Classification & Clustering ใช้เนื้อหาหลัง Exam#1 และ Data Visualization ใช้ขอบเขตคาบ 11/13 พ.ย.','The course announcement limits Classification & Clustering to material after Exam 1 and Data Visualization to the 11/13 November classes.')}</p></section></main>`;
   await writeFile(`${out}/${en?'en':'index'}.html`,shell({lang,title:t(lang,'สรุปบทเรียน','Study notes'),toggle:en?'index.html':'en.html',body}));
 }

@@ -24,6 +24,8 @@ Perceptron เดี่ยวใช้เส้นหรือระนาบแ
 3. **Backpropagation** คำนวณ gradient ของ loss ย้อนผ่านชั้นต่าง ๆ
 4. **Gradient descent** ใช้ gradient ปรับพารามิเตอร์ เช่น `w_new = w_old − η × gradient` โดย `η` คือ learning rate
 
+![วงจรฝึก Neural Network จากทำนายและวัด loss ไปสู่การหา gradient และอัปเดต weights](./assets/w11-neural-networks/w11-training-loop.svg)
+
 Learning rate กำหนดขนาดก้าวเมื่อเทียบกับ gradient ก้าวเล็กมากฝึกได้ช้า ส่วนก้าวใหญ่มากอาจข้ามบริเวณ loss ต่ำ ในคาบมีการพูดถึง SGD และสไลด์เปรียบเทียบการใช้ข้อมูลย่อยเพื่ออัปเดตพารามิเตอร์ (หน้า 54–63)
 
 ## 04 จับคู่สถาปัตยกรรมกับงาน

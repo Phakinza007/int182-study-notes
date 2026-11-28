@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="343" viewBox="0 0 720 343" role="img" aria-labelledby="title desc">
+<title id="title">Neural network training</title><desc id="desc">Follow one weight update</desc>
+<rect width="720" height="343" rx="16" fill="#f5f8f3"/>
+<g font-family="Arial,sans-serif">
+<text x="24" y="39" fill="#202d27" font-size="27" font-weight="700">Neural network training</text>
+<text x="24" y="65" fill="#47594f" font-size="16" font-weight="400">Follow one weight update</text>
+<rect x="24" y="88" width="330" height="88" rx="9" fill="white" stroke="#c7d7c8"/>
+<text x="38" y="119" fill="#346538" font-size="20" font-weight="700">1. Forward pass</text>
+<text x="38" y="143" fill="#47594f" font-size="16" font-weight="400">Inputs → prediction</text>
+<rect x="366" y="88" width="330" height="88" rx="9" fill="white" stroke="#c7d7c8"/>
+<text x="380" y="119" fill="#346538" font-size="20" font-weight="700">2. Loss</text>
+<text x="380" y="143" fill="#47594f" font-size="16" font-weight="400">Compare prediction with target</text>
+<rect x="24" y="190" width="330" height="88" rx="9" fill="white" stroke="#c7d7c8"/>
+<text x="38" y="221" fill="#346538" font-size="20" font-weight="700">3. Backpropagation</text>
+<text x="38" y="245" fill="#47594f" font-size="16" font-weight="400">Compute gradients of the loss</text>
+<rect x="366" y="190" width="330" height="88" rx="9" fill="white" stroke="#c7d7c8"/>
+<text x="380" y="221" fill="#346538" font-size="20" font-weight="700">4. Weight update</text>
+<text x="380" y="245" fill="#47594f" font-size="16" font-weight="400">w ← w − learning rate × gradient</text>
+<text x="24" y="324" fill="#346538" font-size="16" font-weight="700">Repeat the cycle with the next training data.</text>
+</g></svg>

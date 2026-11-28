@@ -43,3 +43,8 @@ dialog{border:1px solid var(--line);border-radius:var(--radius);padding:24px;bac
   .outline-branch ul { margin-left: 10px; padding-left: 14px; }
   .outline-node::before { left: -15px; width: 14px; }
 }
+
+.exam-intro { padding: 32px 0 8px; text-align: center; }
+.exam-intro h1 { font-size: clamp(25px, 3.2vw, 38px); }
+.exam-intro p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.exam-intro a { display: inline-block; margin-top: 4px; color: var(--accent); font-size: 13px; }
