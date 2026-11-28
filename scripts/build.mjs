@@ -18,6 +18,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const node = (tagName, properties, children = []) => ({type:'element', tagName, properties, children});
 const text = value => ({type:'text', value});
 const examWeeks = [6, 7, 8, 9, 10, 11, 12, 13];
+const quizzes = JSON.parse(await readFile('content/final-exam-quizzes.json', 'utf8'));
 const notes = [];
 for (const file of (await readdir('content')).filter(f => /^w\d+.*\.md$/.test(f)).sort()) {
   const raw = await readFile(`content/${file}`, 'utf8');
@@ -29,6 +30,12 @@ for (const file of (await readdir('content')).filter(f => /^w\d+.*\.md$/.test(f)
 }
 for (const week of examWeeks) {
   for (const lang of ['th', 'en']) {
+    const questions = quizzes[lang]?.[week];
+    if (questions?.length !== 3 || questions.some(q =>
+      !q.q || !q.why || q.options?.length !== 4 || q.options.some(option => !option.trim()) ||
+      !Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3)) {
+      throw new Error(`Expected three complete ${lang} quiz questions for week ${week}`);
+    }
     if (notes.filter(n => n.week === week && n.lang === lang).length !== 1) {
       throw new Error(`Expected one ${lang} exam note for week ${week}`);
     }
@@ -100,15 +107,44 @@ await cp('public',out,{recursive:true});
 await cp('content/assets',`${out}/assets`,{recursive:true});
 await writeFile(`${out}/.nojekyll`,'');
 
+const quizHeading = lang => t(lang, 'Quiz ท้ายบท', 'Chapter quiz');
+
+function renderQuiz(week, lang) {
+  const fields = quizzes[lang][week].map((question, index) => {
+    const options = question.options.map((option, choice) => {
+      const letter = 'ABCD'[choice];
+      return `<label class="quiz-option"><input type="radio" name="q${index+1}" value="${choice}" required>
+        <span><strong>${letter}.</strong> ${esc(option)}</span></label>`;
+    }).join('');
+    const answer = `<strong>${'ABCD'[question.answer]}. ${esc(question.options[question.answer])}</strong>`;
+    return `<fieldset class="quiz-question" data-answer="${question.answer}">
+      <legend>${index+1}. ${esc(question.q)}</legend>
+      <div class="quiz-options">${options}</div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> ${t(lang,'เฉลย','Answer')}: ${answer}<br>${esc(question.why)}</p>
+    </fieldset>`;
+  }).join('');
+  return `<section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">${quizHeading(lang)}</h2>
+    <p>${t(lang,'เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล','Answer all three questions, then check your score and see the explanations.')}</p>
+    <form data-chapter-quiz>
+      ${fields}
+      <div class="quiz-actions"><button type="submit" hidden>${t(lang,'ตรวจคะแนน','Check answers')}</button>
+      <button type="reset" hidden>${t(lang,'ทำใหม่','Try again')}</button>
+      <output role="status" aria-live="polite" tabindex="-1"></output></div>
+    </form>
+    <noscript><p>${t(lang,'เปิด JavaScript เพื่อใช้ตัวตรวจคะแนน','Enable JavaScript to check your answers.')}</p></noscript>
+  </section>`;
+}
+
 for (const note of notes) {
   note.headings = [];
   const processor = unified().use(remarkParse).use(remarkGfm).use(remarkCloze).use(remarkRehype,{allowDangerousHtml:true}).use(rehypeRaw).use(rehypeSanitize,{...defaultSchema,tagNames:[...defaultSchema.tagNames,'mark']}).use(rehypeSlug).use(decorate(note)).use(rehypeStringify);
   const html = String(await processor.process(note.markdown));
   const lang = note.lang;
   const sidebar = `<details class="week-menu" open><summary>${t(lang,'ทุกสัปดาห์','All weeks')}</summary><nav aria-label="${t(lang,'เลือกสัปดาห์','Choose a week')}">${notes.filter(n=>n.lang===lang).map(n=>`<a href="${n.slug}.html" ${n.week===note.week?'aria-current="page"':''}><span class="week-no">${String(n.week).padStart(2,'0')}</span><span>${esc(n.title)}</span></a>`).join('')}</nav></details>`;
-  const toc = `<nav class="toc" aria-label="${t(lang,'สารบัญบทนี้','On this page')}"><strong>${t(lang,'ในบทนี้','On this page')}</strong>${note.headings.map(h=>`<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav>`;
+  const toc = `<nav class="toc" aria-label="${t(lang,'สารบัญบทนี้','On this page')}"><strong>${t(lang,'ในบทนี้','On this page')}</strong>${note.headings.map(h=>`<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}<a href="#quiz">${quizHeading(lang)}</a></nav>`;
   const prev = find(note.week-1,lang), next = find(note.week+1,lang);
-  const body = `<div class="reader-layout"><aside class="reader-sidebar">${sidebar}</aside><main id="main" class="reader"><div class="note-meta">${note.week===13?'DATA VISUALIZATION':`WEEK ${String(note.week).padStart(2,'0')}`} <span>${esc(note.date)}</span></div><h1>${esc(note.title)}</h1><div class="reader-actions"><button data-read-week="${note.week}" aria-pressed="false">${t(lang,'ทำเครื่องหมายว่าอ่านแล้ว','Mark as read')}</button><button data-print>${t(lang,'พิมพ์บทนี้','Print this note')}</button></div><article class="prose">${html}</article><nav class="pagination" aria-label="${t(lang,'บทก่อนหน้าและถัดไป','Previous and next notes')}">${prev?`<a href="${prev.slug}.html"><small>← ${t(lang,'บทก่อนหน้า','Previous')}</small>${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><small>${t(lang,'บทถัดไป','Next')} →</small>${esc(next.title)}</a>`:'<span></span>'}</nav></main><aside class="toc-sidebar">${toc}</aside></div>`;
+  const body = `<div class="reader-layout"><aside class="reader-sidebar">${sidebar}</aside><main id="main" class="reader"><div class="note-meta">${note.week===13?'DATA VISUALIZATION':`WEEK ${String(note.week).padStart(2,'0')}`} <span>${esc(note.date)}</span></div><h1>${esc(note.title)}</h1><div class="reader-actions"><button data-read-week="${note.week}" aria-pressed="false">${t(lang,'ทำเครื่องหมายว่าอ่านแล้ว','Mark as read')}</button><button data-print>${t(lang,'พิมพ์บทนี้','Print this note')}</button><a class="quiz-jump" href="#quiz">${quizHeading(lang)} ↓</a></div><article class="prose">${html}</article>${renderQuiz(note.week,lang)}<nav class="pagination" aria-label="${t(lang,'บทก่อนหน้าและถัดไป','Previous and next notes')}">${prev?`<a href="${prev.slug}.html"><small>← ${t(lang,'บทก่อนหน้า','Previous')}</small>${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><small>${t(lang,'บทถัดไป','Next')} →</small>${esc(next.title)}</a>`:'<span></span>'}</nav></main><aside class="toc-sidebar">${toc}</aside></div>`;
   await writeFile(`${out}/notes/${note.slug}.html`,shell({lang,title:note.title,base:'../',toggle:`${find(note.week,lang==='th'?'en':'th').slug}.html`,body,page:'note'}));
   search.push({title:note.title,week:note.week,lang:note.lang,url:href(note),body:note.plain});
 }

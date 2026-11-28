@@ -48,3 +48,25 @@ dialog{border:1px solid var(--line);border-radius:var(--radius);padding:24px;bac
 .exam-intro h1 { font-size: clamp(25px, 3.2vw, 38px); }
 .exam-intro p { margin-top: 6px; color: var(--muted); font-size: 14px; }
 .exam-intro a { display: inline-block; margin-top: 4px; color: var(--accent); font-size: 13px; }
+
+.quiz-jump { align-self: center; color: var(--accent); font-size: 13px; }
+.chapter-quiz { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 26px; }
+.chapter-quiz > p { margin-top: 7px; color: var(--muted); font-size: 14px; }
+.quiz-question { min-inline-size: 0; border: 1px solid var(--line); border-radius: var(--radius); margin: 24px 0 0; padding: 12px; }
+.quiz-question legend { padding: 0 5px; font-weight: 600; font-size: 15px; max-width: 100%; }
+.quiz-options { display: grid; gap: 6px; }
+.quiz-option { display: flex; align-items: baseline; gap: 9px; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; font-size: 14px; }
+.quiz-option:has(:checked) { border-color: #789277; background: var(--wash); }
+.quiz-option:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quiz-option input { margin: 0; flex-shrink: 0; accent-color: var(--accent); }
+.quiz-option[data-result="correct"] { border-color: #789277; background: var(--wash); }
+.quiz-option[data-result="incorrect"] { border-color: #b46f69; background: #fdf0ee; }
+.quiz-question:disabled .quiz-option { cursor: default; }
+.quiz-explanation { margin-top: 9px; font-size: 14px; }
+.quiz-explanation [data-quiz-verdict] { font-weight: 600; color: var(--accent); }
+.quiz-explanation[data-result="incorrect"] [data-quiz-verdict] { color: #a12d27; }
+.quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 17px; }
+.quiz-actions button { min-height: 44px; font-size: 14px; }
+.quiz-actions button[type="submit"] { background: var(--accent); color: white; border-color: var(--accent); }
+.quiz-actions output { font-weight: 600; }
+@media print { .quiz-actions,.quiz-jump { display: none !important; } }

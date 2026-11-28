@@ -134,3 +134,54 @@ const observer = new IntersectionObserver(entries=>{
   }
 },{rootMargin:'-90px 0px -65% 0px'});
 document.querySelectorAll('.prose h2[id]').forEach(h=>observer.observe(h));
+
+const quiz = document.querySelector('[data-chapter-quiz]');
+if (quiz) {
+  const questions = [...quiz.querySelectorAll('fieldset')];
+  const check = quiz.querySelector('[type=submit]');
+  const retry = quiz.querySelector('[type=reset]');
+  const score = quiz.querySelector('output');
+  check.hidden = false;
+
+  quiz.addEventListener('submit', event => {
+    event.preventDefault();
+    if (check.hidden || !quiz.reportValidity()) return;
+
+    let correct = 0;
+    for (const question of questions) {
+      const chosen = question.querySelector(':checked');
+      const answer = question.querySelector(`input[value="${question.dataset.answer}"]`);
+      const matches = chosen === answer;
+      if (matches) correct++;
+      answer.closest('label').dataset.result = 'correct';
+      if (!matches) chosen.closest('label').dataset.result = 'incorrect';
+
+      const explanation = question.querySelector('.quiz-explanation');
+      explanation.hidden = false;
+      explanation.dataset.result = matches ? 'correct' : 'incorrect';
+      explanation.querySelector('[data-quiz-verdict]').textContent = matches
+        ? say('ตอบถูก', 'Correct.')
+        : say('ตอบผิด', 'Incorrect.');
+      question.disabled = true;
+    }
+
+    score.textContent = say(`ได้ ${correct} จาก ${questions.length} ข้อ`, `Score: ${correct} of ${questions.length}`);
+    check.hidden = true;
+    retry.hidden = false;
+    score.focus({preventScroll:true});
+  });
+
+  quiz.addEventListener('reset', () => {
+    for (const question of questions) {
+      question.disabled = false;
+      question.querySelectorAll('[data-result]').forEach(element => {
+        element.removeAttribute('data-result');
+      });
+      question.querySelector('.quiz-explanation').hidden = true;
+    }
+    score.textContent = '';
+    retry.hidden = true;
+    check.hidden = false;
+    questions[0].querySelector('input').focus();
+  });
+}

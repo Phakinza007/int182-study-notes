@@ -1,0 +1,566 @@
+{
+  "th": {
+    "6": [
+      {
+        "q": "ข้อใดแยก k-NN กับ K-means ได้ถูกต้อง?",
+        "options": [
+          "ทั้งคู่ต้องมี label สำหรับฝึก",
+          "k-NN จัดกลุ่มโดยไม่มี label ส่วน K-means ใช้ label",
+          "k-NN ใช้ label ของเพื่อนบ้าน ส่วน K-means จัดกลุ่มโดยไม่มี label",
+          "ทั้งคู่ใช้ centroid เพื่อทำนาย label"
+        ],
+        "answer": 2,
+        "why": "k-NN ในโจทย์จำแนกใช้ label ของตัวอย่างใกล้เคียง ส่วน K-means ใช้ centroid แทนกลุ่ม"
+      },
+      {
+        "q": "มีจุดข้อมูลที่ยังไม่มี label และต้องการแบ่งเป็นกลุ่มตามความคล้ายกัน งานนี้คืออะไร?",
+        "options": [
+          "Classification",
+          "Regression",
+          "Classification performance evaluation",
+          "Clustering"
+        ],
+        "answer": 3,
+        "why": "จุดมุ่งหมายคือหากลุ่มจากลักษณะข้อมูลโดยไม่มีคำตอบตั้งต้นให้ฝึก"
+      },
+      {
+        "q": "จุดมุ่งหมายของการเลือก split ที่มี weighted Gini ต่ำใน Decision Tree คืออะไร?",
+        "options": [
+          "ให้คลาสในกลุ่มลูกปนกันน้อยลง",
+          "ให้จำนวนคลาสในข้อมูลเพิ่มขึ้น",
+          "เลือกเพื่อนบ้านที่ระยะใกล้ที่สุด",
+          "เลื่อน centroid ให้เข้าใกล้กลุ่ม"
+        ],
+        "answer": 0,
+        "why": "Gini ต่ำหมายถึงกลุ่มลูกมีความปนกันของ label น้อย เมื่อคำนวณรวมต้องถ่วงตามขนาดกลุ่ม"
+      }
+    ],
+    "7": [
+      {
+        "q": "กำหนด TP = 18, FP = 6, FN = 12, TN = 64 ค่า Precision และ Recall เท่ากับเท่าไรตามลำดับ?",
+        "options": [
+          "60% และ 75%",
+          "75% และ 60%",
+          "75% และ 82%",
+          "82% และ 60%"
+        ],
+        "answer": 1,
+        "why": "Precision = 18/(18+6) = 75% ส่วน Recall = 18/(18+12) = 60%"
+      },
+      {
+        "q": "ข้อมูลมีบวกจริง 10 จาก 1,000 ตัว และโมเดลทายเป็นลบทุกตัว ข้อใดถูก?",
+        "options": [
+          "Accuracy 99% และ Recall ของคลาสบวก 0%",
+          "Accuracy 99% และ Recall 99%",
+          "Accuracy 1% และ Recall 0%",
+          "Accuracy 100% และ Recall 10%"
+        ],
+        "answer": 0,
+        "why": "ทายถูก 990 ตัวจาก 1,000 แต่ TP = 0 และ FN = 10 จึงจับบวกจริงไม่ได้เลย"
+      },
+      {
+        "q": "กราฟ ROC มาตรฐานวางค่าอะไรบนแกน X และ Y ตามลำดับ?",
+        "options": [
+          "Recall และ Precision",
+          "Specificity และ Accuracy",
+          "TPR และ FPR",
+          "FPR และ TPR"
+        ],
+        "answer": 3,
+        "why": "แกน X คืออัตราเตือนผิดในลบจริง ส่วนแกน Y คืออัตราจับได้ในบวกจริง"
+      }
+    ],
+    "8": [
+      {
+        "q": "ใน PEAS ของรถขับเอง กล้องที่ใช้รับภาพถนนและเบรกที่ใช้ชะลอรถจัดเป็นอะไรตามลำดับ?",
+        "options": [
+          "Environment และ Performance measure",
+          "Actuator และ Sensor",
+          "Sensor และ Actuator",
+          "Performance measure และ Environment"
+        ],
+        "answer": 2,
+        "why": "กล้องรับข้อมูลจากสภาพแวดล้อม ส่วนเบรกลงมือเปลี่ยนพฤติกรรมรถ"
+      },
+      {
+        "q": "ระบบมองเห็นเฉพาะส่วนของแผนที่รอบตัวและไม่รู้สิ่งที่อยู่นอกระยะ เซนเซอร์ทำให้ environment มีคุณสมบัติใด?",
+        "options": [
+          "Fully observable",
+          "Partially observable",
+          "Deterministic เสมอ",
+          "Static เสมอ"
+        ],
+        "answer": 1,
+        "why": "ข้อมูลที่ agent รับรู้ไม่พอจะระบุสถานะทั้งหมดของ environment"
+      },
+      {
+        "q": "Rational Agent ควรเลือก action จากหลักใด?",
+        "options": [
+          "เลือกการกระทำที่รับประกันผลดีที่สุดแม้ข้อมูลไม่ครบ",
+          "เลือกการกระทำที่เลียนแบบมนุษย์ได้เหมือนที่สุด",
+          "เลือกการกระทำเดิมเสมอเมื่อไม่มีคำสั่งใหม่",
+          "เลือกการกระทำที่คาดว่าจะให้ผลดีที่สุดตามเกณฑ์และข้อมูลที่มี"
+        ],
+        "answer": 3,
+        "why": "ความเป็น rational พิจารณาจากข้อมูลที่ agent มีตอนเลือกและ performance measure ที่กำหนด"
+      }
+    ],
+    "9": [
+      {
+        "q": "ถ้าทุกก้าวมีต้นทุนเท่ากัน วิธีใดสำรวจโหนดตามระดับความลึกและให้เส้นทางที่มีก้าวน้อยที่สุด?",
+        "options": [
+          "BFS",
+          "DFS",
+          "Greedy best-first",
+          "Minimax"
+        ],
+        "answer": 0,
+        "why": "BFS ใช้ queue แบบ FIFO จึงสำรวจโหนดตื้นก่อน"
+      },
+      {
+        "q": "ใน frontier มี A ที่ g = 5, h = 1 และ B ที่ g = 1, h = 3 Greedy และ A* จะเลือกโหนดใดตามลำดับ?",
+        "options": [
+          "B และ A",
+          "A และ A",
+          "A และ B",
+          "B และ B"
+        ],
+        "answer": 2,
+        "why": "Greedy เทียบ h จึงเลือก A เพราะ 1 < 3 ส่วน A* เทียบ g+h จึงเลือก B เพราะ 4 < 6"
+      },
+      {
+        "q": "จาก n ไป n′ มีต้นทุน 2 และ h(n′) = 3 ค่า h(n) ใดละเมิดความ consistent สำหรับก้าวนี้?",
+        "options": [
+          "2",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 3,
+        "why": "ต้องมี h(n) ≤ 2 + 3 = 5 ดังนั้น 6 ละเมิดเงื่อนไข"
+      }
+    ],
+    "10": [
+      {
+        "q": "ถ้าทำนายราคาขายบ้านเป็นจำนวนเงินบาท โจทย์นี้คืออะไร?",
+        "options": [
+          "Classification",
+          "Regression",
+          "Clustering",
+          "Reinforcement learning"
+        ],
+        "answer": 1,
+        "why": "ราคาเป็นปริมาณเชิงตัวเลข จึงเป็น regression"
+      },
+      {
+        "q": "ชุดข้อมูลใดเหมาะสำหรับเปรียบเทียบค่า k หลายค่า ก่อนประเมินโมเดลที่เลือกแล้ว?",
+        "options": [
+          "ชุด test ที่กันไว้สำหรับรายงานผลสุดท้าย",
+          "ชุด training เท่านั้น",
+          "ชุด validation",
+          "ใช้ทั้ง test และ training รวมกัน"
+        ],
+        "answer": 2,
+        "why": "Validation ใช้เปรียบเทียบค่าตั้ง ส่วน test เก็บไว้ประเมินหลังเลือกเสร็จ"
+      },
+      {
+        "q": "ในนิยามการเรียนรู้ T, E และ P ถ้าโจทย์คือกรองสแปม ข้อใดเป็น Performance measure?",
+        "options": [
+          "การแยกอีเมลเป็น spam หรือไม่ spam",
+          "อีเมลที่ติดป้ายกำกับสำหรับฝึก",
+          "ข้อความและหัวเรื่องในอีเมล",
+          "Accuracy ของการจำแนกบนชุดประเมิน"
+        ],
+        "answer": 3,
+        "why": "P คือเกณฑ์ที่ใช้วัดผลงาน งานกรองคือ T และตัวอย่างฝึกคือ E"
+      }
+    ],
+    "11": [
+      {
+        "q": "อะไรคำนวณ gradient ของ loss ย้อนผ่านแต่ละชั้น?",
+        "options": [
+          "Backpropagation",
+          "Forward pass",
+          "Activation function",
+          "การแบ่ง validation set"
+        ],
+        "answer": 0,
+        "why": "Backpropagation คำนวณ gradient ส่วน optimizer นำ gradient ไปปรับพารามิเตอร์"
+      },
+      {
+        "q": "ถ้าต่อหลายชั้นที่คำนวณเฉพาะ Wx+b โดยไม่มี nonlinear activation จะเกิดอะไรขึ้น?",
+        "options": [
+          "ได้โมเดลที่แทน XOR ได้เสมอ",
+          "ยุบรวมเป็นการแปลงแบบ affine เพียงครั้งเดียวได้",
+          "ทุกชั้นจะได้ output เท่ากับ input",
+          "โมเดลฝึกได้แม้ไม่ต้องกำหนด loss"
+        ],
+        "answer": 1,
+        "why": "การประกอบการแปลงแบบ affine หลายชั้นยังเป็น affine จึงต้องใช้ความไม่เชิงเส้นเพื่อแทนขอบเขตที่ซับซ้อนขึ้น"
+      },
+      {
+        "q": "Training loss ลดลงต่อเนื่อง แต่ validation loss เริ่มเพิ่มขึ้น ลักษณะนี้บ่งชี้อะไร?",
+        "options": [
+          "Learning rate เป็นศูนย์",
+          "Underfitting แน่นอน",
+          "Overfitting",
+          "ชุด validation กำลังดีขึ้น"
+        ],
+        "answer": 2,
+        "why": "โมเดลเข้ากับข้อมูลฝึกมากขึ้น แต่ผลบนข้อมูลที่ใช้ตรวจการใช้งานทั่วไปเริ่มแย่ลง"
+      }
+    ],
+    "12": [
+      {
+        "q": "ข้อใดตรงกับประเด็น AI Trends ที่ยกในสไลด์?",
+        "options": [
+          "ต้นทุนเพิ่มขึ้นเสมอเมื่อผลประเมินดีขึ้น",
+          "ช่องว่างระหว่างโมเดลชั้นนำกว้างขึ้นในตัวอย่างที่แสดง",
+          "โมเดลชั้นนำมีผลเท่ากันทุกงานแล้ว",
+          "ผลประเมินดีขึ้น ต้นทุนลดลง และช่องว่างระหว่างโมเดลชั้นนำแคบลงในตัวอย่างที่อ้าง"
+        ],
+        "answer": 3,
+        "why": "สไลด์หน้า 3–4 รายงานสามแนวโน้มนี้จากการเปรียบเทียบที่ยกในคาบ"
+      },
+      {
+        "q": "การเปิดเผยชนิดข้อมูล กระบวนการ และข้อจำกัดของระบบ สอดคล้องกับข้อใดใน ART ชัดที่สุด?",
+        "options": [
+          "Transparency",
+          "Responsibility",
+          "Accountability",
+          "Accuracy"
+        ],
+        "answer": 0,
+        "why": "Transparency เน้นเปิดเผยข้อมูลเกี่ยวกับการทำงานและข้อจำกัดของระบบ"
+      },
+      {
+        "q": "โมเดลมี Accuracy รวมสูง แต่พลาดบ่อยในกลุ่มหนึ่ง ควรตรวจอะไรต่อ?",
+        "options": [
+          "ดูเฉพาะ Accuracy รวมอีกครั้ง",
+          "เพิ่ม threshold โดยไม่แยกกลุ่ม",
+          "เปรียบเทียบผลลัพธ์และข้อผิดพลาดรายกลุ่ม",
+          "ใช้คะแนนรวมสรุปว่าระบบยุติธรรม"
+        ],
+        "answer": 2,
+        "why": "คะแนนรวมอาจกลบความต่างระหว่างกลุ่ม การแยกดูความผิดพลาดช่วยตรวจ bias และ fairness"
+      }
+    ],
+    "13": [
+      {
+        "q": "ต้องการเปรียบเทียบจำนวนคนในแต่ละสาขา ควรใช้กราฟใด?",
+        "options": [
+          "Histogram",
+          "Bar chart",
+          "Scatter plot",
+          "Line chart"
+        ],
+        "answer": 1,
+        "why": "สาขาเป็นหมวดหมู่ แต่ละแท่งแทนสาขาหนึ่ง"
+      },
+      {
+        "q": "ต้องการดูว่าอายุกับรายได้สัมพันธ์กันหรือไม่ โดยมีค่าทั้งคู่ของคนแต่ละคน ควรใช้กราฟใด?",
+        "options": [
+          "Bar chart",
+          "Histogram",
+          "Sankey diagram",
+          "Scatter plot"
+        ],
+        "answer": 3,
+        "why": "Scatter plot ให้แต่ละจุดแทนคู่ตัวเลขของคนหนึ่งคน"
+      },
+      {
+        "q": "ต้องการเปรียบเทียบ median, quartiles และจุดผิดปกติของรายได้แต่ละสาขา ควรใช้กราฟใด?",
+        "options": [
+          "Line chart",
+          "Scatter plot",
+          "Box plot แยกตามสาขา",
+          "Sankey diagram"
+        ],
+        "answer": 2,
+        "why": "Box plot สรุปค่ากลางและการกระจายได้เป็นภาพเดียว และวางเทียบหลายกลุ่มได้"
+      }
+    ]
+  },
+  "en": {
+    "6": [
+      {
+        "q": "Which statement distinguishes k-NN from K-means?",
+        "options": [
+          "Both need training labels.",
+          "k-NN groups unlabeled data, while K-means uses labels.",
+          "k-NN uses neighbors’ labels, while K-means groups unlabeled data.",
+          "Both use centroids to predict labels."
+        ],
+        "answer": 2,
+        "why": "For classification, k-NN uses labels of nearby examples. K-means uses a centroid to represent each cluster."
+      },
+      {
+        "q": "You want to group unlabeled data points by similarity. What kind of task is this?",
+        "options": [
+          "Classification",
+          "Regression",
+          "Classification performance evaluation",
+          "Clustering"
+        ],
+        "answer": 3,
+        "why": "The goal is to find groups in the data without training labels."
+      },
+      {
+        "q": "Why prefer a split with lower weighted Gini impurity in a decision tree?",
+        "options": [
+          "It makes the child groups less mixed.",
+          "It increases the number of classes.",
+          "It selects the nearest neighbors.",
+          "It moves a centroid closer to its cluster."
+        ],
+        "answer": 0,
+        "why": "Lower impurity means the labels are less mixed in the child groups. The overall score weights each child by its size."
+      }
+    ],
+    "7": [
+      {
+        "q": "Given TP = 18, FP = 6, FN = 12, and TN = 64, what are precision and recall, respectively?",
+        "options": [
+          "60% and 75%",
+          "75% and 60%",
+          "75% and 82%",
+          "82% and 60%"
+        ],
+        "answer": 1,
+        "why": "Precision = 18/(18+6) = 75%. Recall = 18/(18+12) = 60%."
+      },
+      {
+        "q": "Ten of 1,000 cases are actually positive. The model predicts negative for all cases. Which statement is true?",
+        "options": [
+          "Accuracy is 99%, and positive-class recall is 0%.",
+          "Accuracy and recall are both 99%.",
+          "Accuracy is 1%, and recall is 0%.",
+          "Accuracy is 100%, and recall is 10%."
+        ],
+        "answer": 0,
+        "why": "The model gets 990 of 1,000 cases right, but TP = 0 and FN = 10. It misses every positive case."
+      },
+      {
+        "q": "What are the X and Y axes of a standard ROC curve, respectively?",
+        "options": [
+          "Recall and precision",
+          "Specificity and accuracy",
+          "TPR and FPR",
+          "FPR and TPR"
+        ],
+        "answer": 3,
+        "why": "X is the false positive rate among actual negatives. Y is the true positive rate among actual positives."
+      }
+    ],
+    "8": [
+      {
+        "q": "In a self-driving car’s PEAS description, what are the road camera and the brake, respectively?",
+        "options": [
+          "Environment and performance measure",
+          "Actuator and sensor",
+          "Sensor and actuator",
+          "Performance measure and environment"
+        ],
+        "answer": 2,
+        "why": "The camera receives information about the environment. The brake acts on the car."
+      },
+      {
+        "q": "An agent can see only the part of the map around it. What does this tell us about the environment?",
+        "options": [
+          "It is fully observable.",
+          "It is partially observable.",
+          "It is always deterministic.",
+          "It is always static."
+        ],
+        "answer": 1,
+        "why": "The agent cannot determine the full environment state from what it perceives."
+      },
+      {
+        "q": "How should a rational agent choose an action?",
+        "options": [
+          "Choose an action that guarantees the best outcome even with incomplete information.",
+          "Choose the action that imitates a human most closely.",
+          "Repeat the same action whenever no new instruction arrives.",
+          "Choose the action expected to score best given the information it has."
+        ],
+        "answer": 3,
+        "why": "Rationality is judged using the available information and the specified performance measure."
+      }
+    ],
+    "9": [
+      {
+        "q": "When every step has the same cost, which method expands nodes by depth and finds a path with the fewest steps?",
+        "options": [
+          "BFS",
+          "DFS",
+          "Greedy best-first",
+          "Minimax"
+        ],
+        "answer": 0,
+        "why": "BFS uses a FIFO queue, so it expands shallower nodes first."
+      },
+      {
+        "q": "The frontier contains A with g = 5, h = 1 and B with g = 1, h = 3. Which nodes do Greedy and A* expand next, respectively?",
+        "options": [
+          "B and A",
+          "A and A",
+          "A and B",
+          "B and B"
+        ],
+        "answer": 2,
+        "why": "Greedy chooses A because h is smaller (1 < 3). A* chooses B because g+h is smaller (4 < 6)."
+      },
+      {
+        "q": "The step from n to n′ costs 2, and h(n′) = 3. Which value of h(n) violates consistency on this step?",
+        "options": [
+          "2",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 3,
+        "why": "Consistency requires h(n) ≤ 2 + 3 = 5, so 6 violates it."
+      }
+    ],
+    "10": [
+      {
+        "q": "What type of task predicts the selling price of a house in baht?",
+        "options": [
+          "Classification",
+          "Regression",
+          "Clustering",
+          "Reinforcement learning"
+        ],
+        "answer": 1,
+        "why": "Price is a numerical quantity, which makes the task regression."
+      },
+      {
+        "q": "Which split should you use to compare several values of k before evaluating the selected model?",
+        "options": [
+          "The held-out test split",
+          "The training split only",
+          "The validation split",
+          "The test and training splits combined"
+        ],
+        "answer": 2,
+        "why": "Validation is for comparing settings. The test split is for evaluation after selection."
+      },
+      {
+        "q": "In the T, E, and P definition of learning, what is a performance measure for a spam filter?",
+        "options": [
+          "Classifying emails as spam or not spam",
+          "The labeled training emails",
+          "Email subjects and message text",
+          "Classification accuracy on an evaluation set"
+        ],
+        "answer": 3,
+        "why": "P measures performance, filtering is T, and the training examples are E."
+      }
+    ],
+    "11": [
+      {
+        "q": "What computes gradients of the loss backward through each layer?",
+        "options": [
+          "Backpropagation",
+          "The forward pass",
+          "The activation function",
+          "Splitting the validation set"
+        ],
+        "answer": 0,
+        "why": "Backpropagation computes the gradients. The optimizer applies them to update parameters."
+      },
+      {
+        "q": "What happens if you stack layers that apply only Wx+b, without nonlinear activations?",
+        "options": [
+          "The resulting model can always represent XOR.",
+          "The layers can be combined into one affine transformation.",
+          "Every layer returns its input unchanged.",
+          "The model can train without defining a loss."
+        ],
+        "answer": 1,
+        "why": "A composition of affine transformations is still affine. Nonlinearity is needed for more complex boundaries."
+      },
+      {
+        "q": "Training loss keeps falling, but validation loss starts rising. What does this suggest?",
+        "options": [
+          "The learning rate is zero.",
+          "The model is definitely underfitting.",
+          "The model is overfitting.",
+          "Performance on the validation set is improving."
+        ],
+        "answer": 2,
+        "why": "The model keeps fitting the training data better, but its performance on held-out validation examples starts worsening."
+      }
+    ],
+    "12": [
+      {
+        "q": "Which statement matches the AI trends shown in the slides?",
+        "options": [
+          "Costs always rise when performance improves.",
+          "Gaps between leading models widened in the examples.",
+          "Leading models now perform equally well on every task.",
+          "Performance improved, costs fell, and gaps between leading models narrowed in the examples."
+        ],
+        "answer": 3,
+        "why": "Slides 3–4 present those three observations in the comparisons discussed in class."
+      },
+      {
+        "q": "Under ART, which principle most directly calls for disclosing data types, processes, and system limitations?",
+        "options": [
+          "Transparency",
+          "Responsibility",
+          "Accountability",
+          "Accuracy"
+        ],
+        "answer": 0,
+        "why": "Transparency concerns what information is disclosed about the system’s operation and limits."
+      },
+      {
+        "q": "A model has high overall accuracy but often makes mistakes for one group. What should you check next?",
+        "options": [
+          "Look only at overall accuracy again.",
+          "Increase the threshold without looking at groups.",
+          "Compare outcomes and errors across groups.",
+          "Use the aggregate score to declare the system fair."
+        ],
+        "answer": 2,
+        "why": "Aggregate scores can hide differences. Examining errors by group helps assess bias and fairness."
+      }
+    ],
+    "13": [
+      {
+        "q": "Which chart best compares the number of students in each program?",
+        "options": [
+          "Histogram",
+          "Bar chart",
+          "Scatter plot",
+          "Line chart"
+        ],
+        "answer": 1,
+        "why": "Programs are categories, so each bar represents one program."
+      },
+      {
+        "q": "You have pairs of age and income for individual people and want to inspect their relationship. Which chart fits?",
+        "options": [
+          "Bar chart",
+          "Histogram",
+          "Sankey diagram",
+          "Scatter plot"
+        ],
+        "answer": 3,
+        "why": "Each scatter plot point represents one pair of numerical values."
+      },
+      {
+        "q": "Which chart compares the median, quartiles, and displayed outliers of income by program?",
+        "options": [
+          "Line chart",
+          "Scatter plot",
+          "Box plots by program",
+          "Sankey diagram"
+        ],
+        "answer": 2,
+        "why": "A box plot summarizes the center and spread. Grouped box plots let you compare distributions."
+      }
+    ]
+  }
+}
