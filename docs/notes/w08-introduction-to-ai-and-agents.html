@@ -281,7 +281,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>ประเด็นสำคัญ</th></tr></thead><tbody><tr><td>AI</td><td>มีหลายวิธี; บทนี้เน้น acting rationally</td></tr><tr><td>Agent loop</td><td>Sensors → เลือก action → Actuators → Environment</td></tr><tr><td>PEAS</td><td>ระบุเกณฑ์ผลงาน โลก การกระทำ และข้อมูลรับเข้า</td></tr><tr><td>Environment</td><td>ความไม่แน่นอน/การมองเห็น/เวลาเปลี่ยนการออกแบบ</td></tr><tr><td>Agent design</td><td>Reflex → มี state → ใช้ goals</td></tr><tr><td>Phase 2</td><td>แสดง data, algorithms, software, references, pipeline และ evaluation</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Quiz ท้ายบท</h2>
-    <p>เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
+    <p>เลือกคำตอบทั้ง 11 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="2">
       <legend>1. ใน PEAS ของรถขับเอง กล้องที่ใช้รับภาพถนนและเบรกที่ใช้ชะลอรถจัดเป็นอะไรตามลำดับ?</legend>
@@ -307,6 +307,70 @@
         <span><strong>C.</strong> เลือกการกระทำเดิมเสมอเมื่อไม่มีคำสั่งใหม่</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> เลือกการกระทำที่คาดว่าจะให้ผลดีที่สุดตามเกณฑ์และข้อมูลที่มี</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. เลือกการกระทำที่คาดว่าจะให้ผลดีที่สุดตามเกณฑ์และข้อมูลที่มี</strong><br>ความเป็น rational พิจารณาจากข้อมูลที่ agent มีตอนเลือกและ performance measure ที่กำหนด</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>4. Turing Test เน้นมุมมองใดจากนิยาม AI สี่มุม?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> คิดอย่างมีเหตุผล</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> คิดเหมือนมนุษย์</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> กระทำเหมือนมนุษย์</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> กระทำอย่างมีเหตุผล</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. กระทำเหมือนมนุษย์</strong><br>พิจารณาพฤติกรรมที่ผู้ตัดสินแยกจากมนุษย์ได้ยาก</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>5. Chinese room ตั้งคำถามหลักเรื่องอะไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> การทำตามกฎสัญลักษณ์เท่ากับเข้าใจจริงหรือไม่</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> การค้นหา DFS ใช้ stack หรือไม่</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> ระบบมีกล้องเพียงพอหรือไม่</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> วิธีปรับ learning rate</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. การทำตามกฎสัญลักษณ์เท่ากับเข้าใจจริงหรือไม่</strong><br>การตอบได้ตามกฎกับความเข้าใจความหมายเป็นคนละประเด็น</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>6. Agent function จับคู่อะไรกับอะไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> Action → Sensor</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> Performance measure → Environment</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> Label → Classifier</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> ลำดับ percepts → action</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. ลำดับ percepts → action</strong><br>Agent program นำฟังก์ชันจากสิ่งที่รับรู้ไปสู่การกระทำไปใช้จริง</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>7. การจราจรเปลี่ยนระหว่างที่รถกำลังคำนวณ action สื่อถึงคุณสมบัติใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> Static</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> Dynamic</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> Fully observable</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> Single-agent</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. Dynamic</strong><br>Dynamic หมายถึง environment เปลี่ยนระหว่างการตัดสินใจได้</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>8. Agent ใช้ตำแหน่งคู่แข่งที่เห็นเมื่อครู่ แม้ตอนนี้มองไม่เห็น โดยยังใช้ condition-action rules เป็น agent ชนิดใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> Simple reflex</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> Goal-based ที่ไม่เก็บ state</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> Reflex with internal state</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> ไม่มี sensors</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. Reflex with internal state</strong><br>Internal state เก็บข้อมูลอดีตเพื่อช่วยตัดสินใจเมื่อมองโลกไม่ครบ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>9. Agent ประเมินว่า action ใดพาไปถึงตำแหน่งเป้าหมาย จัดเป็นแบบใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> Goal-based</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> Simple reflex</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> Random baseline</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> Actuator</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. Goal-based</strong><br>Goal-based agent พิจารณาผลที่คาดของ action เทียบกับ goal</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>10. จัดตารางประชุมโดยห้ามเวลาชนกัน เป็นตัวอย่าง Traditional AI แบบใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Image generation</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> Regression</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> Clustering</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Constraint satisfaction</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. Constraint satisfaction</strong><br>เวลาและข้อห้ามชนกันคือ constraints ที่คำตอบต้องเคารพ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>11. ข้อใดจับคู่พัฒนาการ AI ตามสไลด์ได้ถูกต้อง?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> 1956: Deep learning จาก big data</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> 1956: Dartmouth และชื่อ Artificial Intelligence</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> หลัง 2012: AI Winter ครั้งแรก</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> 1940–1950: LLM</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. 1956: Dartmouth และชื่อ Artificial Intelligence</strong><br>สไลด์วาง Dartmouth ในปี 1956 และคลื่น big data กับ deep learning หลัง 2012</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>ตรวจคะแนน</button>
       <button type="reset" hidden>ทำใหม่</button>

@@ -31,10 +31,10 @@ for (const file of (await readdir('content')).filter(f => /^w\d+.*\.md$/.test(f)
 for (const week of examWeeks) {
   for (const lang of ['th', 'en']) {
     const questions = quizzes[lang]?.[week];
-    if (questions?.length !== 3 || questions.some(q =>
-      !q.q || !q.why || q.options?.length !== 4 || q.options.some(option => !option.trim()) ||
+    if (!questions?.length || questions.some(q =>
+      !q.q || !q.why || q.options?.length !== 4 || new Set(q.options).size !== 4 || q.options.some(option => !option.trim()) ||
       !Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3)) {
-      throw new Error(`Expected three complete ${lang} quiz questions for week ${week}`);
+      throw new Error(`Expected complete ${lang} quiz questions for week ${week}`);
     }
     if (notes.filter(n => n.week === week && n.lang === lang).length !== 1) {
       throw new Error(`Expected one ${lang} exam note for week ${week}`);
@@ -110,7 +110,8 @@ await writeFile(`${out}/.nojekyll`,'');
 const quizHeading = lang => t(lang, 'Quiz ท้ายบท', 'Chapter quiz');
 
 function renderQuiz(week, lang) {
-  const fields = quizzes[lang][week].map((question, index) => {
+  const questions = quizzes[lang][week];
+  const fields = questions.map((question, index) => {
     const options = question.options.map((option, choice) => {
       const letter = 'ABCD'[choice];
       return `<label class="quiz-option"><input type="radio" name="q${index+1}" value="${choice}" required>
@@ -125,7 +126,7 @@ function renderQuiz(week, lang) {
   }).join('');
   return `<section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">${quizHeading(lang)}</h2>
-    <p>${t(lang,'เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล','Answer all three questions, then check your score and see the explanations.')}</p>
+    <p>${t(lang,`เลือกคำตอบทั้ง ${questions.length} ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล`,`Answer all ${questions.length} questions, then check your score and see the explanations.`)}</p>
     <form data-chapter-quiz>
       ${fields}
       <div class="quiz-actions"><button type="submit" hidden>${t(lang,'ตรวจคะแนน','Check answers')}</button>

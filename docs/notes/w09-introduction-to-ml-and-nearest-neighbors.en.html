@@ -259,7 +259,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Topic</th><th>Key idea</th></tr></thead><tbody><tr><td>ML</td><td>Performance on T measured by P improves with E</td></tr><tr><td>Search</td><td>Represent states/actions/transition/goal/cost from the transcript segment</td></tr><tr><td>k-NN</td><td>Represent → distance → k neighbors → vote</td></tr><tr><td>Choose k</td><td>Use validation; reserve final testing until choices are complete</td></tr><tr><td>Pitfalls</td><td>Noise, high dimensions, scale, and query cost</td></tr><tr><td>Phase 2</td><td>G1 recording gives submission 21 Oct/presentation 22 Oct; verify group announcement</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Chapter quiz</h2>
-    <p>Answer all three questions, then check your score and see the explanations.</p>
+    <p>Answer all 14 questions, then check your score and see the explanations.</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="0">
       <legend>1. When every step has the same cost, which method expands nodes by depth and finds a path with the fewest steps?</legend>
@@ -285,6 +285,94 @@
         <span><strong>C.</strong> 5</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> 6</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. 6</strong><br>Consistency requires h(n) ≤ 2 + 3 = 5, so 6 violates it.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>4. Which function gives the state after applying action a in state s?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> result(s,a)</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> goal test</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> path cost</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> heuristic h(s)</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. result(s,a)</strong><br>The transition model returns the next state. The goal test checks whether it is a goal.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>5. DFS pushes A, B, then C onto its stack. Which node is popped first?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> A</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> B</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> C</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> All three at once</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. C</strong><br>A stack is LIFO: the newest item is popped first.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>6. If the true remaining cost is 5, which h value is not admissible at this node?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> 0</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> 4</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> 5</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> 6</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. 6</strong><br>An admissible heuristic cannot overestimate the true cost, so 6 violates it.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>7. MAX can choose two MIN nodes with leaf values [3,5] and [2,9]. What is the root minimax value?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> 2</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> 3</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> 5</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> 9</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. 3</strong><br>The MIN values are 3 and 2, so MAX takes 3.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>8. How does correct alpha–beta pruning affect minimax at the same search depth?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> Same minimax value; skips irrelevant branches</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> Swaps MAX and MIN</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> Expands every leaf</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> Returns the average leaf value</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Same minimax value; skips irrelevant branches</strong><br>Pruning reduces work. Depth limits require an evaluation function at nonterminal cutoffs.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>9. The first three labels are red, red, blue, and the next two are blue. What do k=3 and k=5 predict?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> Blue, then red</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> Red for both</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> Red, then blue</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> Blue for both</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. Red, then blue</strong><br>Red wins 2–1 at k=3; blue wins 3–2 at k=5.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>10. Why is k-NN sensitive to one feature having a much larger scale?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> That feature disappears</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> That feature may dominate distance</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> k becomes zero</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> All labels must change</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. That feature may dominate distance</strong><br>When appropriate, standardize with (x−μ)/σ so scale alone does not drown out other features.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>11. Which statement best describes the curse of dimensionality?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> Higher dimensions always create more nearby neighbors</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> All points become identical</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> Feature scales never matter</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> Space grows quickly; nearby observations become harder to find</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Space grows quickly; nearby observations become harder to find</strong><br>Data becomes sparser as dimension increases. Intrinsic dimension may be lower than the stored feature count.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>12. What is naive k-NN distance-computation cost per query for N examples with D features, before sorting?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q12" value="0" required>
+        <span><strong>A.</strong> O(ND)</span></label><label class="quiz-option"><input type="radio" name="q12" value="1" required>
+        <span><strong>B.</strong> O(1)</span></label><label class="quiz-option"><input type="radio" name="q12" value="2" required>
+        <span><strong>C.</strong> O(D/N)</span></label><label class="quiz-option"><input type="radio" name="q12" value="3" required>
+        <span><strong>D.</strong> O(log D)</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. O(ND)</strong><br>It computes an N-by-D set of differences. Sorting all distances adds O(N log N).</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>13. What is a key risk of choosing a very small k in k-NN?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q13" value="0" required>
+        <span><strong>A.</strong> No sensitivity to noise</span></label><label class="quiz-option"><input type="radio" name="q13" value="1" required>
+        <span><strong>B.</strong> Sensitivity to noise and possible overfitting</span></label><label class="quiz-option"><input type="radio" name="q13" value="2" required>
+        <span><strong>C.</strong> Cannot use labels</span></label><label class="quiz-option"><input type="radio" name="q13" value="3" required>
+        <span><strong>D.</strong> Guaranteed best test performance</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. Sensitivity to noise and possible overfitting</strong><br>Small k relies on few points; very large k can smooth away structure and underfit.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>14. One route takes two steps costing 7+7. Another takes three costing 2+2+2. Which route minimizes path cost?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q14" value="0" required>
+        <span><strong>A.</strong> The two-step route, because it is shallower</span></label><label class="quiz-option"><input type="radio" name="q14" value="1" required>
+        <span><strong>B.</strong> They tie because they reach the same goal</span></label><label class="quiz-option"><input type="radio" name="q14" value="2" required>
+        <span><strong>C.</strong> The three-step route, because 6 is less than 14</span></label><label class="quiz-option"><input type="radio" name="q14" value="3" required>
+        <span><strong>D.</strong> We need a heuristic to decide</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. The three-step route, because 6 is less than 14</strong><br>Path cost sums action costs. A path with fewer steps can cost more.</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>Check answers</button>
       <button type="reset" hidden>Try again</button>

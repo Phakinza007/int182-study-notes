@@ -327,7 +327,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>สิ่งที่ต้องจำ</th></tr></thead><tbody><tr><td>Confusion Matrix</td><td>กำหนด positive; แยก actual/predicted แล้วนับ TP/TN/FP/FN</td></tr><tr><td>Metrics</td><td>ดูตัวหารและต้นทุนของความผิดพลาด</td></tr><tr><td>Accuracy</td><td>อาจหลอกตาเมื่อคลาสไม่สมดุล</td></tr><tr><td>Estimation</td><td>แบ่งข้อมูล, หมุน folds, รักษาสัดส่วนคลาส</td></tr><tr><td>ROC-AUC</td><td>TPR เทียบ FPR หลาย threshold; ยังต้องเลือก operating point</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Quiz ท้ายบท</h2>
-    <p>เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
+    <p>เลือกคำตอบทั้ง 14 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="1">
       <legend>1. กำหนด TP = 18, FP = 6, FN = 12, TN = 64 ค่า Precision และ Recall เท่ากับเท่าไรตามลำดับ?</legend>
@@ -353,6 +353,94 @@
         <span><strong>C.</strong> TPR และ FPR</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> FPR และ TPR</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. FPR และ TPR</strong><br>แกน X คืออัตราเตือนผิดในลบจริง ส่วนแกน Y คืออัตราจับได้ในบวกจริง</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>4. TP = 12, TN = 24, FP = 6, FN = 8 ค่า Specificity และ FNR เท่าไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> 60% และ 20%</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> 80% และ 40%</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> 80% และ 20%</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> 40% และ 80%</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. 80% และ 40%</strong><br>Specificity = 24/30 และ FNR = 8/20 ส่วน FPR = 6/30</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>5. ถ้า Precision = 0.75 และ Recall = 0.50 ค่า F1 เท่าไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> 0.50</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> 0.625</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> 0.75</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> 0.60</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. 0.60</strong><br>F1 คือ harmonic mean = 2×0.75×0.50/1.25 = 0.60</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>6. Training error ต่ำมาก แต่ test error สูงมาก เข้ากับกรณีใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> Overfitting</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> Underfitting</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> ข้อมูลสมดุลแน่นอน</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> Random baseline</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. Overfitting</strong><br>โมเดลอาจจับ noise เฉพาะชุดฝึก ถ้าผลกับข้อมูลใหม่ใกล้กัน หลัก Occam สนับสนุนโมเดลที่ง่ายกว่า</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>7. มีลบจริง 80 ตัวและทายผิดเป็นบวก 20 ตัว FPR เท่ากับเท่าไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> 20%</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> 75%</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> 25%</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> 80%</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. 25%</strong><br>FPR = FP/(FP+TN) = 20/80</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>8. FN มีต้นทุน 20 และ FP มีต้นทุน 1 โมเดล A มี FN=2, FP=12 ส่วน B มี FN=3, FP=0 ควรเลือกไหนถ้าต้นทุนอื่นเป็นศูนย์?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> B มีต้นทุน 0</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> A มีต้นทุน 52</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> B มีต้นทุน 3</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> เท่ากัน</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. A มีต้นทุน 52</strong><br>A มีต้นทุน 52 ส่วน B มีต้นทุน 60 แม้ B เตือนผิดน้อยกว่า</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>9. ข้อมูล 12 ตัว ถ้าใช้ leave-one-out ต้องฝึกกี่รอบ และใช้ข้อมูลฝึกกี่ตัวต่อรอบ?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> 1 รอบ ฝึก 12</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> 11 รอบ ฝึก 11</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> 12 รอบ ฝึก 1</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> 12 รอบ ฝึก 11</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. 12 รอบ ฝึก 11</strong><br>Leave-one-out คือ k-fold ที่ k เท่ากับ N เหลือหนึ่งตัวประเมินต่อรอบ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>10. ข้อใดจับคู่ stratified sampling กับ bootstrap ได้ถูกต้อง?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Stratified รักษาสัดส่วนคลาส, bootstrap สุ่มแบบใส่กลับ</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> ทั้งสองต้องสุ่มไม่ใส่กลับ</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> Bootstrap รักษาสัดส่วนคลาสเสมอ</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Stratified ต้องมี k=N</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. Stratified รักษาสัดส่วนคลาส, bootstrap สุ่มแบบใส่กลับ</strong><br>Stratified มุ่งรักษาสัดส่วน ส่วน bootstrap อนุญาตให้ record เดิมถูกเลือกซ้ำ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>11. Learning curve ในบทวัดผลใช้ตอบคำถามอะไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> จะเลือก threshold ไหนจาก ROC</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> ใช้ feature กี่ตัว</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> คะแนนเปลี่ยนอย่างไรเมื่อเพิ่มจำนวนตัวอย่างฝึก</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> โมเดลพบ FP เท่าไรที่ threshold เดียว</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. คะแนนเปลี่ยนอย่างไรเมื่อเพิ่มจำนวนตัวอย่างฝึก</strong><br>บทนี้พล็อตคะแนนตามขนาด training set ไม่ใช่ threshold หรือจำนวน epoch</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>12. ROC เส้นทแยงแบบสุ่มมี AUC เท่าไร และ AUC บอก threshold ให้อัตโนมัติไหม?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q12" value="0" required>
+        <span><strong>A.</strong> 0 และเลือกให้</span></label><label class="quiz-option"><input type="radio" name="q12" value="1" required>
+        <span><strong>B.</strong> 0.5 และไม่ได้เลือกให้</span></label><label class="quiz-option"><input type="radio" name="q12" value="2" required>
+        <span><strong>C.</strong> 1 และเลือกให้</span></label><label class="quiz-option"><input type="radio" name="q12" value="3" required>
+        <span><strong>D.</strong> 1 และไม่ได้เลือกให้</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. 0.5 และไม่ได้เลือกให้</strong><br>AUC สรุปพื้นที่ใต้กราฟ การเลือก threshold ยังขึ้นกับบริเวณ ROC และต้นทุนจริง</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>13. จับคู่การแบ่งข้อมูลข้อใดถูกต้อง?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q13" value="0" required>
+        <span><strong>A.</strong> Holdout แบ่งครั้งเดียว ส่วน random subsampling ทำซ้ำหลายรอบ</span></label><label class="quiz-option"><input type="radio" name="q13" value="1" required>
+        <span><strong>B.</strong> Holdout และ random subsampling ต้องมี k=N</span></label><label class="quiz-option"><input type="radio" name="q13" value="2" required>
+        <span><strong>C.</strong> Holdout สุ่มแบบใส่กลับเสมอ</span></label><label class="quiz-option"><input type="radio" name="q13" value="3" required>
+        <span><strong>D.</strong> Random subsampling ทดสอบ fold ไม่ซ้ำแบบ k-fold เสมอ</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. Holdout แบ่งครั้งเดียว ส่วน random subsampling ทำซ้ำหลายรอบ</strong><br>Random subsampling คือการทำ holdout ซ้ำ ส่วน k-fold หมุน fold จนครบตามการแบ่งที่กำหนด</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>14. ถ้าทายบวกเมื่อคะแนนถึง threshold และปรับ threshold ลง โดยคงคะแนนเดิม จะเกิดอะไรกับ TPR และ FPR?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q14" value="0" required>
+        <span><strong>A.</strong> ทั้งสองต้องลดลง</span></label><label class="quiz-option"><input type="radio" name="q14" value="1" required>
+        <span><strong>B.</strong> TPR ต้องขึ้นและ FPR ต้องลง</span></label><label class="quiz-option"><input type="radio" name="q14" value="2" required>
+        <span><strong>C.</strong> ทั้งสองเพิ่มขึ้นหรือคงเดิมได้</span></label><label class="quiz-option"><input type="radio" name="q14" value="3" required>
+        <span><strong>D.</strong> ทั้งสองกลายเป็น 0.5</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. ทั้งสองเพิ่มขึ้นหรือคงเดิมได้</strong><br>ตัวอย่างที่ถูกทายบวกเพิ่มได้หรือนิ่ง จึงทำให้ทั้ง TP และ FP เพิ่มได้หรือนิ่ง</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>ตรวจคะแนน</button>
       <button type="reset" hidden>ทำใหม่</button>

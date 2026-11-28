@@ -95,7 +95,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>If the question asks about</th><th>Think of</th></tr></thead><tbody><tr><td>Predicting a class, even with numeric labels</td><td>Classification</td></tr><tr><td>Predicting a quantity such as price</td><td>Regression</td></tr><tr><td>A blank value</td><td>Check its meaning before handling it</td></tr><tr><td>Comparing and selecting models</td><td>Validation</td></tr><tr><td>Measuring performance after model selection</td><td>Test</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Chapter quiz</h2>
-    <p>Answer all three questions, then check your score and see the explanations.</p>
+    <p>Answer all 10 questions, then check your score and see the explanations.</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="1">
       <legend>1. What type of task predicts the selling price of a house in baht?</legend>
@@ -121,6 +121,62 @@
         <span><strong>C.</strong> Email subjects and message text</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> Classification accuracy on an evaluation set</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Classification accuracy on an evaluation set</strong><br>P measures performance, filtering is T, and the training examples are E.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>4. Spam labels are encoded as 0 or 1. What kind of task is this?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> Regression because labels are numbers</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> Clustering</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> Classification</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> Reinforcement learning</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. Classification</strong><br>The numbers encode categories, not a numerical quantity to estimate.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>5. You predict price from floor area and room count. Which is the label?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> House price</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> Floor area</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> Room count</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> Each row</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. House price</strong><br>Floor area and room count are features; price is the target used for training.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>6. Some income values are blank. What should you do first?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> Fill all blanks with 0</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> Assume everyone has no income</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> Swap labels and features</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> Check what a blank means in the dataset</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Check what a blank means in the dataset</strong><br>Missing may mean unrecorded rather than zero.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>7. You collect many more labeled examples from a different setting than deployment. What is true?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> More samples guarantee improvement</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> Check deployment relevance and label quality</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> They always replace test data</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> Only clustering can be used</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. Check deployment relevance and label quality</strong><br>More data alone cannot fix wrong labels or a mismatch to the task.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>8. If you choose the best of many models by test score, what role did the test set actually play?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> Validation</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> Training</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> Labeling</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> Independent final evaluation</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Validation</strong><br>Once used for selection, it acts as validation. A separate final test evaluates the chosen model.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>9. An agent tries actions in an environment and adjusts its behavior using rewards. Which type of learning is this?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> Supervised classification</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> Regression</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> Unsupervised clustering</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> Reinforcement learning</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Reinforcement learning</strong><br>Reinforcement learning learns from rewards obtained through interaction rather than receiving a target label at each step.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>10. What is a baseline for in an ML workflow?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Making the test set larger</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> Providing a reference to judge whether a new method improves performance</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> Serving as a type of label</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Replacing all evaluation</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. Providing a reference to judge whether a new method improves performance</strong><br>A baseline gives a reference point before adding model complexity.</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>Check answers</button>
       <button type="reset" hidden>Try again</button>

@@ -33,6 +33,94 @@
         ],
         "answer": 0,
         "why": "Gini ต่ำหมายถึงกลุ่มลูกมีความปนกันของ label น้อย เมื่อคำนวณรวมต้องถ่วงตามขนาดกลุ่ม"
+      },
+      {
+        "q": "ระยะ Manhattan จาก (1,2) ถึง (4,6) เท่าไร?",
+        "options": [
+          "5",
+          "7",
+          "12",
+          "25"
+        ],
+        "answer": 1,
+        "why": "บวกผลต่างสัมบูรณ์ 3+4"
+      },
+      {
+        "q": "ข้อใดคือ Gini ของโหนดที่สมาชิกเป็นคลาสเดียวกันทั้งหมด?",
+        "options": [
+          "0",
+          "0.25",
+          "0.5",
+          "1"
+        ],
+        "answer": 0,
+        "why": "1−1² = 0 เมื่อความน่าจะเป็นของคลาสเดียวเท่ากับ 1"
+      },
+      {
+        "q": "Naïve Bayes สมมติอะไรเกี่ยวกับ features?",
+        "options": [
+          "เป็นอิสระเมื่อทราบคลาส",
+          "มีค่าเฉลี่ย 0",
+          "เป็นอิสระจากคลาส",
+          "มีหน่วยเดียวกัน"
+        ],
+        "answer": 0,
+        "why": "สมมติ conditional independence เพื่อแยก likelihood เป็นผลคูณ"
+      },
+      {
+        "q": "ฟังก์ชันใดแปลงคะแนนเป็นความน่าจะเป็นใน binary logistic regression?",
+        "options": [
+          "ReLU",
+          "Manhattan distance",
+          "Sigmoid",
+          "Gini"
+        ],
+        "answer": 2,
+        "why": "Sigmoid แปลงคะแนนจริงเป็นค่าระหว่าง 0 กับ 1"
+      },
+      {
+        "q": "SVM แบบเส้นตรงเลือกขอบเขตแบ่งคลาสอย่างไร?",
+        "options": [
+          "ให้ Gini สูงที่สุด",
+          "ให้ margin กว้างที่สุด",
+          "ใช้ centroid ของทุกจุด",
+          "ให้ผ่านทุกจุด"
+        ],
+        "answer": 1,
+        "why": "Support vectors เป็นจุดที่กำหนด margin ใกล้ขอบเขต"
+      },
+      {
+        "q": "ถ้ามี 4 คลาส One-vs-One ต้องสร้าง binary classifiers กี่ตัว?",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "6"
+        ],
+        "answer": 3,
+        "why": "จับคู่คลาสได้ 4×3/2 = 6 คู่ ส่วน One-vs-Rest ใช้ 4 ตัว"
+      },
+      {
+        "q": "เลือกป้ายหลายประเภทพร้อมกัน เช่น ข่าวหนึ่งข่าวอยู่ทั้งหมวดกีฬาและธุรกิจ เป็นงานแบบใด?",
+        "options": [
+          "Binary",
+          "Multi-class แบบหนึ่งคำตอบ",
+          "Multi-label",
+          "Regression"
+        ],
+        "answer": 2,
+        "why": "หนึ่งตัวอย่างมีหลาย label ได้พร้อมกัน"
+      },
+      {
+        "q": "เพื่อนบ้าน 3 ตัวที่ใกล้ที่สุดมีป้าย Yes, No, Yes โมเดล k-NN แบบ majority vote ทายอะไร?",
+        "options": [
+          "No",
+          "Yes",
+          "ค่าเฉลี่ย Yes กับ No",
+          "สร้างคลัสเตอร์ใหม่"
+        ],
+        "answer": 1,
+        "why": "Yes ได้ 2 เสียงจาก 3 ตัวอย่าง จึงชนะเสียงข้างมาก"
       }
     ],
     "7": [
@@ -68,6 +156,127 @@
         ],
         "answer": 3,
         "why": "แกน X คืออัตราเตือนผิดในลบจริง ส่วนแกน Y คืออัตราจับได้ในบวกจริง"
+      },
+      {
+        "q": "TP = 12, TN = 24, FP = 6, FN = 8 ค่า Specificity และ FNR เท่าไร?",
+        "options": [
+          "60% และ 20%",
+          "80% และ 40%",
+          "80% และ 20%",
+          "40% และ 80%"
+        ],
+        "answer": 1,
+        "why": "Specificity = 24/30 และ FNR = 8/20 ส่วน FPR = 6/30"
+      },
+      {
+        "q": "ถ้า Precision = 0.75 และ Recall = 0.50 ค่า F1 เท่าไร?",
+        "options": [
+          "0.50",
+          "0.625",
+          "0.75",
+          "0.60"
+        ],
+        "answer": 3,
+        "why": "F1 คือ harmonic mean = 2×0.75×0.50/1.25 = 0.60"
+      },
+      {
+        "q": "Training error ต่ำมาก แต่ test error สูงมาก เข้ากับกรณีใด?",
+        "options": [
+          "Overfitting",
+          "Underfitting",
+          "ข้อมูลสมดุลแน่นอน",
+          "Random baseline"
+        ],
+        "answer": 0,
+        "why": "โมเดลอาจจับ noise เฉพาะชุดฝึก ถ้าผลกับข้อมูลใหม่ใกล้กัน หลัก Occam สนับสนุนโมเดลที่ง่ายกว่า"
+      },
+      {
+        "q": "มีลบจริง 80 ตัวและทายผิดเป็นบวก 20 ตัว FPR เท่ากับเท่าไร?",
+        "options": [
+          "20%",
+          "75%",
+          "25%",
+          "80%"
+        ],
+        "answer": 2,
+        "why": "FPR = FP/(FP+TN) = 20/80"
+      },
+      {
+        "q": "FN มีต้นทุน 20 และ FP มีต้นทุน 1 โมเดล A มี FN=2, FP=12 ส่วน B มี FN=3, FP=0 ควรเลือกไหนถ้าต้นทุนอื่นเป็นศูนย์?",
+        "options": [
+          "B มีต้นทุน 0",
+          "A มีต้นทุน 52",
+          "B มีต้นทุน 3",
+          "เท่ากัน"
+        ],
+        "answer": 1,
+        "why": "A มีต้นทุน 52 ส่วน B มีต้นทุน 60 แม้ B เตือนผิดน้อยกว่า"
+      },
+      {
+        "q": "ข้อมูล 12 ตัว ถ้าใช้ leave-one-out ต้องฝึกกี่รอบ และใช้ข้อมูลฝึกกี่ตัวต่อรอบ?",
+        "options": [
+          "1 รอบ ฝึก 12",
+          "11 รอบ ฝึก 11",
+          "12 รอบ ฝึก 1",
+          "12 รอบ ฝึก 11"
+        ],
+        "answer": 3,
+        "why": "Leave-one-out คือ k-fold ที่ k เท่ากับ N เหลือหนึ่งตัวประเมินต่อรอบ"
+      },
+      {
+        "q": "ข้อใดจับคู่ stratified sampling กับ bootstrap ได้ถูกต้อง?",
+        "options": [
+          "Stratified รักษาสัดส่วนคลาส, bootstrap สุ่มแบบใส่กลับ",
+          "ทั้งสองต้องสุ่มไม่ใส่กลับ",
+          "Bootstrap รักษาสัดส่วนคลาสเสมอ",
+          "Stratified ต้องมี k=N"
+        ],
+        "answer": 0,
+        "why": "Stratified มุ่งรักษาสัดส่วน ส่วน bootstrap อนุญาตให้ record เดิมถูกเลือกซ้ำ"
+      },
+      {
+        "q": "Learning curve ในบทวัดผลใช้ตอบคำถามอะไร?",
+        "options": [
+          "จะเลือก threshold ไหนจาก ROC",
+          "ใช้ feature กี่ตัว",
+          "คะแนนเปลี่ยนอย่างไรเมื่อเพิ่มจำนวนตัวอย่างฝึก",
+          "โมเดลพบ FP เท่าไรที่ threshold เดียว"
+        ],
+        "answer": 2,
+        "why": "บทนี้พล็อตคะแนนตามขนาด training set ไม่ใช่ threshold หรือจำนวน epoch"
+      },
+      {
+        "q": "ROC เส้นทแยงแบบสุ่มมี AUC เท่าไร และ AUC บอก threshold ให้อัตโนมัติไหม?",
+        "options": [
+          "0 และเลือกให้",
+          "0.5 และไม่ได้เลือกให้",
+          "1 และเลือกให้",
+          "1 และไม่ได้เลือกให้"
+        ],
+        "answer": 1,
+        "why": "AUC สรุปพื้นที่ใต้กราฟ การเลือก threshold ยังขึ้นกับบริเวณ ROC และต้นทุนจริง"
+      },
+      {
+        "q": "จับคู่การแบ่งข้อมูลข้อใดถูกต้อง?",
+        "options": [
+          "Holdout แบ่งครั้งเดียว ส่วน random subsampling ทำซ้ำหลายรอบ",
+          "Holdout และ random subsampling ต้องมี k=N",
+          "Holdout สุ่มแบบใส่กลับเสมอ",
+          "Random subsampling ทดสอบ fold ไม่ซ้ำแบบ k-fold เสมอ"
+        ],
+        "answer": 0,
+        "why": "Random subsampling คือการทำ holdout ซ้ำ ส่วน k-fold หมุน fold จนครบตามการแบ่งที่กำหนด"
+      },
+      {
+        "q": "ถ้าทายบวกเมื่อคะแนนถึง threshold และปรับ threshold ลง โดยคงคะแนนเดิม จะเกิดอะไรกับ TPR และ FPR?",
+        "options": [
+          "ทั้งสองต้องลดลง",
+          "TPR ต้องขึ้นและ FPR ต้องลง",
+          "ทั้งสองเพิ่มขึ้นหรือคงเดิมได้",
+          "ทั้งสองกลายเป็น 0.5"
+        ],
+        "answer": 2,
+        "why": "ตัวอย่างที่ถูกทายบวกเพิ่มได้หรือนิ่ง จึงทำให้ทั้ง TP และ FP เพิ่มได้หรือนิ่ง"
       }
     ],
     "8": [
@@ -103,6 +312,94 @@
         ],
         "answer": 3,
         "why": "ความเป็น rational พิจารณาจากข้อมูลที่ agent มีตอนเลือกและ performance measure ที่กำหนด"
+      },
+      {
+        "q": "Turing Test เน้นมุมมองใดจากนิยาม AI สี่มุม?",
+        "options": [
+          "คิดอย่างมีเหตุผล",
+          "คิดเหมือนมนุษย์",
+          "กระทำเหมือนมนุษย์",
+          "กระทำอย่างมีเหตุผล"
+        ],
+        "answer": 2,
+        "why": "พิจารณาพฤติกรรมที่ผู้ตัดสินแยกจากมนุษย์ได้ยาก"
+      },
+      {
+        "q": "Chinese room ตั้งคำถามหลักเรื่องอะไร?",
+        "options": [
+          "การทำตามกฎสัญลักษณ์เท่ากับเข้าใจจริงหรือไม่",
+          "การค้นหา DFS ใช้ stack หรือไม่",
+          "ระบบมีกล้องเพียงพอหรือไม่",
+          "วิธีปรับ learning rate"
+        ],
+        "answer": 0,
+        "why": "การตอบได้ตามกฎกับความเข้าใจความหมายเป็นคนละประเด็น"
+      },
+      {
+        "q": "Agent function จับคู่อะไรกับอะไร?",
+        "options": [
+          "Action → Sensor",
+          "Performance measure → Environment",
+          "Label → Classifier",
+          "ลำดับ percepts → action"
+        ],
+        "answer": 3,
+        "why": "Agent program นำฟังก์ชันจากสิ่งที่รับรู้ไปสู่การกระทำไปใช้จริง"
+      },
+      {
+        "q": "การจราจรเปลี่ยนระหว่างที่รถกำลังคำนวณ action สื่อถึงคุณสมบัติใด?",
+        "options": [
+          "Static",
+          "Dynamic",
+          "Fully observable",
+          "Single-agent"
+        ],
+        "answer": 1,
+        "why": "Dynamic หมายถึง environment เปลี่ยนระหว่างการตัดสินใจได้"
+      },
+      {
+        "q": "Agent ใช้ตำแหน่งคู่แข่งที่เห็นเมื่อครู่ แม้ตอนนี้มองไม่เห็น โดยยังใช้ condition-action rules เป็น agent ชนิดใด?",
+        "options": [
+          "Simple reflex",
+          "Goal-based ที่ไม่เก็บ state",
+          "Reflex with internal state",
+          "ไม่มี sensors"
+        ],
+        "answer": 2,
+        "why": "Internal state เก็บข้อมูลอดีตเพื่อช่วยตัดสินใจเมื่อมองโลกไม่ครบ"
+      },
+      {
+        "q": "Agent ประเมินว่า action ใดพาไปถึงตำแหน่งเป้าหมาย จัดเป็นแบบใด?",
+        "options": [
+          "Goal-based",
+          "Simple reflex",
+          "Random baseline",
+          "Actuator"
+        ],
+        "answer": 0,
+        "why": "Goal-based agent พิจารณาผลที่คาดของ action เทียบกับ goal"
+      },
+      {
+        "q": "จัดตารางประชุมโดยห้ามเวลาชนกัน เป็นตัวอย่าง Traditional AI แบบใด?",
+        "options": [
+          "Image generation",
+          "Regression",
+          "Clustering",
+          "Constraint satisfaction"
+        ],
+        "answer": 3,
+        "why": "เวลาและข้อห้ามชนกันคือ constraints ที่คำตอบต้องเคารพ"
+      },
+      {
+        "q": "ข้อใดจับคู่พัฒนาการ AI ตามสไลด์ได้ถูกต้อง?",
+        "options": [
+          "1956: Deep learning จาก big data",
+          "1956: Dartmouth และชื่อ Artificial Intelligence",
+          "หลัง 2012: AI Winter ครั้งแรก",
+          "1940–1950: LLM"
+        ],
+        "answer": 1,
+        "why": "สไลด์วาง Dartmouth ในปี 1956 และคลื่น big data กับ deep learning หลัง 2012"
       }
     ],
     "9": [
@@ -138,6 +435,127 @@
         ],
         "answer": 3,
         "why": "ต้องมี h(n) ≤ 2 + 3 = 5 ดังนั้น 6 ละเมิดเงื่อนไข"
+      },
+      {
+        "q": "ฟังก์ชันใดคืน state หลังทำ action a ใน state s?",
+        "options": [
+          "result(s,a)",
+          "goal test",
+          "path cost",
+          "heuristic h(s)"
+        ],
+        "answer": 0,
+        "why": "Transition model ให้ next state ส่วน goal test เช็กว่าไปถึงเป้าหมายหรือยัง"
+      },
+      {
+        "q": "ถ้า DFS ใช้ stack และเพิ่งใส่ A, B, C ตามลำดับ โหนดใดถูกนำออกก่อน?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "ทั้งสามพร้อมกัน"
+        ],
+        "answer": 2,
+        "why": "Stack เป็น LIFO ตัวล่าสุดออกก่อน"
+      },
+      {
+        "q": "ถ้าต้นทุนที่เหลือจริงเท่ากับ 5 ค่า h ใดทำให้ heuristic ไม่ admissible ณ โหนดนี้?",
+        "options": [
+          "0",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 3,
+        "why": "Admissible ห้ามประเมินสูงกว่าต้นทุนจริง ดังนั้น 6 ละเมิด"
+      },
+      {
+        "q": "MAX มีทางเลือกไปโหนด MIN สองตัว ตัวแรกมีใบ [3,5] ตัวที่สองมีใบ [2,9] ค่า Minimax ที่รากคือเท่าไร?",
+        "options": [
+          "2",
+          "3",
+          "5",
+          "9"
+        ],
+        "answer": 1,
+        "why": "MIN ให้ค่า 3 และ 2 จากนั้น MAX เลือกมากสุดคือ 3"
+      },
+      {
+        "q": "Alpha–beta pruning ที่ถูกต้องส่งผลอย่างไรเทียบกับ Minimax ที่ค้นหาลึกเท่ากัน?",
+        "options": [
+          "ได้ค่า Minimax เดิม แต่ข้ามกิ่งที่ไม่เปลี่ยนผล",
+          "เปลี่ยน MAX เป็น MIN",
+          "ต้องขยายทุกใบ",
+          "ให้ค่าเฉลี่ยของใบ"
+        ],
+        "answer": 0,
+        "why": "การตัดกิ่งลดงานค้นหา ส่วนการจำกัดความลึกต้องใช้ evaluation function เมื่อยังไม่ถึง terminal"
+      },
+      {
+        "q": "สามเพื่อนบ้านแรกมีป้าย แดง แดง น้ำเงิน และสองตัวถัดไปเป็นน้ำเงินทั้งคู่ เมื่อ k=3 และ k=5 ทายอะไรตามลำดับ?",
+        "options": [
+          "น้ำเงิน แล้วแดง",
+          "แดงทั้งคู่",
+          "แดง แล้วน้ำเงิน",
+          "น้ำเงินทั้งคู่"
+        ],
+        "answer": 2,
+        "why": "k=3 แดงชนะ 2 ต่อ 1 ส่วน k=5 น้ำเงินชนะ 3 ต่อ 2"
+      },
+      {
+        "q": "เหตุใด k-NN อาจอ่อนไหวเมื่อ feature หนึ่งมีสเกลใหญ่กว่ามาก?",
+        "options": [
+          "feature นั้นจะหายไปเอง",
+          "feature นั้นอาจครอบงำระยะทาง",
+          "ค่า k จะกลายเป็นศูนย์",
+          "ต้องเปลี่ยนทุก label"
+        ],
+        "answer": 1,
+        "why": "ลอง standardize ด้วย (x−μ)/σ เมื่อเหมาะสม เพื่อให้สเกลต่างกันไม่กด feature อื่น"
+      },
+      {
+        "q": "ข้อใดอธิบาย curse of dimensionality ได้ตรงที่สุด?",
+        "options": [
+          "มิติสูงทำให้มีเพื่อนบ้านใกล้จริงเพิ่มเสมอ",
+          "จุดซ้ำกันทุกจุด",
+          "ไม่ต้องปรับ feature scale",
+          "พื้นที่เพิ่มเร็ว จุดข้อมูลกระจายและต้องใช้ข้อมูลมากขึ้นเพื่อได้เพื่อนบ้านใกล้"
+        ],
+        "answer": 3,
+        "why": "ความเบาบางเพิ่มขึ้นตามมิติ และมิติแท้จริงอาจต่ำกว่าจำนวน features ที่เก็บ"
+      },
+      {
+        "q": "Naive k-NN เทียบระยะกับ N ตัวอย่างที่มี D features ต่อ query ใช้เวลาเท่าไร ก่อนขั้นเรียงทั้งหมด?",
+        "options": [
+          "O(ND)",
+          "O(1)",
+          "O(D/N)",
+          "O(log D)"
+        ],
+        "answer": 0,
+        "why": "ต้องคำนวณระยะ D มิติให้ครบ N ตัวอย่าง และหากเรียงทั้งหมดมี O(N log N) เพิ่ม"
+      },
+      {
+        "q": "k เล็กมากมีความเสี่ยงเด่นอะไรใน k-NN?",
+        "options": [
+          "โมเดลไม่มีความไวต่อ noise เลย",
+          "ผลไวต่อจุดรบกวนและอาจ overfit",
+          "ใช้ label ไม่ได้",
+          "ต้องชนะบน test set"
+        ],
+        "answer": 1,
+        "why": "k เล็กฟังเพื่อนบ้านไม่กี่จุด ส่วน k ใหญ่มากอาจทำให้ขอบเขตเรียบจน underfit"
+      },
+      {
+        "q": "เส้นทางหนึ่งใช้ 2 ก้าว ต้นทุน 7+7 อีกเส้นทางใช้ 3 ก้าว ต้นทุน 2+2+2 เส้นทางใด optimal ถ้าดู path cost?",
+        "options": [
+          "เส้น 2 ก้าวเพราะโหนดตื้นกว่า",
+          "ทั้งสองเท่ากันเพราะปลายทางเดียวกัน",
+          "เส้น 3 ก้าวเพราะต้นทุนรวม 6 ต่ำกว่า 14",
+          "ข้อมูลไม่พอเพราะต้องรู้ heuristic"
+        ],
+        "answer": 2,
+        "why": "Path cost บวกต้นทุนทุก action จำนวนก้าวต่ำสุดจึงไม่จำเป็นต้องมีต้นทุนต่ำสุด"
       }
     ],
     "10": [
@@ -173,6 +591,83 @@
         ],
         "answer": 3,
         "why": "P คือเกณฑ์ที่ใช้วัดผลงาน งานกรองคือ T และตัวอย่างฝึกคือ E"
+      },
+      {
+        "q": "อีเมลเข้ารหัส spam เป็น label 0 หรือ 1 งานนี้เป็นประเภทใด?",
+        "options": [
+          "Regression เพราะใช้ตัวเลข",
+          "Clustering",
+          "Classification",
+          "Reinforcement learning"
+        ],
+        "answer": 2,
+        "why": "0 และ 1 เป็นรหัสของหมวด ไม่ใช่ปริมาณที่ต้องประมาณ"
+      },
+      {
+        "q": "ต้องการทายราคาบ้านจากพื้นที่และจำนวนห้อง อะไรคือ label?",
+        "options": [
+          "ราคาบ้าน",
+          "พื้นที่",
+          "จำนวนห้อง",
+          "แต่ละแถว"
+        ],
+        "answer": 0,
+        "why": "พื้นที่และจำนวนห้องเป็น features ส่วนราคาเป็นคำตอบใช้ฝึก"
+      },
+      {
+        "q": "ข้อมูลรายได้บางแถวว่าง ควรทำอะไรเป็นอันดับแรก?",
+        "options": [
+          "แทนทุกช่องด้วย 0",
+          "ถือว่าทุกคนไม่มีรายได้",
+          "สลับ label กับ feature",
+          "ตรวจว่าช่องว่างหมายถึงอะไรในบริบทข้อมูล"
+        ],
+        "answer": 3,
+        "why": "ค่าว่างอาจหมายถึงไม่ได้บันทึก ไม่จำเป็นต้องเท่ากับศูนย์"
+      },
+      {
+        "q": "เก็บ labels เพิ่มจำนวนมาก แต่ถูกรวบรวมจากสถานการณ์คนละแบบกับที่โมเดลจะใช้จริง ข้อใดถูก?",
+        "options": [
+          "จำนวนที่เพิ่มรับประกันผลดี",
+          "ต้องตรวจว่าข้อมูลสอดคล้องกับงานจริงและ label มีคุณภาพ",
+          "ใช้แทน test ได้เสมอ",
+          "ต้องใช้ clustering เท่านั้น"
+        ],
+        "answer": 1,
+        "why": "จำนวนข้อมูลอย่างเดียวแก้ label ผิดหรือข้อมูลไม่ตรงงานไม่ได้"
+      },
+      {
+        "q": "ถ้าเลือกโมเดลที่ได้คะแนน test สูงที่สุดจากหลายตัว ชุด test นั้นทำหน้าที่อะไรในทางปฏิบัติ?",
+        "options": [
+          "Validation",
+          "Training",
+          "Labeling",
+          "Independent final evaluation"
+        ],
+        "answer": 0,
+        "why": "การใช้คะแนนเลือกทำให้ชุดนั้นเป็น validation ควรมี final test แยกเพื่อประเมินหลังเลือก"
+      },
+      {
+        "q": "Agent ลองทำ action ใน environment แล้วใช้ reward ปรับพฤติกรรม เข้ากับการเรียนรู้แบบใด?",
+        "options": [
+          "Supervised classification",
+          "Regression",
+          "Unsupervised clustering",
+          "Reinforcement learning"
+        ],
+        "answer": 3,
+        "why": "Reinforcement learning เรียนรู้จากผลตอบแทนจากการโต้ตอบ แทนการให้ label ของคำตอบทุกครั้ง"
+      },
+      {
+        "q": "ใน ML workflow ใช้ baseline เพื่ออะไร?",
+        "options": [
+          "เก็บ test set ให้ใหญ่ขึ้น",
+          "เป็นผลอ้างอิงเพื่อประเมินว่าวิธีใหม่ดีขึ้นจริงหรือไม่",
+          "เป็น label ชนิดหนึ่ง",
+          "แทนการวัดผลทั้งหมด"
+        ],
+        "answer": 1,
+        "why": "Baseline เป็นจุดเทียบก่อนเพิ่มความซับซ้อนให้โมเดล"
       }
     ],
     "11": [
@@ -208,6 +703,94 @@
         ],
         "answer": 2,
         "why": "โมเดลเข้ากับข้อมูลฝึกมากขึ้น แต่ผลบนข้อมูลที่ใช้ตรวจการใช้งานทั่วไปเริ่มแย่ลง"
+      },
+      {
+        "q": "Perceptron ที่ output = 1 เมื่อ z ≥ 0 มี w=(1,1), b=−1.5 และ x=(1,0) จะให้ output อะไร?",
+        "options": [
+          "1",
+          "0",
+          "−0.5",
+          "0.5"
+        ],
+        "answer": 1,
+        "why": "z = 1+0−1.5 = −0.5 จึงได้ output 0 หลัง threshold"
+      },
+      {
+        "q": "เหตุใด perceptron เดี่ยวแบบเส้นตรงแบ่ง XOR ไม่ได้?",
+        "options": [
+          "ต้องใช้ภาพสี",
+          "ไม่มี class label",
+          "สองคลาสแยกด้วยเส้นเดียวไม่ได้",
+          "bias ต้องเท่ากับ 0"
+        ],
+        "answer": 2,
+        "why": "จุดบวกของ XOR อยู่คนละมุมทแยง จึงไม่ linearly separable"
+      },
+      {
+        "q": "ถ้า w เดิม = 0.8, learning rate = 0.1 และ gradient = 2 ค่า w ใหม่คือเท่าไร?",
+        "options": [
+          "0.6",
+          "0.8",
+          "1.0",
+          "−1.2"
+        ],
+        "answer": 0,
+        "why": "Gradient descent ลบ learning rate × gradient คือ 0.8−0.2"
+      },
+      {
+        "q": "ถ้า learning rate ใหญ่เกินไป อาจเกิดอะไร?",
+        "options": [
+          "โมเดลไม่มี weight",
+          "รับประกัน loss ต่ำสุด",
+          "gradient เป็นศูนย์เสมอ",
+          "ก้าวข้ามบริเวณที่ loss ต่ำ"
+        ],
+        "answer": 3,
+        "why": "Learning rate กำหนดสเกลของก้าว ก้าวใหญ่เกินอาจข้ามค่าที่เหมาะสม"
+      },
+      {
+        "q": "สถาปัตยกรรมใดเรียนรู้ kernels เพื่อจับลักษณะเฉพาะที่ในภาพ?",
+        "options": [
+          "RNN",
+          "CNN",
+          "Autoencoder ทุกแบบ",
+          "Single perceptron"
+        ],
+        "answer": 1,
+        "why": "CNN ใช้ kernels ตรวจลวดลายเฉพาะที่เมื่อเลื่อนผ่านภาพ"
+      },
+      {
+        "q": "จับคู่งานข้อมูลลำดับกับงานเข้ารหัสแล้วถอดข้อมูลกลับตามลำดับได้อย่างไร?",
+        "options": [
+          "CNN และ RNN",
+          "Autoencoder และ MLP",
+          "RNN และ Autoencoder",
+          "MLP และ CNN"
+        ],
+        "answer": 2,
+        "why": "RNN ใช้สถานะข้ามขั้น ส่วน autoencoder เรียนตัวแทนเพื่อ reconstruct input"
+      },
+      {
+        "q": "ถ้า training loss ยังสูงต่อเนื่องและ validation loss ก็สูง ควรสงสัยอะไรเป็นอย่างแรก?",
+        "options": [
+          "Underfitting หรือโมเดลยังเรียนชุดฝึกได้ไม่ดี",
+          "Overfitting แน่นอน",
+          "ระบบทำได้ดีเสมอ",
+          "Test leakage แน่นอน"
+        ],
+        "answer": 0,
+        "why": "ต้องอ่านระดับของ loss ร่วมด้วย ช่องว่างเล็กไม่พอจะสรุปว่าโมเดลดี"
+      },
+      {
+        "q": "ในหนึ่งรอบการฝึก ขั้นใดเปรียบเทียบ prediction กับ target?",
+        "options": [
+          "Weight update",
+          "Backpropagation",
+          "Forward pass",
+          "การคำนวณ loss"
+        ],
+        "answer": 3,
+        "why": "Forward pass ให้ prediction ส่วน loss วัดความต่างระหว่าง prediction กับ target"
       }
     ],
     "12": [
@@ -243,6 +826,83 @@
         ],
         "answer": 2,
         "why": "คะแนนรวมอาจกลบความต่างระหว่างกลุ่ม การแยกดูความผิดพลาดช่วยตรวจ bias และ fairness"
+      },
+      {
+        "q": "ระบบรับเสียงแล้วถอดเป็นข้อความ เทียบกับระบบรับ prompt แล้วสร้างวิดีโอใหม่ ข้อใดเป็นงานสร้างเนื้อหาในตัวอย่างนี้?",
+        "options": [
+          "การถอดเสียง",
+          "การสร้างวิดีโอจาก prompt",
+          "ทั้งสองเป็น CNN เสมอ",
+          "ไม่มีข้อใด"
+        ],
+        "answer": 1,
+        "why": "จำแนกจาก input และ output ในสไลด์ วิดีโอใหม่เป็นตัวอย่าง Generative AI"
+      },
+      {
+        "q": "ระบบวางแผนหลายขั้นและเรียกเครื่องมือให้บรรลุงาน เข้ากับแนวคิดใดมากที่สุด?",
+        "options": [
+          "Histogram",
+          "Static classification",
+          "Agentic AI",
+          "Forward pass"
+        ],
+        "answer": 2,
+        "why": "Agentic AI จัดการงานเป็นขั้น ๆ และอาจใช้เครื่องมือเพื่อไปถึงเป้าหมาย"
+      },
+      {
+        "q": "ผู้ใช้ต้องการรู้ว่าทำไมระบบปฏิเสธคำขอและจะทักท้วงอย่างไร ตรงกับ ART ข้อใดที่สุด?",
+        "options": [
+          "Accountability",
+          "Transparency เพียงอย่างเดียว",
+          "Accuracy",
+          "Labeling"
+        ],
+        "answer": 0,
+        "why": "Accountability เน้นให้เหตุผลต่อการตัดสินใจและรับการตรวจสอบจากผู้ได้รับผล"
+      },
+      {
+        "q": "เมื่อระบบพลาด ต้องระบุว่าใครมีหน้าที่จัดการและแก้ไข ตรงกับ ART ข้อใด?",
+        "options": [
+          "Transparency",
+          "Recall",
+          "Generative AI",
+          "Responsibility"
+        ],
+        "answer": 3,
+        "why": "Responsibility ระบุหน้าที่ของคนหรือองค์กรที่เกี่ยวข้อง"
+      },
+      {
+        "q": "คำถามใดเป็นประเด็น Privacy โดยตรงที่สุด?",
+        "options": [
+          "ROC แกน X คืออะไร",
+          "เก็บข้อมูลอะไรเพื่อจุดประสงค์ใดและใครเข้าถึงได้",
+          "ใช้ activation แบบใด",
+          "มี hidden layers กี่ชั้น"
+        ],
+        "answer": 1,
+        "why": "Privacy เกี่ยวกับการเก็บ เข้าถึง และใช้ข้อมูลอย่างเหมาะสม"
+      },
+      {
+        "q": "รายงานละเว้นกลุ่มที่ระบบทำงานได้แย่ เป็นตัวอย่างปัญหาใด?",
+        "options": [
+          "Learning rate สูง",
+          "Overfitting เสมอ",
+          "Bias ในการรายงาน",
+          "ไม่มี bias เพราะไม่ได้แก้โมเดล"
+        ],
+        "answer": 2,
+        "why": "วิธีรายงานอาจบิดภาพผลลัพธ์ได้แม้ไม่เปลี่ยนโมเดลหรือชุดข้อมูล"
+      },
+      {
+        "q": "ระบบประมวลผลข้อความและสร้างคำตอบตามบริบท คุณสมบัตินี้ชี้ไปที่แนวคิดใดโดยตรงที่สุด?",
+        "options": [
+          "Large Language Model (LLM)",
+          "K-means clustering",
+          "Cost matrix",
+          "Histogram"
+        ],
+        "answer": 0,
+        "why": "LLM เป็นโมเดลที่ประมวลผลและสร้างข้อความตามบริบท การใช้เครื่องมือเป็นหลายขั้นคือพฤติกรรมอีกระดับหนึ่ง"
       }
     ],
     "13": [
@@ -278,6 +938,72 @@
         ],
         "answer": 2,
         "why": "Box plot สรุปค่ากลางและการกระจายได้เป็นภาพเดียว และวางเทียบหลายกลุ่มได้"
+      },
+      {
+        "q": "ต้องการดูการกระจายของอายุโดยแบ่งช่วง 10 ปี ควรใช้กราฟใด?",
+        "options": [
+          "Histogram",
+          "Bar chart แยกตามสาขา",
+          "Line chart",
+          "Sankey diagram"
+        ],
+        "answer": 0,
+        "why": "Histogram ใช้ bins ของตัวแปรเชิงตัวเลข ต่างจาก bar chart ที่แบ่งตามหมวด"
+      },
+      {
+        "q": "ต้องการติดตามยอดขายรายเดือนตามลำดับเวลา ควรเริ่มจากกราฟใด?",
+        "options": [
+          "Box plot",
+          "Heatmap",
+          "Scatter plot โดยไม่เรียงเวลา",
+          "Line chart"
+        ],
+        "answer": 3,
+        "why": "Line chart วางเดือนตามเวลาเพื่อให้เห็นแนวโน้มการเปลี่ยนแปลง"
+      },
+      {
+        "q": "ใน heatmap สีเข้มหมายถึงค่ามากเสมอหรือไม่?",
+        "options": [
+          "ใช่ทุกกรณี",
+          "ต้องอ่านสเกลสีประกอบ",
+          "เข้มเท่ากับค่าติดลบ",
+          "สีบอกเวลาเท่านั้น"
+        ],
+        "answer": 1,
+        "why": "Heatmap เข้ารหัสค่าด้วยสี ความหมายของสีขึ้นกับ legend และสเกล"
+      },
+      {
+        "q": "ใน Sankey diagram ความกว้างของเส้นแสดงอะไร?",
+        "options": [
+          "ลำดับชื่อหมวด",
+          "จำนวนแกน",
+          "ปริมาณที่ไหลระหว่างจุด",
+          "ค่า median ของกลุ่ม"
+        ],
+        "answer": 2,
+        "why": "เส้นกว้างขึ้นเมื่อปริมาณการไหลมากขึ้น ตามหน่วยที่กราฟกำหนด"
+      },
+      {
+        "q": "ต้องการใช้สัญลักษณ์แยกประเภทข้อมูลบน scatter plot ตัวเลือกใดตรงกับข้อมูลหมวดหมู่ที่สุด?",
+        "options": [
+          "ให้แต่ละหมวดใช้รูปร่างต่างกัน",
+          "ใช้ความสว่างแทนการเรียงจากต่ำไปสูงเสมอ",
+          "ใช้ตำแหน่งแทนชื่อหมวดโดยไม่แสดงแกน",
+          "ให้ทุกหมวดเป็นสัญลักษณ์เดียว"
+        ],
+        "answer": 0,
+        "why": "รูปร่างแยกหมวดได้โดยไม่บอกลำดับเชิงปริมาณ"
+      },
+      {
+        "q": "กราฟจะนำไปให้คนอื่นตีความ ควรเพิ่มอะไรเป็นอันดับแรกหากยังขาด?",
+        "options": [
+          "สีให้มากที่สุด",
+          "ลูกเล่นเคลื่อนไหว",
+          "ย่อแกนทั้งหมด",
+          "ชื่อเรื่อง แกน หน่วย และคำอธิบายที่จำเป็น"
+        ],
+        "answer": 3,
+        "why": "กราฟสื่อสารต้องให้บริบทเพื่อให้ผู้อ่านเข้าใจว่าค่าและสัญลักษณ์แทนอะไร"
       }
     ]
   },
@@ -315,6 +1041,94 @@
         ],
         "answer": 0,
         "why": "Lower impurity means the labels are less mixed in the child groups. The overall score weights each child by its size."
+      },
+      {
+        "q": "What is the Manhattan distance from (1,2) to (4,6)?",
+        "options": [
+          "5",
+          "7",
+          "12",
+          "25"
+        ],
+        "answer": 1,
+        "why": "Add the absolute differences: 3+4."
+      },
+      {
+        "q": "What is the Gini impurity of a pure node?",
+        "options": [
+          "0",
+          "0.25",
+          "0.5",
+          "1"
+        ],
+        "answer": 0,
+        "why": "With one class at probability 1, 1−1² = 0."
+      },
+      {
+        "q": "What assumption about features does Naïve Bayes make?",
+        "options": [
+          "Independent given the class",
+          "Mean zero",
+          "Independent of the class",
+          "Same units"
+        ],
+        "answer": 0,
+        "why": "Conditional independence lets the likelihood factor into a product."
+      },
+      {
+        "q": "Which function converts a score into a probability in binary logistic regression?",
+        "options": [
+          "ReLU",
+          "Manhattan distance",
+          "Sigmoid",
+          "Gini"
+        ],
+        "answer": 2,
+        "why": "The sigmoid maps real scores to values between 0 and 1."
+      },
+      {
+        "q": "How does a linear SVM choose its decision boundary?",
+        "options": [
+          "Maximize Gini impurity",
+          "Maximize the margin",
+          "Use the global centroid",
+          "Pass through every point"
+        ],
+        "answer": 1,
+        "why": "Support vectors determine the margin near the boundary."
+      },
+      {
+        "q": "How many binary classifiers does one-vs-one need for four classes?",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "6"
+        ],
+        "answer": 3,
+        "why": "There are 4×3/2 = 6 class pairs. One-vs-rest uses four models."
+      },
+      {
+        "q": "Assigning both sports and business tags to one article is what type of task?",
+        "options": [
+          "Binary",
+          "Single-label multiclass",
+          "Multi-label",
+          "Regression"
+        ],
+        "answer": 2,
+        "why": "One example can have multiple labels."
+      },
+      {
+        "q": "The three nearest neighbors have labels Yes, No, and Yes. What does majority-vote k-NN predict?",
+        "options": [
+          "No",
+          "Yes",
+          "The mean of Yes and No",
+          "A new cluster"
+        ],
+        "answer": 1,
+        "why": "Yes receives two of three votes, so it wins the majority."
       }
     ],
     "7": [
@@ -350,6 +1164,127 @@
         ],
         "answer": 3,
         "why": "X is the false positive rate among actual negatives. Y is the true positive rate among actual positives."
+      },
+      {
+        "q": "Given TP = 12, TN = 24, FP = 6, FN = 8, what are specificity and FNR?",
+        "options": [
+          "60% and 20%",
+          "80% and 40%",
+          "80% and 20%",
+          "40% and 80%"
+        ],
+        "answer": 1,
+        "why": "Specificity = 24/30 and FNR = 8/20. The FPR is 6/30."
+      },
+      {
+        "q": "If precision = 0.75 and recall = 0.50, what is F1?",
+        "options": [
+          "0.50",
+          "0.625",
+          "0.75",
+          "0.60"
+        ],
+        "answer": 3,
+        "why": "F1 is the harmonic mean: 2×0.75×0.50/1.25 = 0.60."
+      },
+      {
+        "q": "Very low training error but very high test error suggests what?",
+        "options": [
+          "Overfitting",
+          "Underfitting",
+          "Guaranteed class balance",
+          "Random baseline"
+        ],
+        "answer": 0,
+        "why": "The model may fit training noise. Occam’s razor favors the simpler model when generalization performance is similar."
+      },
+      {
+        "q": "Of 80 actual negatives, 20 are predicted positive. What is the FPR?",
+        "options": [
+          "20%",
+          "75%",
+          "25%",
+          "80%"
+        ],
+        "answer": 2,
+        "why": "FPR = FP/(FP+TN) = 20/80."
+      },
+      {
+        "q": "FN costs 20 and FP costs 1. A has FN=2, FP=12. B has FN=3, FP=0. Which is cheaper if other costs are zero?",
+        "options": [
+          "B costs 0",
+          "A costs 52",
+          "B costs 3",
+          "They tie"
+        ],
+        "answer": 1,
+        "why": "A costs 52 and B costs 60, even though B has fewer false alarms."
+      },
+      {
+        "q": "With 12 examples, how many leave-one-out rounds are there and how many training examples per round?",
+        "options": [
+          "1 round, 12 train",
+          "11 rounds, 11 train",
+          "12 rounds, 1 trains",
+          "12 rounds, 11 train"
+        ],
+        "answer": 3,
+        "why": "It is k-fold with k=N. Each round holds out one example."
+      },
+      {
+        "q": "Which statement correctly distinguishes stratified sampling from bootstrap?",
+        "options": [
+          "Stratified preserves class proportions; bootstrap samples with replacement",
+          "Both sample without replacement",
+          "Bootstrap always preserves class proportions",
+          "Stratified requires k=N"
+        ],
+        "answer": 0,
+        "why": "Stratification preserves proportions. Bootstrap can select the same record more than once."
+      },
+      {
+        "q": "What does the evaluation chapter’s learning curve help answer?",
+        "options": [
+          "Which ROC threshold to pick",
+          "How many features to use",
+          "How performance changes as training set size grows",
+          "How many false positives occur at one threshold"
+        ],
+        "answer": 2,
+        "why": "This plot varies training set size, not the threshold or epoch count."
+      },
+      {
+        "q": "What AUC does the random ROC diagonal have, and does AUC choose a threshold?",
+        "options": [
+          "0, and yes",
+          "0.5, and no",
+          "1, and yes",
+          "1, and no"
+        ],
+        "answer": 1,
+        "why": "AUC summarizes area. Threshold choice still depends on the operating region and error costs."
+      },
+      {
+        "q": "Which pairing of splitting methods is correct?",
+        "options": [
+          "Holdout splits once; random subsampling repeats the split",
+          "Both require k=N",
+          "Holdout always samples with replacement",
+          "Random subsampling always uses distinct folds like k-fold"
+        ],
+        "answer": 0,
+        "why": "Random subsampling repeats holdout. k-fold rotates through the assigned folds."
+      },
+      {
+        "q": "You predict positive at or above the threshold. If you lower it without changing scores, what happens to TPR and FPR?",
+        "options": [
+          "Both must fall",
+          "TPR must rise and FPR must fall",
+          "Both can stay unchanged or rise",
+          "Both become 0.5"
+        ],
+        "answer": 2,
+        "why": "Lowering the threshold can only expand the predicted-positive set, so neither TP nor FP can fall."
       }
     ],
     "8": [
@@ -385,6 +1320,94 @@
         ],
         "answer": 3,
         "why": "Rationality is judged using the available information and the specified performance measure."
+      },
+      {
+        "q": "Which of the four AI perspectives does the Turing test emphasize?",
+        "options": [
+          "Think rationally",
+          "Think like humans",
+          "Act like humans",
+          "Act rationally"
+        ],
+        "answer": 2,
+        "why": "It evaluates behavior that a judge finds hard to distinguish from a human’s."
+      },
+      {
+        "q": "What does the Chinese room argument question?",
+        "options": [
+          "Whether following symbolic rules amounts to understanding",
+          "Whether DFS uses a stack",
+          "Whether a system has enough cameras",
+          "How to change the learning rate"
+        ],
+        "answer": 0,
+        "why": "Producing answers by following rules raises a distinct question from understanding their meaning."
+      },
+      {
+        "q": "What does an agent function map?",
+        "options": [
+          "Action → Sensor",
+          "Performance measure → Environment",
+          "Label → Classifier",
+          "Percept history → action"
+        ],
+        "answer": 3,
+        "why": "The agent program implements the mapping from what was perceived to an action."
+      },
+      {
+        "q": "Traffic changes while the car computes its next action. Which property does this illustrate?",
+        "options": [
+          "Static",
+          "Dynamic",
+          "Fully observable",
+          "Single-agent"
+        ],
+        "answer": 1,
+        "why": "A dynamic environment can change while the agent deliberates."
+      },
+      {
+        "q": "An agent remembers an opponent’s last known location and uses condition-action rules. Which type is it?",
+        "options": [
+          "Simple reflex",
+          "Goal-based without state",
+          "Reflex with internal state",
+          "An agent without sensors"
+        ],
+        "answer": 2,
+        "why": "Internal state preserves past information when observations are incomplete."
+      },
+      {
+        "q": "An agent compares actions by whether they lead to a target location. Which type is it?",
+        "options": [
+          "Goal-based",
+          "Simple reflex",
+          "Random baseline",
+          "Actuator"
+        ],
+        "answer": 0,
+        "why": "A goal-based agent evaluates predicted outcomes against a goal."
+      },
+      {
+        "q": "Scheduling meetings without time conflicts is an example of what traditional AI problem?",
+        "options": [
+          "Image generation",
+          "Regression",
+          "Clustering",
+          "Constraint satisfaction"
+        ],
+        "answer": 3,
+        "why": "Meeting times must satisfy the no-overlap constraints."
+      },
+      {
+        "q": "Which historical pairing matches the AI lecture slides?",
+        "options": [
+          "1956: Big-data deep learning",
+          "1956: Dartmouth and the term Artificial Intelligence",
+          "After 2012: The first AI winter",
+          "1940–1950: LLMs"
+        ],
+        "answer": 1,
+        "why": "Dartmouth appears in 1956; the big-data and deep-learning era appears after 2012."
       }
     ],
     "9": [
@@ -420,6 +1443,127 @@
         ],
         "answer": 3,
         "why": "Consistency requires h(n) ≤ 2 + 3 = 5, so 6 violates it."
+      },
+      {
+        "q": "Which function gives the state after applying action a in state s?",
+        "options": [
+          "result(s,a)",
+          "goal test",
+          "path cost",
+          "heuristic h(s)"
+        ],
+        "answer": 0,
+        "why": "The transition model returns the next state. The goal test checks whether it is a goal."
+      },
+      {
+        "q": "DFS pushes A, B, then C onto its stack. Which node is popped first?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "All three at once"
+        ],
+        "answer": 2,
+        "why": "A stack is LIFO: the newest item is popped first."
+      },
+      {
+        "q": "If the true remaining cost is 5, which h value is not admissible at this node?",
+        "options": [
+          "0",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 3,
+        "why": "An admissible heuristic cannot overestimate the true cost, so 6 violates it."
+      },
+      {
+        "q": "MAX can choose two MIN nodes with leaf values [3,5] and [2,9]. What is the root minimax value?",
+        "options": [
+          "2",
+          "3",
+          "5",
+          "9"
+        ],
+        "answer": 1,
+        "why": "The MIN values are 3 and 2, so MAX takes 3."
+      },
+      {
+        "q": "How does correct alpha–beta pruning affect minimax at the same search depth?",
+        "options": [
+          "Same minimax value; skips irrelevant branches",
+          "Swaps MAX and MIN",
+          "Expands every leaf",
+          "Returns the average leaf value"
+        ],
+        "answer": 0,
+        "why": "Pruning reduces work. Depth limits require an evaluation function at nonterminal cutoffs."
+      },
+      {
+        "q": "The first three labels are red, red, blue, and the next two are blue. What do k=3 and k=5 predict?",
+        "options": [
+          "Blue, then red",
+          "Red for both",
+          "Red, then blue",
+          "Blue for both"
+        ],
+        "answer": 2,
+        "why": "Red wins 2–1 at k=3; blue wins 3–2 at k=5."
+      },
+      {
+        "q": "Why is k-NN sensitive to one feature having a much larger scale?",
+        "options": [
+          "That feature disappears",
+          "That feature may dominate distance",
+          "k becomes zero",
+          "All labels must change"
+        ],
+        "answer": 1,
+        "why": "When appropriate, standardize with (x−μ)/σ so scale alone does not drown out other features."
+      },
+      {
+        "q": "Which statement best describes the curse of dimensionality?",
+        "options": [
+          "Higher dimensions always create more nearby neighbors",
+          "All points become identical",
+          "Feature scales never matter",
+          "Space grows quickly; nearby observations become harder to find"
+        ],
+        "answer": 3,
+        "why": "Data becomes sparser as dimension increases. Intrinsic dimension may be lower than the stored feature count."
+      },
+      {
+        "q": "What is naive k-NN distance-computation cost per query for N examples with D features, before sorting?",
+        "options": [
+          "O(ND)",
+          "O(1)",
+          "O(D/N)",
+          "O(log D)"
+        ],
+        "answer": 0,
+        "why": "It computes an N-by-D set of differences. Sorting all distances adds O(N log N)."
+      },
+      {
+        "q": "What is a key risk of choosing a very small k in k-NN?",
+        "options": [
+          "No sensitivity to noise",
+          "Sensitivity to noise and possible overfitting",
+          "Cannot use labels",
+          "Guaranteed best test performance"
+        ],
+        "answer": 1,
+        "why": "Small k relies on few points; very large k can smooth away structure and underfit."
+      },
+      {
+        "q": "One route takes two steps costing 7+7. Another takes three costing 2+2+2. Which route minimizes path cost?",
+        "options": [
+          "The two-step route, because it is shallower",
+          "They tie because they reach the same goal",
+          "The three-step route, because 6 is less than 14",
+          "We need a heuristic to decide"
+        ],
+        "answer": 2,
+        "why": "Path cost sums action costs. A path with fewer steps can cost more."
       }
     ],
     "10": [
@@ -455,6 +1599,83 @@
         ],
         "answer": 3,
         "why": "P measures performance, filtering is T, and the training examples are E."
+      },
+      {
+        "q": "Spam labels are encoded as 0 or 1. What kind of task is this?",
+        "options": [
+          "Regression because labels are numbers",
+          "Clustering",
+          "Classification",
+          "Reinforcement learning"
+        ],
+        "answer": 2,
+        "why": "The numbers encode categories, not a numerical quantity to estimate."
+      },
+      {
+        "q": "You predict price from floor area and room count. Which is the label?",
+        "options": [
+          "House price",
+          "Floor area",
+          "Room count",
+          "Each row"
+        ],
+        "answer": 0,
+        "why": "Floor area and room count are features; price is the target used for training."
+      },
+      {
+        "q": "Some income values are blank. What should you do first?",
+        "options": [
+          "Fill all blanks with 0",
+          "Assume everyone has no income",
+          "Swap labels and features",
+          "Check what a blank means in the dataset"
+        ],
+        "answer": 3,
+        "why": "Missing may mean unrecorded rather than zero."
+      },
+      {
+        "q": "You collect many more labeled examples from a different setting than deployment. What is true?",
+        "options": [
+          "More samples guarantee improvement",
+          "Check deployment relevance and label quality",
+          "They always replace test data",
+          "Only clustering can be used"
+        ],
+        "answer": 1,
+        "why": "More data alone cannot fix wrong labels or a mismatch to the task."
+      },
+      {
+        "q": "If you choose the best of many models by test score, what role did the test set actually play?",
+        "options": [
+          "Validation",
+          "Training",
+          "Labeling",
+          "Independent final evaluation"
+        ],
+        "answer": 0,
+        "why": "Once used for selection, it acts as validation. A separate final test evaluates the chosen model."
+      },
+      {
+        "q": "An agent tries actions in an environment and adjusts its behavior using rewards. Which type of learning is this?",
+        "options": [
+          "Supervised classification",
+          "Regression",
+          "Unsupervised clustering",
+          "Reinforcement learning"
+        ],
+        "answer": 3,
+        "why": "Reinforcement learning learns from rewards obtained through interaction rather than receiving a target label at each step."
+      },
+      {
+        "q": "What is a baseline for in an ML workflow?",
+        "options": [
+          "Making the test set larger",
+          "Providing a reference to judge whether a new method improves performance",
+          "Serving as a type of label",
+          "Replacing all evaluation"
+        ],
+        "answer": 1,
+        "why": "A baseline gives a reference point before adding model complexity."
       }
     ],
     "11": [
@@ -490,6 +1711,94 @@
         ],
         "answer": 2,
         "why": "The model keeps fitting the training data better, but its performance on held-out validation examples starts worsening."
+      },
+      {
+        "q": "A perceptron outputs 1 when z ≥ 0. With w=(1,1), b=−1.5, and x=(1,0), what is its output?",
+        "options": [
+          "1",
+          "0",
+          "−0.5",
+          "0.5"
+        ],
+        "answer": 1,
+        "why": "z = 1+0−1.5 = −0.5, so thresholding gives 0."
+      },
+      {
+        "q": "Why can’t a single linear perceptron separate XOR?",
+        "options": [
+          "It requires color images",
+          "There are no labels",
+          "No single line separates the classes",
+          "Bias must be zero"
+        ],
+        "answer": 2,
+        "why": "XOR’s positive points lie in opposite corners, so it is not linearly separable."
+      },
+      {
+        "q": "With w = 0.8, learning rate = 0.1, and gradient = 2, what is the updated w?",
+        "options": [
+          "0.6",
+          "0.8",
+          "1.0",
+          "−1.2"
+        ],
+        "answer": 0,
+        "why": "Gradient descent subtracts learning rate × gradient: 0.8−0.2."
+      },
+      {
+        "q": "What can happen when the learning rate is too large?",
+        "options": [
+          "The model has no weights",
+          "It guarantees minimum loss",
+          "Gradients are always zero",
+          "Updates can overshoot a low-loss region"
+        ],
+        "answer": 3,
+        "why": "The learning rate scales the step. A large step can overshoot."
+      },
+      {
+        "q": "Which architecture learns kernels that detect local patterns in images?",
+        "options": [
+          "RNN",
+          "CNN",
+          "Every autoencoder",
+          "Single perceptron"
+        ],
+        "answer": 1,
+        "why": "A CNN applies kernels across an image to capture local patterns."
+      },
+      {
+        "q": "Which architectures match sequential data and encoding then reconstructing an input, respectively?",
+        "options": [
+          "CNN and RNN",
+          "Autoencoder and MLP",
+          "RNN and autoencoder",
+          "MLP and CNN"
+        ],
+        "answer": 2,
+        "why": "An RNN carries state across steps. An autoencoder learns a representation for reconstruction."
+      },
+      {
+        "q": "If training and validation loss both stay high, what should you suspect first?",
+        "options": [
+          "Underfitting or a poor fit to training data",
+          "Definite overfitting",
+          "Guaranteed good model",
+          "Definite test leakage"
+        ],
+        "answer": 0,
+        "why": "Check the absolute loss levels. A small gap alone does not prove good fit."
+      },
+      {
+        "q": "In one training iteration, which step compares prediction with target?",
+        "options": [
+          "Weight update",
+          "Backpropagation",
+          "Forward pass",
+          "Computing the loss"
+        ],
+        "answer": 3,
+        "why": "The forward pass produces a prediction. The loss measures its discrepancy from the target."
       }
     ],
     "12": [
@@ -525,6 +1834,83 @@
         ],
         "answer": 2,
         "why": "Aggregate scores can hide differences. Examining errors by group helps assess bias and fairness."
+      },
+      {
+        "q": "One system transcribes audio. Another generates a new video from a prompt. Which is the content-generation example?",
+        "options": [
+          "Audio transcription",
+          "Generating video from a prompt",
+          "Both always use CNNs",
+          "Neither"
+        ],
+        "answer": 1,
+        "why": "The slide examples distinguish inputs and outputs. Generating new video illustrates generative AI."
+      },
+      {
+        "q": "A system plans several steps and uses tools to achieve a task. Which idea fits best?",
+        "options": [
+          "Histogram",
+          "Static classification",
+          "Agentic AI",
+          "Forward pass"
+        ],
+        "answer": 2,
+        "why": "Agentic AI pursues a goal across steps and may use tools."
+      },
+      {
+        "q": "A user wants the reason for a rejection and a way to contest it. Which ART principle fits best?",
+        "options": [
+          "Accountability",
+          "Transparency alone",
+          "Accuracy",
+          "Labeling"
+        ],
+        "answer": 0,
+        "why": "Accountability calls for justifying a decision and making it answerable to people affected."
+      },
+      {
+        "q": "When a system fails, someone must be assigned to respond and correct it. Which ART principle applies?",
+        "options": [
+          "Transparency",
+          "Recall",
+          "Generative AI",
+          "Responsibility"
+        ],
+        "answer": 3,
+        "why": "Responsibility assigns duties to the people or organizations involved."
+      },
+      {
+        "q": "Which question most directly addresses privacy?",
+        "options": [
+          "What is on the ROC X-axis?",
+          "What data is collected, for what purpose, and who can access it?",
+          "Which activation should be used?",
+          "How many hidden layers are there?"
+        ],
+        "answer": 1,
+        "why": "Privacy concerns appropriate collection, access, and use of data."
+      },
+      {
+        "q": "A report omits groups for which the system performs poorly. Which issue is illustrated?",
+        "options": [
+          "High learning rate",
+          "Always overfitting",
+          "Reporting bias",
+          "No bias because the model is unchanged"
+        ],
+        "answer": 2,
+        "why": "Reporting choices can distort the picture even if the model and data are unchanged."
+      },
+      {
+        "q": "A system processes text and generates context-aware responses. Which concept most directly describes this?",
+        "options": [
+          "Large language model (LLM)",
+          "K-means clustering",
+          "Cost matrix",
+          "Histogram"
+        ],
+        "answer": 0,
+        "why": "An LLM processes and generates text in context. Using tools across multiple steps is a separate system behavior."
       }
     ],
     "13": [
@@ -560,6 +1946,72 @@
         ],
         "answer": 2,
         "why": "A box plot summarizes the center and spread. Grouped box plots let you compare distributions."
+      },
+      {
+        "q": "Which chart shows the distribution of ages grouped into ten-year intervals?",
+        "options": [
+          "Histogram",
+          "Bar chart by program",
+          "Line chart",
+          "Sankey diagram"
+        ],
+        "answer": 0,
+        "why": "Histograms use numerical bins. Bar charts compare categories."
+      },
+      {
+        "q": "Which chart is a good starting point for monthly sales over time?",
+        "options": [
+          "Box plot",
+          "Heatmap",
+          "Scatter plot without a time ordering",
+          "Line chart"
+        ],
+        "answer": 3,
+        "why": "A line chart orders months in time to show change."
+      },
+      {
+        "q": "Does a darker heatmap cell always mean a larger value?",
+        "options": [
+          "Yes, always",
+          "Read the color scale first",
+          "Dark always means negative",
+          "Color only represents time"
+        ],
+        "answer": 1,
+        "why": "A heatmap encodes values with color. The legend defines the mapping."
+      },
+      {
+        "q": "What does the width of a Sankey connection represent?",
+        "options": [
+          "Category name order",
+          "Number of axes",
+          "Amount flowing between nodes",
+          "Group median"
+        ],
+        "answer": 2,
+        "why": "Wider links indicate larger flows in the displayed units."
+      },
+      {
+        "q": "Which encoding fits categories represented as symbols in a scatter plot?",
+        "options": [
+          "Different shapes for the categories",
+          "Always use lightness to impose a low-to-high order",
+          "Use position without labeling an axis",
+          "Use the same symbol for all categories"
+        ],
+        "answer": 0,
+        "why": "Shape distinguishes categories without implying a numeric order."
+      },
+      {
+        "q": "What should you add first if readers lack context for interpreting a chart?",
+        "options": [
+          "As many colors as possible",
+          "Animation",
+          "Shorten all axes",
+          "A title, axes, units, and the relevant legend"
+        ],
+        "answer": 3,
+        "why": "A communication graphic needs context so readers know what values and symbols represent."
       }
     ]
   }

@@ -259,7 +259,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>ประเด็นสำคัญ</th></tr></thead><tbody><tr><td>ML</td><td>ผลงานใน T วัดด้วย P ดีขึ้นจาก E</td></tr><tr><td>Search</td><td>แทน state/actions/transition/goal/cost จากช่วง transcript</td></tr><tr><td>k-NN</td><td>Represent → distance → k neighbors → vote</td></tr><tr><td>เลือก k</td><td>ใช้ validation; final test ใช้หลังเลือกเสร็จ</td></tr><tr><td>Pitfalls</td><td>Noise, มิติสูง, scale และต้นทุน query</td></tr><tr><td>Phase 2</td><td>บันทึก G1 กล่าวถึงส่ง 21 ต.ค./นำเสนอ 22 ต.ค.; ตรวจประกาศของกลุ่ม</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Quiz ท้ายบท</h2>
-    <p>เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
+    <p>เลือกคำตอบทั้ง 14 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="0">
       <legend>1. ถ้าทุกก้าวมีต้นทุนเท่ากัน วิธีใดสำรวจโหนดตามระดับความลึกและให้เส้นทางที่มีก้าวน้อยที่สุด?</legend>
@@ -285,6 +285,94 @@
         <span><strong>C.</strong> 5</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> 6</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. 6</strong><br>ต้องมี h(n) ≤ 2 + 3 = 5 ดังนั้น 6 ละเมิดเงื่อนไข</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>4. ฟังก์ชันใดคืน state หลังทำ action a ใน state s?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> result(s,a)</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> goal test</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> path cost</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> heuristic h(s)</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. result(s,a)</strong><br>Transition model ให้ next state ส่วน goal test เช็กว่าไปถึงเป้าหมายหรือยัง</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>5. ถ้า DFS ใช้ stack และเพิ่งใส่ A, B, C ตามลำดับ โหนดใดถูกนำออกก่อน?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> A</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> B</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> C</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> ทั้งสามพร้อมกัน</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. C</strong><br>Stack เป็น LIFO ตัวล่าสุดออกก่อน</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>6. ถ้าต้นทุนที่เหลือจริงเท่ากับ 5 ค่า h ใดทำให้ heuristic ไม่ admissible ณ โหนดนี้?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> 0</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> 4</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> 5</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> 6</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. 6</strong><br>Admissible ห้ามประเมินสูงกว่าต้นทุนจริง ดังนั้น 6 ละเมิด</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>7. MAX มีทางเลือกไปโหนด MIN สองตัว ตัวแรกมีใบ [3,5] ตัวที่สองมีใบ [2,9] ค่า Minimax ที่รากคือเท่าไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> 2</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> 3</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> 5</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> 9</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. 3</strong><br>MIN ให้ค่า 3 และ 2 จากนั้น MAX เลือกมากสุดคือ 3</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>8. Alpha–beta pruning ที่ถูกต้องส่งผลอย่างไรเทียบกับ Minimax ที่ค้นหาลึกเท่ากัน?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> ได้ค่า Minimax เดิม แต่ข้ามกิ่งที่ไม่เปลี่ยนผล</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> เปลี่ยน MAX เป็น MIN</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> ต้องขยายทุกใบ</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> ให้ค่าเฉลี่ยของใบ</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. ได้ค่า Minimax เดิม แต่ข้ามกิ่งที่ไม่เปลี่ยนผล</strong><br>การตัดกิ่งลดงานค้นหา ส่วนการจำกัดความลึกต้องใช้ evaluation function เมื่อยังไม่ถึง terminal</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>9. สามเพื่อนบ้านแรกมีป้าย แดง แดง น้ำเงิน และสองตัวถัดไปเป็นน้ำเงินทั้งคู่ เมื่อ k=3 และ k=5 ทายอะไรตามลำดับ?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> น้ำเงิน แล้วแดง</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> แดงทั้งคู่</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> แดง แล้วน้ำเงิน</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> น้ำเงินทั้งคู่</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. แดง แล้วน้ำเงิน</strong><br>k=3 แดงชนะ 2 ต่อ 1 ส่วน k=5 น้ำเงินชนะ 3 ต่อ 2</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>10. เหตุใด k-NN อาจอ่อนไหวเมื่อ feature หนึ่งมีสเกลใหญ่กว่ามาก?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> feature นั้นจะหายไปเอง</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> feature นั้นอาจครอบงำระยะทาง</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> ค่า k จะกลายเป็นศูนย์</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> ต้องเปลี่ยนทุก label</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. feature นั้นอาจครอบงำระยะทาง</strong><br>ลอง standardize ด้วย (x−μ)/σ เมื่อเหมาะสม เพื่อให้สเกลต่างกันไม่กด feature อื่น</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>11. ข้อใดอธิบาย curse of dimensionality ได้ตรงที่สุด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> มิติสูงทำให้มีเพื่อนบ้านใกล้จริงเพิ่มเสมอ</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> จุดซ้ำกันทุกจุด</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> ไม่ต้องปรับ feature scale</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> พื้นที่เพิ่มเร็ว จุดข้อมูลกระจายและต้องใช้ข้อมูลมากขึ้นเพื่อได้เพื่อนบ้านใกล้</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. พื้นที่เพิ่มเร็ว จุดข้อมูลกระจายและต้องใช้ข้อมูลมากขึ้นเพื่อได้เพื่อนบ้านใกล้</strong><br>ความเบาบางเพิ่มขึ้นตามมิติ และมิติแท้จริงอาจต่ำกว่าจำนวน features ที่เก็บ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>12. Naive k-NN เทียบระยะกับ N ตัวอย่างที่มี D features ต่อ query ใช้เวลาเท่าไร ก่อนขั้นเรียงทั้งหมด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q12" value="0" required>
+        <span><strong>A.</strong> O(ND)</span></label><label class="quiz-option"><input type="radio" name="q12" value="1" required>
+        <span><strong>B.</strong> O(1)</span></label><label class="quiz-option"><input type="radio" name="q12" value="2" required>
+        <span><strong>C.</strong> O(D/N)</span></label><label class="quiz-option"><input type="radio" name="q12" value="3" required>
+        <span><strong>D.</strong> O(log D)</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. O(ND)</strong><br>ต้องคำนวณระยะ D มิติให้ครบ N ตัวอย่าง และหากเรียงทั้งหมดมี O(N log N) เพิ่ม</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>13. k เล็กมากมีความเสี่ยงเด่นอะไรใน k-NN?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q13" value="0" required>
+        <span><strong>A.</strong> โมเดลไม่มีความไวต่อ noise เลย</span></label><label class="quiz-option"><input type="radio" name="q13" value="1" required>
+        <span><strong>B.</strong> ผลไวต่อจุดรบกวนและอาจ overfit</span></label><label class="quiz-option"><input type="radio" name="q13" value="2" required>
+        <span><strong>C.</strong> ใช้ label ไม่ได้</span></label><label class="quiz-option"><input type="radio" name="q13" value="3" required>
+        <span><strong>D.</strong> ต้องชนะบน test set</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. ผลไวต่อจุดรบกวนและอาจ overfit</strong><br>k เล็กฟังเพื่อนบ้านไม่กี่จุด ส่วน k ใหญ่มากอาจทำให้ขอบเขตเรียบจน underfit</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>14. เส้นทางหนึ่งใช้ 2 ก้าว ต้นทุน 7+7 อีกเส้นทางใช้ 3 ก้าว ต้นทุน 2+2+2 เส้นทางใด optimal ถ้าดู path cost?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q14" value="0" required>
+        <span><strong>A.</strong> เส้น 2 ก้าวเพราะโหนดตื้นกว่า</span></label><label class="quiz-option"><input type="radio" name="q14" value="1" required>
+        <span><strong>B.</strong> ทั้งสองเท่ากันเพราะปลายทางเดียวกัน</span></label><label class="quiz-option"><input type="radio" name="q14" value="2" required>
+        <span><strong>C.</strong> เส้น 3 ก้าวเพราะต้นทุนรวม 6 ต่ำกว่า 14</span></label><label class="quiz-option"><input type="radio" name="q14" value="3" required>
+        <span><strong>D.</strong> ข้อมูลไม่พอเพราะต้องรู้ heuristic</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. เส้น 3 ก้าวเพราะต้นทุนรวม 6 ต่ำกว่า 14</strong><br>Path cost บวกต้นทุนทุก action จำนวนก้าวต่ำสุดจึงไม่จำเป็นต้องมีต้นทุนต่ำสุด</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>ตรวจคะแนน</button>
       <button type="reset" hidden>ทำใหม่</button>

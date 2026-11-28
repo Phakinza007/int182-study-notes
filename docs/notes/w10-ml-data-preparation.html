@@ -95,7 +95,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>ถ้าโจทย์ถาม</th><th>คำตอบที่ควรนึกถึง</th></tr></thead><tbody><tr><td>ทำนายหมวด แม้ใช้เลขแทน label</td><td>Classification</td></tr><tr><td>ทำนายปริมาณ เช่น ราคา</td><td>Regression</td></tr><tr><td>ข้อมูลมีช่องว่าง</td><td>ตรวจความหมายก่อนจัดการ</td></tr><tr><td>เปรียบเทียบและเลือกโมเดล</td><td>Validation</td></tr><tr><td>วัดผลหลังเลือกโมเดลแล้ว</td><td>Test</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Quiz ท้ายบท</h2>
-    <p>เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
+    <p>เลือกคำตอบทั้ง 10 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="1">
       <legend>1. ถ้าทำนายราคาขายบ้านเป็นจำนวนเงินบาท โจทย์นี้คืออะไร?</legend>
@@ -121,6 +121,62 @@
         <span><strong>C.</strong> ข้อความและหัวเรื่องในอีเมล</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> Accuracy ของการจำแนกบนชุดประเมิน</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. Accuracy ของการจำแนกบนชุดประเมิน</strong><br>P คือเกณฑ์ที่ใช้วัดผลงาน งานกรองคือ T และตัวอย่างฝึกคือ E</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>4. อีเมลเข้ารหัส spam เป็น label 0 หรือ 1 งานนี้เป็นประเภทใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> Regression เพราะใช้ตัวเลข</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> Clustering</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> Classification</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> Reinforcement learning</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. Classification</strong><br>0 และ 1 เป็นรหัสของหมวด ไม่ใช่ปริมาณที่ต้องประมาณ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>5. ต้องการทายราคาบ้านจากพื้นที่และจำนวนห้อง อะไรคือ label?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> ราคาบ้าน</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> พื้นที่</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> จำนวนห้อง</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> แต่ละแถว</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. ราคาบ้าน</strong><br>พื้นที่และจำนวนห้องเป็น features ส่วนราคาเป็นคำตอบใช้ฝึก</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>6. ข้อมูลรายได้บางแถวว่าง ควรทำอะไรเป็นอันดับแรก?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> แทนทุกช่องด้วย 0</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> ถือว่าทุกคนไม่มีรายได้</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> สลับ label กับ feature</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> ตรวจว่าช่องว่างหมายถึงอะไรในบริบทข้อมูล</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. ตรวจว่าช่องว่างหมายถึงอะไรในบริบทข้อมูล</strong><br>ค่าว่างอาจหมายถึงไม่ได้บันทึก ไม่จำเป็นต้องเท่ากับศูนย์</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>7. เก็บ labels เพิ่มจำนวนมาก แต่ถูกรวบรวมจากสถานการณ์คนละแบบกับที่โมเดลจะใช้จริง ข้อใดถูก?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> จำนวนที่เพิ่มรับประกันผลดี</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> ต้องตรวจว่าข้อมูลสอดคล้องกับงานจริงและ label มีคุณภาพ</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> ใช้แทน test ได้เสมอ</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> ต้องใช้ clustering เท่านั้น</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. ต้องตรวจว่าข้อมูลสอดคล้องกับงานจริงและ label มีคุณภาพ</strong><br>จำนวนข้อมูลอย่างเดียวแก้ label ผิดหรือข้อมูลไม่ตรงงานไม่ได้</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>8. ถ้าเลือกโมเดลที่ได้คะแนน test สูงที่สุดจากหลายตัว ชุด test นั้นทำหน้าที่อะไรในทางปฏิบัติ?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> Validation</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> Training</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> Labeling</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> Independent final evaluation</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. Validation</strong><br>การใช้คะแนนเลือกทำให้ชุดนั้นเป็น validation ควรมี final test แยกเพื่อประเมินหลังเลือก</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>9. Agent ลองทำ action ใน environment แล้วใช้ reward ปรับพฤติกรรม เข้ากับการเรียนรู้แบบใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> Supervised classification</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> Regression</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> Unsupervised clustering</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> Reinforcement learning</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. Reinforcement learning</strong><br>Reinforcement learning เรียนรู้จากผลตอบแทนจากการโต้ตอบ แทนการให้ label ของคำตอบทุกครั้ง</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>10. ใน ML workflow ใช้ baseline เพื่ออะไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> เก็บ test set ให้ใหญ่ขึ้น</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> เป็นผลอ้างอิงเพื่อประเมินว่าวิธีใหม่ดีขึ้นจริงหรือไม่</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> เป็น label ชนิดหนึ่ง</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> แทนการวัดผลทั้งหมด</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. เป็นผลอ้างอิงเพื่อประเมินว่าวิธีใหม่ดีขึ้นจริงหรือไม่</strong><br>Baseline เป็นจุดเทียบก่อนเพิ่มความซับซ้อนให้โมเดล</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>ตรวจคะแนน</button>
       <button type="reset" hidden>ทำใหม่</button>

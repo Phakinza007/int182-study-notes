@@ -281,7 +281,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Topic</th><th>Key idea</th></tr></thead><tbody><tr><td>AI</td><td>Several approaches; this chapter emphasizes acting rationally</td></tr><tr><td>Agent loop</td><td>Sensors → choose an action → Actuators → Environment</td></tr><tr><td>PEAS</td><td>Define performance, world, actions, and observations</td></tr><tr><td>Environment</td><td>Uncertainty, observability, and time shape design</td></tr><tr><td>Agent design</td><td>Reflex → internal state → goals</td></tr><tr><td>Phase 2</td><td>Show data, algorithms, software, references, pipeline, and evaluation</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Chapter quiz</h2>
-    <p>Answer all three questions, then check your score and see the explanations.</p>
+    <p>Answer all 11 questions, then check your score and see the explanations.</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="2">
       <legend>1. In a self-driving car’s PEAS description, what are the road camera and the brake, respectively?</legend>
@@ -307,6 +307,70 @@
         <span><strong>C.</strong> Repeat the same action whenever no new instruction arrives.</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> Choose the action expected to score best given the information it has.</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Choose the action expected to score best given the information it has.</strong><br>Rationality is judged using the available information and the specified performance measure.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>4. Which of the four AI perspectives does the Turing test emphasize?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> Think rationally</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> Think like humans</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> Act like humans</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> Act rationally</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. Act like humans</strong><br>It evaluates behavior that a judge finds hard to distinguish from a human’s.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>5. What does the Chinese room argument question?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> Whether following symbolic rules amounts to understanding</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> Whether DFS uses a stack</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> Whether a system has enough cameras</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> How to change the learning rate</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Whether following symbolic rules amounts to understanding</strong><br>Producing answers by following rules raises a distinct question from understanding their meaning.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>6. What does an agent function map?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> Action → Sensor</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> Performance measure → Environment</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> Label → Classifier</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> Percept history → action</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Percept history → action</strong><br>The agent program implements the mapping from what was perceived to an action.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>7. Traffic changes while the car computes its next action. Which property does this illustrate?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> Static</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> Dynamic</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> Fully observable</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> Single-agent</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. Dynamic</strong><br>A dynamic environment can change while the agent deliberates.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>8. An agent remembers an opponent’s last known location and uses condition-action rules. Which type is it?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> Simple reflex</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> Goal-based without state</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> Reflex with internal state</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> An agent without sensors</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. Reflex with internal state</strong><br>Internal state preserves past information when observations are incomplete.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>9. An agent compares actions by whether they lead to a target location. Which type is it?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> Goal-based</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> Simple reflex</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> Random baseline</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> Actuator</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Goal-based</strong><br>A goal-based agent evaluates predicted outcomes against a goal.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>10. Scheduling meetings without time conflicts is an example of what traditional AI problem?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Image generation</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> Regression</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> Clustering</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Constraint satisfaction</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Constraint satisfaction</strong><br>Meeting times must satisfy the no-overlap constraints.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>11. Which historical pairing matches the AI lecture slides?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> 1956: Big-data deep learning</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> 1956: Dartmouth and the term Artificial Intelligence</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> After 2012: The first AI winter</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> 1940–1950: LLMs</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. 1956: Dartmouth and the term Artificial Intelligence</strong><br>Dartmouth appears in 1956; the big-data and deep-learning era appears after 2012.</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>Check answers</button>
       <button type="reset" hidden>Try again</button>

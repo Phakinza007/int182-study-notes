@@ -83,7 +83,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Question</th><th>Key idea</th></tr></thead><tbody><tr><td>Can a single perceptron separate XOR?</td><td>No single linear boundary separates it</td></tr><tr><td>Why use nonlinear activation in hidden layers?</td><td>To represent more complex relationships</td></tr><tr><td>What does backpropagation do?</td><td>Computes gradients</td></tr><tr><td>What does gradient descent do?</td><td>Uses gradients to update weights</td></tr><tr><td>Training loss falls while validation loss rises</td><td>A sign of overfitting</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Chapter quiz</h2>
-    <p>Answer all three questions, then check your score and see the explanations.</p>
+    <p>Answer all 11 questions, then check your score and see the explanations.</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="0">
       <legend>1. What computes gradients of the loss backward through each layer?</legend>
@@ -109,6 +109,70 @@
         <span><strong>C.</strong> The model is overfitting.</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> Performance on the validation set is improving.</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. The model is overfitting.</strong><br>The model keeps fitting the training data better, but its performance on held-out validation examples starts worsening.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>4. A perceptron outputs 1 when z ≥ 0. With w=(1,1), b=−1.5, and x=(1,0), what is its output?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> 1</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> 0</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> −0.5</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> 0.5</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. 0</strong><br>z = 1+0−1.5 = −0.5, so thresholding gives 0.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>5. Why can’t a single linear perceptron separate XOR?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> It requires color images</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> There are no labels</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> No single line separates the classes</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> Bias must be zero</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. No single line separates the classes</strong><br>XOR’s positive points lie in opposite corners, so it is not linearly separable.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>6. With w = 0.8, learning rate = 0.1, and gradient = 2, what is the updated w?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> 0.6</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> 0.8</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> 1.0</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> −1.2</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. 0.6</strong><br>Gradient descent subtracts learning rate × gradient: 0.8−0.2.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>7. What can happen when the learning rate is too large?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> The model has no weights</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> It guarantees minimum loss</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> Gradients are always zero</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> Updates can overshoot a low-loss region</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Updates can overshoot a low-loss region</strong><br>The learning rate scales the step. A large step can overshoot.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>8. Which architecture learns kernels that detect local patterns in images?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> RNN</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> CNN</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> Every autoencoder</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> Single perceptron</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. CNN</strong><br>A CNN applies kernels across an image to capture local patterns.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>9. Which architectures match sequential data and encoding then reconstructing an input, respectively?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> CNN and RNN</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> Autoencoder and MLP</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> RNN and autoencoder</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> MLP and CNN</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. RNN and autoencoder</strong><br>An RNN carries state across steps. An autoencoder learns a representation for reconstruction.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>10. If training and validation loss both stay high, what should you suspect first?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Underfitting or a poor fit to training data</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> Definite overfitting</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> Guaranteed good model</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Definite test leakage</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Underfitting or a poor fit to training data</strong><br>Check the absolute loss levels. A small gap alone does not prove good fit.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>11. In one training iteration, which step compares prediction with target?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> Weight update</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> Backpropagation</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> Forward pass</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> Computing the loss</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. Computing the loss</strong><br>The forward pass produces a prediction. The loss measures its discrepancy from the target.</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>Check answers</button>
       <button type="reset" hidden>Try again</button>

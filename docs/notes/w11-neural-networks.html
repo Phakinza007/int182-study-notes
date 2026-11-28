@@ -83,7 +83,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>คำถาม</th><th>จุดจำ</th></tr></thead><tbody><tr><td>Perceptron เดี่ยวแยก XOR ได้ไหม</td><td>ไม่ได้ด้วยเส้นแบ่งเดียว</td></tr><tr><td>ทำไม hidden layer ใช้ nonlinear activation</td><td>ให้โมเดลแทนความสัมพันธ์ที่ซับซ้อนขึ้น</td></tr><tr><td>Backpropagation ทำอะไร</td><td>คำนวณ gradients</td></tr><tr><td>Gradient descent ทำอะไร</td><td>ใช้ gradients อัปเดต weights</td></tr><tr><td>Training loss ลด แต่ validation loss สูงขึ้น</td><td>สัญญาณของ overfitting</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Quiz ท้ายบท</h2>
-    <p>เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
+    <p>เลือกคำตอบทั้ง 11 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="0">
       <legend>1. อะไรคำนวณ gradient ของ loss ย้อนผ่านแต่ละชั้น?</legend>
@@ -109,6 +109,70 @@
         <span><strong>C.</strong> Overfitting</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> ชุด validation กำลังดีขึ้น</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. Overfitting</strong><br>โมเดลเข้ากับข้อมูลฝึกมากขึ้น แต่ผลบนข้อมูลที่ใช้ตรวจการใช้งานทั่วไปเริ่มแย่ลง</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>4. Perceptron ที่ output = 1 เมื่อ z ≥ 0 มี w=(1,1), b=−1.5 และ x=(1,0) จะให้ output อะไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> 1</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> 0</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> −0.5</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> 0.5</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. 0</strong><br>z = 1+0−1.5 = −0.5 จึงได้ output 0 หลัง threshold</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>5. เหตุใด perceptron เดี่ยวแบบเส้นตรงแบ่ง XOR ไม่ได้?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> ต้องใช้ภาพสี</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> ไม่มี class label</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> สองคลาสแยกด้วยเส้นเดียวไม่ได้</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> bias ต้องเท่ากับ 0</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. สองคลาสแยกด้วยเส้นเดียวไม่ได้</strong><br>จุดบวกของ XOR อยู่คนละมุมทแยง จึงไม่ linearly separable</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>6. ถ้า w เดิม = 0.8, learning rate = 0.1 และ gradient = 2 ค่า w ใหม่คือเท่าไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> 0.6</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> 0.8</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> 1.0</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> −1.2</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. 0.6</strong><br>Gradient descent ลบ learning rate × gradient คือ 0.8−0.2</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>7. ถ้า learning rate ใหญ่เกินไป อาจเกิดอะไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> โมเดลไม่มี weight</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> รับประกัน loss ต่ำสุด</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> gradient เป็นศูนย์เสมอ</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> ก้าวข้ามบริเวณที่ loss ต่ำ</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. ก้าวข้ามบริเวณที่ loss ต่ำ</strong><br>Learning rate กำหนดสเกลของก้าว ก้าวใหญ่เกินอาจข้ามค่าที่เหมาะสม</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>8. สถาปัตยกรรมใดเรียนรู้ kernels เพื่อจับลักษณะเฉพาะที่ในภาพ?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> RNN</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> CNN</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> Autoencoder ทุกแบบ</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> Single perceptron</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. CNN</strong><br>CNN ใช้ kernels ตรวจลวดลายเฉพาะที่เมื่อเลื่อนผ่านภาพ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>9. จับคู่งานข้อมูลลำดับกับงานเข้ารหัสแล้วถอดข้อมูลกลับตามลำดับได้อย่างไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> CNN และ RNN</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> Autoencoder และ MLP</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> RNN และ Autoencoder</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> MLP และ CNN</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. RNN และ Autoencoder</strong><br>RNN ใช้สถานะข้ามขั้น ส่วน autoencoder เรียนตัวแทนเพื่อ reconstruct input</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>10. ถ้า training loss ยังสูงต่อเนื่องและ validation loss ก็สูง ควรสงสัยอะไรเป็นอย่างแรก?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Underfitting หรือโมเดลยังเรียนชุดฝึกได้ไม่ดี</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> Overfitting แน่นอน</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> ระบบทำได้ดีเสมอ</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Test leakage แน่นอน</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. Underfitting หรือโมเดลยังเรียนชุดฝึกได้ไม่ดี</strong><br>ต้องอ่านระดับของ loss ร่วมด้วย ช่องว่างเล็กไม่พอจะสรุปว่าโมเดลดี</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>11. ในหนึ่งรอบการฝึก ขั้นใดเปรียบเทียบ prediction กับ target?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> Weight update</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> Backpropagation</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> Forward pass</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> การคำนวณ loss</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. การคำนวณ loss</strong><br>Forward pass ให้ prediction ส่วน loss วัดความต่างระหว่าง prediction กับ target</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>ตรวจคะแนน</button>
       <button type="reset" hidden>ทำใหม่</button>

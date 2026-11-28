@@ -240,7 +240,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>สิ่งที่ต้องเข้าใจ</th></tr></thead><tbody><tr><td>Classification</td><td>categorical target; binary, multi-class, multi-label ต่างกัน</td></tr><tr><td>Classifiers</td><td>k-NN, Decision Tree, Naïve Bayes, Logistic Regression, SVM</td></tr><tr><td>Gini</td><td>เปรียบเทียบ weighted impurity ของ candidate splits</td></tr><tr><td>หลายคลาส</td><td>OvR = C, OvO = C(C−1)/2</td></tr><tr><td>การประเมิน</td><td>Train เพื่อเรียนรู้, validation เพื่อเลือก, test เพื่อประเมินสุดท้าย</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Quiz ท้ายบท</h2>
-    <p>เลือกคำตอบทั้ง 3 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
+    <p>เลือกคำตอบทั้ง 11 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="2">
       <legend>1. ข้อใดแยก k-NN กับ K-means ได้ถูกต้อง?</legend>
@@ -266,6 +266,70 @@
         <span><strong>C.</strong> เลือกเพื่อนบ้านที่ระยะใกล้ที่สุด</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> เลื่อน centroid ให้เข้าใกล้กลุ่ม</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. ให้คลาสในกลุ่มลูกปนกันน้อยลง</strong><br>Gini ต่ำหมายถึงกลุ่มลูกมีความปนกันของ label น้อย เมื่อคำนวณรวมต้องถ่วงตามขนาดกลุ่ม</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>4. ระยะ Manhattan จาก (1,2) ถึง (4,6) เท่าไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> 5</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> 7</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> 12</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> 25</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. 7</strong><br>บวกผลต่างสัมบูรณ์ 3+4</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>5. ข้อใดคือ Gini ของโหนดที่สมาชิกเป็นคลาสเดียวกันทั้งหมด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> 0</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> 0.25</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> 0.5</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> 1</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. 0</strong><br>1−1² = 0 เมื่อความน่าจะเป็นของคลาสเดียวเท่ากับ 1</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>6. Naïve Bayes สมมติอะไรเกี่ยวกับ features?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> เป็นอิสระเมื่อทราบคลาส</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> มีค่าเฉลี่ย 0</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> เป็นอิสระจากคลาส</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> มีหน่วยเดียวกัน</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>A. เป็นอิสระเมื่อทราบคลาส</strong><br>สมมติ conditional independence เพื่อแยก likelihood เป็นผลคูณ</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>7. ฟังก์ชันใดแปลงคะแนนเป็นความน่าจะเป็นใน binary logistic regression?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> ReLU</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> Manhattan distance</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> Sigmoid</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> Gini</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. Sigmoid</strong><br>Sigmoid แปลงคะแนนจริงเป็นค่าระหว่าง 0 กับ 1</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>8. SVM แบบเส้นตรงเลือกขอบเขตแบ่งคลาสอย่างไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> ให้ Gini สูงที่สุด</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> ให้ margin กว้างที่สุด</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> ใช้ centroid ของทุกจุด</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> ให้ผ่านทุกจุด</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. ให้ margin กว้างที่สุด</strong><br>Support vectors เป็นจุดที่กำหนด margin ใกล้ขอบเขต</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>9. ถ้ามี 4 คลาส One-vs-One ต้องสร้าง binary classifiers กี่ตัว?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> 3</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> 4</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> 8</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> 6</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>D. 6</strong><br>จับคู่คลาสได้ 4×3/2 = 6 คู่ ส่วน One-vs-Rest ใช้ 4 ตัว</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>10. เลือกป้ายหลายประเภทพร้อมกัน เช่น ข่าวหนึ่งข่าวอยู่ทั้งหมวดกีฬาและธุรกิจ เป็นงานแบบใด?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Binary</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> Multi-class แบบหนึ่งคำตอบ</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> Multi-label</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Regression</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>C. Multi-label</strong><br>หนึ่งตัวอย่างมีหลาย label ได้พร้อมกัน</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>11. เพื่อนบ้าน 3 ตัวที่ใกล้ที่สุดมีป้าย Yes, No, Yes โมเดล k-NN แบบ majority vote ทายอะไร?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> No</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> Yes</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> ค่าเฉลี่ย Yes กับ No</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> สร้างคลัสเตอร์ใหม่</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> เฉลย: <strong>B. Yes</strong><br>Yes ได้ 2 เสียงจาก 3 ตัวอย่าง จึงชนะเสียงข้างมาก</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>ตรวจคะแนน</button>
       <button type="reset" hidden>ทำใหม่</button>

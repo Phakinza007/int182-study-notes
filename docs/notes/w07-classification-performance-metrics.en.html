@@ -327,7 +327,7 @@
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Topic</th><th>Remember</th></tr></thead><tbody><tr><td>Confusion matrix</td><td>Define positive; distinguish actual/predicted and count TP/TN/FP/FN</td></tr><tr><td>Metrics</td><td>Read the denominator and consider error costs</td></tr><tr><td>Accuracy</td><td>Can mislead with imbalanced classes</td></tr><tr><td>Estimation</td><td>Split data, rotate folds, preserve class proportions</td></tr><tr><td>ROC-AUC</td><td>TPR versus FPR across thresholds; still choose an operating point</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
     <h2 id="quiz-title">Chapter quiz</h2>
-    <p>Answer all three questions, then check your score and see the explanations.</p>
+    <p>Answer all 14 questions, then check your score and see the explanations.</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="1">
       <legend>1. Given TP = 18, FP = 6, FN = 12, and TN = 64, what are precision and recall, respectively?</legend>
@@ -353,6 +353,94 @@
         <span><strong>C.</strong> TPR and FPR</span></label><label class="quiz-option"><input type="radio" name="q3" value="3" required>
         <span><strong>D.</strong> FPR and TPR</span></label></div>
       <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. FPR and TPR</strong><br>X is the false positive rate among actual negatives. Y is the true positive rate among actual positives.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>4. Given TP = 12, TN = 24, FP = 6, FN = 8, what are specificity and FNR?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q4" value="0" required>
+        <span><strong>A.</strong> 60% and 20%</span></label><label class="quiz-option"><input type="radio" name="q4" value="1" required>
+        <span><strong>B.</strong> 80% and 40%</span></label><label class="quiz-option"><input type="radio" name="q4" value="2" required>
+        <span><strong>C.</strong> 80% and 20%</span></label><label class="quiz-option"><input type="radio" name="q4" value="3" required>
+        <span><strong>D.</strong> 40% and 80%</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. 80% and 40%</strong><br>Specificity = 24/30 and FNR = 8/20. The FPR is 6/30.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>5. If precision = 0.75 and recall = 0.50, what is F1?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q5" value="0" required>
+        <span><strong>A.</strong> 0.50</span></label><label class="quiz-option"><input type="radio" name="q5" value="1" required>
+        <span><strong>B.</strong> 0.625</span></label><label class="quiz-option"><input type="radio" name="q5" value="2" required>
+        <span><strong>C.</strong> 0.75</span></label><label class="quiz-option"><input type="radio" name="q5" value="3" required>
+        <span><strong>D.</strong> 0.60</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. 0.60</strong><br>F1 is the harmonic mean: 2×0.75×0.50/1.25 = 0.60.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>6. Very low training error but very high test error suggests what?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q6" value="0" required>
+        <span><strong>A.</strong> Overfitting</span></label><label class="quiz-option"><input type="radio" name="q6" value="1" required>
+        <span><strong>B.</strong> Underfitting</span></label><label class="quiz-option"><input type="radio" name="q6" value="2" required>
+        <span><strong>C.</strong> Guaranteed class balance</span></label><label class="quiz-option"><input type="radio" name="q6" value="3" required>
+        <span><strong>D.</strong> Random baseline</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Overfitting</strong><br>The model may fit training noise. Occam’s razor favors the simpler model when generalization performance is similar.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>7. Of 80 actual negatives, 20 are predicted positive. What is the FPR?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q7" value="0" required>
+        <span><strong>A.</strong> 20%</span></label><label class="quiz-option"><input type="radio" name="q7" value="1" required>
+        <span><strong>B.</strong> 75%</span></label><label class="quiz-option"><input type="radio" name="q7" value="2" required>
+        <span><strong>C.</strong> 25%</span></label><label class="quiz-option"><input type="radio" name="q7" value="3" required>
+        <span><strong>D.</strong> 80%</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. 25%</strong><br>FPR = FP/(FP+TN) = 20/80.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>8. FN costs 20 and FP costs 1. A has FN=2, FP=12. B has FN=3, FP=0. Which is cheaper if other costs are zero?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q8" value="0" required>
+        <span><strong>A.</strong> B costs 0</span></label><label class="quiz-option"><input type="radio" name="q8" value="1" required>
+        <span><strong>B.</strong> A costs 52</span></label><label class="quiz-option"><input type="radio" name="q8" value="2" required>
+        <span><strong>C.</strong> B costs 3</span></label><label class="quiz-option"><input type="radio" name="q8" value="3" required>
+        <span><strong>D.</strong> They tie</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. A costs 52</strong><br>A costs 52 and B costs 60, even though B has fewer false alarms.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="3">
+      <legend>9. With 12 examples, how many leave-one-out rounds are there and how many training examples per round?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q9" value="0" required>
+        <span><strong>A.</strong> 1 round, 12 train</span></label><label class="quiz-option"><input type="radio" name="q9" value="1" required>
+        <span><strong>B.</strong> 11 rounds, 11 train</span></label><label class="quiz-option"><input type="radio" name="q9" value="2" required>
+        <span><strong>C.</strong> 12 rounds, 1 trains</span></label><label class="quiz-option"><input type="radio" name="q9" value="3" required>
+        <span><strong>D.</strong> 12 rounds, 11 train</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>D. 12 rounds, 11 train</strong><br>It is k-fold with k=N. Each round holds out one example.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>10. Which statement correctly distinguishes stratified sampling from bootstrap?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q10" value="0" required>
+        <span><strong>A.</strong> Stratified preserves class proportions; bootstrap samples with replacement</span></label><label class="quiz-option"><input type="radio" name="q10" value="1" required>
+        <span><strong>B.</strong> Both sample without replacement</span></label><label class="quiz-option"><input type="radio" name="q10" value="2" required>
+        <span><strong>C.</strong> Bootstrap always preserves class proportions</span></label><label class="quiz-option"><input type="radio" name="q10" value="3" required>
+        <span><strong>D.</strong> Stratified requires k=N</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Stratified preserves class proportions; bootstrap samples with replacement</strong><br>Stratification preserves proportions. Bootstrap can select the same record more than once.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>11. What does the evaluation chapter’s learning curve help answer?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q11" value="0" required>
+        <span><strong>A.</strong> Which ROC threshold to pick</span></label><label class="quiz-option"><input type="radio" name="q11" value="1" required>
+        <span><strong>B.</strong> How many features to use</span></label><label class="quiz-option"><input type="radio" name="q11" value="2" required>
+        <span><strong>C.</strong> How performance changes as training set size grows</span></label><label class="quiz-option"><input type="radio" name="q11" value="3" required>
+        <span><strong>D.</strong> How many false positives occur at one threshold</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. How performance changes as training set size grows</strong><br>This plot varies training set size, not the threshold or epoch count.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="1">
+      <legend>12. What AUC does the random ROC diagonal have, and does AUC choose a threshold?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q12" value="0" required>
+        <span><strong>A.</strong> 0, and yes</span></label><label class="quiz-option"><input type="radio" name="q12" value="1" required>
+        <span><strong>B.</strong> 0.5, and no</span></label><label class="quiz-option"><input type="radio" name="q12" value="2" required>
+        <span><strong>C.</strong> 1, and yes</span></label><label class="quiz-option"><input type="radio" name="q12" value="3" required>
+        <span><strong>D.</strong> 1, and no</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>B. 0.5, and no</strong><br>AUC summarizes area. Threshold choice still depends on the operating region and error costs.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="0">
+      <legend>13. Which pairing of splitting methods is correct?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q13" value="0" required>
+        <span><strong>A.</strong> Holdout splits once; random subsampling repeats the split</span></label><label class="quiz-option"><input type="radio" name="q13" value="1" required>
+        <span><strong>B.</strong> Both require k=N</span></label><label class="quiz-option"><input type="radio" name="q13" value="2" required>
+        <span><strong>C.</strong> Holdout always samples with replacement</span></label><label class="quiz-option"><input type="radio" name="q13" value="3" required>
+        <span><strong>D.</strong> Random subsampling always uses distinct folds like k-fold</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>A. Holdout splits once; random subsampling repeats the split</strong><br>Random subsampling repeats holdout. k-fold rotates through the assigned folds.</p>
+    </fieldset><fieldset class="quiz-question" data-answer="2">
+      <legend>14. You predict positive at or above the threshold. If you lower it without changing scores, what happens to TPR and FPR?</legend>
+      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q14" value="0" required>
+        <span><strong>A.</strong> Both must fall</span></label><label class="quiz-option"><input type="radio" name="q14" value="1" required>
+        <span><strong>B.</strong> TPR must rise and FPR must fall</span></label><label class="quiz-option"><input type="radio" name="q14" value="2" required>
+        <span><strong>C.</strong> Both can stay unchanged or rise</span></label><label class="quiz-option"><input type="radio" name="q14" value="3" required>
+        <span><strong>D.</strong> Both become 0.5</span></label></div>
+      <p class="quiz-explanation" hidden><span data-quiz-verdict></span> Answer: <strong>C. Both can stay unchanged or rise</strong><br>Lowering the threshold can only expand the predicted-positive set, so neither TP nor FP can fall.</p>
     </fieldset>
       <div class="quiz-actions"><button type="submit" hidden>Check answers</button>
       <button type="reset" hidden>Try again</button>
