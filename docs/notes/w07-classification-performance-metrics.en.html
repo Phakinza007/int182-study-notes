@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">Start the lesson</h2>
     <p class="lesson-goal"><strong>Learning goal</strong> Read a confusion matrix and choose a metric for the error you care about.</p>
     <p>Define the positive class first, then separate cases by actual and predicted labels. Precision starts with predicted positives. Recall starts with actual positives. Their denominators differ because they answer different questions.</p>
-    <h3>Evaluate a spam filter</h3>
+    <h3>Worked example · Evaluate a spam filter</h3>
     <ol><li>Take spam as positive. Of 20 spam emails, the system catches 15 and incorrectly flags 10 normal emails. Thus TP = 15, FN = 5, and FP = 10.</li><li>Precision = 15/(15+10) = 60%, so 60% of flagged emails really are spam.</li><li>Recall = 15/(15+5) = 75%, so the system catches 75% of all spam. Precision is lower because some normal emails are flagged.</li></ol>
     <p class="lesson-takeaway"><strong>Key distinction</strong> If missing spam is the main concern, look at recall. If flagging normal mail is the main concern, look at precision and the number of false positives.</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">Guided practice</h2>
+    <p>A spam filter treats spam as positive, with TP = 12, FP = 3, and FN = 8.</p>
+    <ol><li>
+    <p>Precision starts with predicted positives. Complete the denominator TP + __ and calculate it.</p>
+    <details>
+      <summary>Show reasoning for step 1</summary>
+      <p>Fill in FP. Precision = 12/(12+3) = 80% of flagged emails are actually spam.</p>
+    </details>
+  </li><li>
+    <p>Calculate recall on your own. What percentage of actual spam does the filter miss?</p>
+    <details>
+      <summary>Show reasoning for step 2</summary>
+      <p>Recall = 12/(12+8) = 60%, so the filter misses 40% of actual spam despite its 80% precision.</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">You are ready when you can choose the right denominator from the wording without looking up the formula.</p>
+    <p><a href="#quiz">Try the quiz on your own ↓</a></p>
   </section><blockquote>
 <p>Based on <code>INT182_Lecture7_Classification-ModelEvaluation_V4.pdf</code> (48 pages) and the G2 transcript dated 25 September 2026. References use PDF page numbers because embedded slide numbers from several sources are discontinuous. Worked results below are calculated from the slide data.</p>
 </blockquote>
@@ -333,7 +351,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Topic</th><th>Remember</th></tr></thead><tbody><tr><td>Confusion matrix</td><td>Define positive; distinguish actual/predicted and count TP/TN/FP/FN</td></tr><tr><td>Metrics</td><td>Read the denominator and consider error costs</td></tr><tr><td>Accuracy</td><td>Can mislead with imbalanced classes</td></tr><tr><td>Estimation</td><td>Split data, rotate folds, preserve class proportions</td></tr><tr><td>ROC-AUC</td><td>TPR versus FPR across thresholds; still choose an operating point</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Chapter quiz</h2>
+    <h2 id="quiz-title">Independent practice · Chapter quiz</h2>
     <p>Answer all 14 questions, then check your score and see the explanations.</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="1">
@@ -454,7 +472,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>Enable JavaScript to check your answers.</p></noscript>
-  </section><nav class="pagination" aria-label="Previous and next notes"><a href="w06-classification-and-model-validation.en.html"><small>← Previous</small>Classification &amp; Clustering after Exam 1</a><a href="w08-introduction-to-ai-and-agents.en.html"><small>Next →</small>Introduction to AI, Rational Agents, and PEAS</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#lesson-guide">Start the lesson</a><a href="#01-classification-and-unseen-data">01 Classification and unseen data</a><a href="#02-underfitting-overfitting-and-occams-razor">02 Underfitting, overfitting, and Occam’s Razor</a><a href="#03-confusion-matrix-actual-versus-predicted">03 Confusion matrix: actual versus predicted</a><a href="#04-interpret-the-formulas">04 Interpret the formulas</a><a href="#05-why-high-accuracy-can-still-hide-failure">05 Why high accuracy can still hide failure</a><a href="#06-costs-and-business-goals">06 Costs and business goals</a><a href="#07-obtain-a-reliable-performance-estimate">07 Obtain a reliable performance estimate</a><a href="#08-learning-curves">08 Learning curves</a><a href="#09-roc-thresholds-and-auc">09 ROC, thresholds, and AUC</a><a href="#glossary">Glossary</a><a href="#chapter-summary">Chapter summary</a><a href="#quiz">Chapter quiz</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="Previous and next notes"><a href="w06-classification-and-model-validation.en.html"><small>← Previous</small>Classification &amp; Clustering after Exam 1</a><a href="w08-introduction-to-ai-and-agents.en.html"><small>Next →</small>Introduction to AI, Rational Agents, and PEAS</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#lesson-guide">Start the lesson</a><a href="#guided-practice">Guided practice</a><a href="#01-classification-and-unseen-data">01 Classification and unseen data</a><a href="#02-underfitting-overfitting-and-occams-razor">02 Underfitting, overfitting, and Occam’s Razor</a><a href="#03-confusion-matrix-actual-versus-predicted">03 Confusion matrix: actual versus predicted</a><a href="#04-interpret-the-formulas">04 Interpret the formulas</a><a href="#05-why-high-accuracy-can-still-hide-failure">05 Why high accuracy can still hide failure</a><a href="#06-costs-and-business-goals">06 Costs and business goals</a><a href="#07-obtain-a-reliable-performance-estimate">07 Obtain a reliable performance estimate</a><a href="#08-learning-curves">08 Learning curves</a><a href="#09-roc-thresholds-and-auc">09 ROC, thresholds, and AUC</a><a href="#glossary">Glossary</a><a href="#chapter-summary">Chapter summary</a><a href="#quiz">Chapter quiz</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>Study summaries based on course materials</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Search the notes</h2><button data-close-dialog aria-label="Close search">×</button></div><label for="search-input">Keyword, e.g. precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">Type a keyword to start</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">Diagram</h2><button data-close-dialog aria-label="Close image">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="reset">Fit</button><a id="image-original" target="_blank" rel="noopener">Open original ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>

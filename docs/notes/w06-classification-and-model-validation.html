@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">เริ่มเรียน</h2>
     <p class="lesson-goal"><strong>เป้าหมาย</strong> แยกโจทย์ Classification กับ Clustering จากข้อมูลที่มี</p>
     <p>เริ่มจากถามว่าเรามีคำตอบตัวอย่างอยู่แล้วหรือยัง ถ้ามี label และอยากทำนายประเภทของข้อมูลใหม่ เราใช้ classification ถ้ายังไม่มี label แต่อยากสำรวจว่าข้อมูลคล้ายกันเป็นกลุ่มอย่างไร เราใช้ clustering</p>
-    <h3>ดอกไม้ชุดเดียวกัน สองคำถาม</h3>
+    <h3>ทำให้ดู · ดอกไม้ชุดเดียวกัน สองคำถาม</h3>
     <ol><li>วัดความยาวและความกว้างของกลีบให้เป็น features ถ้ามีชื่อชนิดกำกับแต่ละตัวอย่าง ชื่อชนิดคือ label</li><li>ถ้าต้องทายชนิดของดอกใหม่ด้วย k-NN ให้วัดระยะจากดอกใหม่นี้ไปยังตัวอย่างที่มี label แล้วให้เพื่อนบ้านใกล้ที่สุดโหวต</li><li>ถ้าไม่มีชื่อชนิดและต้องการจัดกลุ่ม ใช้แนวคิด K-means ที่อาจารย์ทวน โดย centroid เป็นตัวแทนตำแหน่งของกลุ่ม ผลที่ได้คือกลุ่ม ไม่ใช่ชื่อชนิดที่ยืนยันแล้ว</li></ol>
     <p class="lesson-takeaway"><strong>จุดที่ต้องแยกให้ออก</strong> k ใน k-NN คือจำนวนเพื่อนบ้าน ส่วน K ใน K-means คือจำนวนกลุ่ม</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">พาทำ</h2>
+    <p>ร้านค้ามีข้อมูลการซื้อ ไม่มีป้ายกลุ่มลูกค้า และอยากหากลุ่มลูกค้าที่คล้ายกัน</p>
+    <ol><li>
+    <p>ดูว่ามี label หรือไม่ แล้วเลือก Classification หรือ Clustering</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 1</summary>
+      <p>Clustering เพราะยังไม่มี label และต้องการค้นหากลุ่ม</p>
+    </details>
+  </li><li>
+    <p>ถ้าใช้ K-means ตอนแรก แล้วภายหลังมีป้ายและใช้ k-NN ทำนายกลุ่มลูกค้าใหม่ ค่า K หรือ k นับอะไรในแต่ละกรณี?</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 2</summary>
+      <p>K-means ใช้ K เป็นจำนวนกลุ่ม ส่วน k-NN ใช้ k เป็นจำนวนเพื่อนบ้านที่โหวต</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">พร้อมทำ Quiz เมื่อบอกได้ว่าการมี label และเป้าหมายของงานเปลี่ยนวิธีที่เลือกอย่างไร</p>
+    <p><a href="#quiz">ไปทำ Quiz ด้วยตัวเอง ↓</a></p>
   </section><blockquote>
 <p>สรุปจากสไลด์ <code>Classification and Metrics.pdf</code> (71 หน้า) และบันทึกคาบ G2 วันที่ 18 ก.ย. 2026 สไลด์ชุดนี้ครอบคลุมทั้ง classifiers และ metrics; บทนี้เน้นโมเดลกับการแบ่งข้อมูล ส่วนการประเมินเชิงลึกอ่านต่อ W07 ข้อความที่เสริมจากเสียงระบุว่า <em>(จาก transcript)</em> ซึ่งมีการถอดเสียงชื่อเทคนิคคลาดเคลื่อน</p>
 </blockquote>
@@ -246,7 +264,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>สิ่งที่ต้องเข้าใจ</th></tr></thead><tbody><tr><td>Classification</td><td>categorical target; binary, multi-class, multi-label ต่างกัน</td></tr><tr><td>Classifiers</td><td>k-NN, Decision Tree, Naïve Bayes, Logistic Regression, SVM</td></tr><tr><td>Gini</td><td>เปรียบเทียบ weighted impurity ของ candidate splits</td></tr><tr><td>หลายคลาส</td><td>OvR = C, OvO = C(C−1)/2</td></tr><tr><td>การประเมิน</td><td>Train เพื่อเรียนรู้, validation เพื่อเลือก, test เพื่อประเมินสุดท้าย</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Quiz ท้ายบท</h2>
+    <h2 id="quiz-title">ทำเอง · Quiz ท้ายบท</h2>
     <p>เลือกคำตอบทั้ง 11 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="2">
@@ -343,7 +361,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>เปิด JavaScript เพื่อใช้ตัวตรวจคะแนน</p></noscript>
-  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><span></span><a href="w07-classification-performance-metrics.html"><small>บทถัดไป →</small>Classification Performance Metrics และการเลือกวิธีประเมิน</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#01-ภาพรวม-ทำนายอะไร">01 ภาพรวม: ทำนายอะไร</a><a href="#02-k-nearest-neighbors">02 k-Nearest Neighbors</a><a href="#03-ระยะห่างและชนิดข้อมูล">03 ระยะห่างและชนิดข้อมูล</a><a href="#04-decision-tree-และ-gini-impurity">04 Decision Tree และ Gini impurity</a><a href="#05-naïve-bayes">05 Naïve Bayes</a><a href="#06-logistic-regression">06 Logistic Regression</a><a href="#07-support-vector-machine">07 Support Vector Machine</a><a href="#08-แปลงหลายคลาสเป็น-binary-problems">08 แปลงหลายคลาสเป็น binary problems</a><a href="#09-train-validation-และ-final-test">09 Train, validation และ final test</a><a href="#10-เริ่มอ่าน-confusion-matrix">10 เริ่มอ่าน Confusion Matrix</a><a href="#11-classification-เทียบกับ-clustering">11 Classification เทียบกับ Clustering</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><span></span><a href="w07-classification-performance-metrics.html"><small>บทถัดไป →</small>Classification Performance Metrics และการเลือกวิธีประเมิน</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#guided-practice">พาทำ</a><a href="#01-ภาพรวม-ทำนายอะไร">01 ภาพรวม: ทำนายอะไร</a><a href="#02-k-nearest-neighbors">02 k-Nearest Neighbors</a><a href="#03-ระยะห่างและชนิดข้อมูล">03 ระยะห่างและชนิดข้อมูล</a><a href="#04-decision-tree-และ-gini-impurity">04 Decision Tree และ Gini impurity</a><a href="#05-naïve-bayes">05 Naïve Bayes</a><a href="#06-logistic-regression">06 Logistic Regression</a><a href="#07-support-vector-machine">07 Support Vector Machine</a><a href="#08-แปลงหลายคลาสเป็น-binary-problems">08 แปลงหลายคลาสเป็น binary problems</a><a href="#09-train-validation-และ-final-test">09 Train, validation และ final test</a><a href="#10-เริ่มอ่าน-confusion-matrix">10 เริ่มอ่าน Confusion Matrix</a><a href="#11-classification-เทียบกับ-clustering">11 Classification เทียบกับ Clustering</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>

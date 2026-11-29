@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">Start the lesson</h2>
     <p class="lesson-goal"><strong>Learning goal</strong> Represent a problem as states and distinguish how BFS, DFS, Greedy, and A* choose nodes.</p>
     <p>Before searching, specify the start state, actions, resulting states, goal test, and costs. Which node comes next depends on whether the algorithm uses depth or a cost estimate.</p>
-    <h3>Choose the next point to explore in a maze</h3>
+    <h3>Worked example · Choose the next point to explore in a maze</h3>
     <ol><li>Suppose A has cost so far g = 2 and estimated remaining cost h = 4. B has g = 7 and h = 1.</li><li>Greedy uses h alone, so it chooses B because 1 &lt; 4. A* uses g+h and chooses A because 6 &lt; 8.</li><li>BFS uses a queue to explore shallow nodes first. DFS uses a stack to go deeper first. A minimum-cost guarantee depends on the algorithm’s assumptions.</li></ol>
     <p class="lesson-takeaway"><strong>Key distinction</strong> A smaller h suggests the goal is closer. A smaller g+h accounts for both the cost so far and the estimate remaining.</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">Guided practice</h2>
+    <p>The frontier contains A with g=3, h=3 and B with g=6, h=2.</p>
+    <ol><li>
+    <p>Greedy uses h alone. Which node looks closer to the goal?</p>
+    <details>
+      <summary>Show reasoning for step 1</summary>
+      <p>B, because its h is 2 rather than A’s 3.</p>
+    </details>
+  </li><li>
+    <p>Choose the node A* expands, and explain why it differs from Greedy’s choice.</p>
+    <details>
+      <summary>Show reasoning for step 2</summary>
+      <p>A. Its g+h is 6, while B’s is 8. B’s higher cost so far outweighs its smaller heuristic.</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">You are ready when you can recall the selection rules for Greedy and A*.</p>
+    <p><a href="#quiz">Try the quiz on your own ↓</a></p>
   </section><blockquote>
 <p>Based on the 7 October G1 transcript, the Lecture 9 AI Search notes, and the University of Toronto Intro ML slides.</p>
 </blockquote>
@@ -265,7 +283,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll horizontally"><table><thead><tr><th>Topic</th><th>Key idea</th></tr></thead><tbody><tr><td>ML</td><td>Performance on T measured by P improves with E</td></tr><tr><td>Search</td><td>Represent states/actions/transition/goal/cost from the transcript segment</td></tr><tr><td>k-NN</td><td>Represent → distance → k neighbors → vote</td></tr><tr><td>Choose k</td><td>Use validation; reserve final testing until choices are complete</td></tr><tr><td>Pitfalls</td><td>Noise, high dimensions, scale, and query cost</td></tr><tr><td>Phase 2</td><td>G1 recording gives submission 21 Oct/presentation 22 Oct; verify group announcement</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Chapter quiz</h2>
+    <h2 id="quiz-title">Independent practice · Chapter quiz</h2>
     <p>Answer all 14 questions, then check your score and see the explanations.</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="0">
@@ -386,7 +404,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>Enable JavaScript to check your answers.</p></noscript>
-  </section><nav class="pagination" aria-label="Previous and next notes"><a href="w08-introduction-to-ai-and-agents.en.html"><small>← Previous</small>Introduction to AI, Rational Agents, and PEAS</a><a href="w10-ml-data-preparation.en.html"><small>Next →</small>Machine Learning and Data Preparation</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#lesson-guide">Start the lesson</a><a href="#01-ai-search-represent-states-and-actions">01 AI Search: represent states and actions</a><a href="#02-what-is-machine-learning">02 What is machine learning?</a><a href="#03-learning-types-and-applications">03 Learning types and applications</a><a href="#04-ml-workflow">04 ML workflow</a><a href="#05-input-vectors-and-targets">05 Input vectors and targets</a><a href="#06-1-nearest-neighbor">06 1-Nearest Neighbor</a><a href="#07-k-nn-and-majority-voting">07 k-NN and majority voting</a><a href="#08-choose-k-using-validation">08 Choose k using validation</a><a href="#09-the-curse-of-dimensionality">09 The curse of dimensionality</a><a href="#10-feature-scaling">10 Feature scaling</a><a href="#11-computational-cost-and-examples">11 Computational cost and examples</a><a href="#glossary">Glossary</a><a href="#chapter-summary">Chapter summary</a><a href="#quiz">Chapter quiz</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="Previous and next notes"><a href="w08-introduction-to-ai-and-agents.en.html"><small>← Previous</small>Introduction to AI, Rational Agents, and PEAS</a><a href="w10-ml-data-preparation.en.html"><small>Next →</small>Machine Learning and Data Preparation</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#lesson-guide">Start the lesson</a><a href="#guided-practice">Guided practice</a><a href="#01-ai-search-represent-states-and-actions">01 AI Search: represent states and actions</a><a href="#02-what-is-machine-learning">02 What is machine learning?</a><a href="#03-learning-types-and-applications">03 Learning types and applications</a><a href="#04-ml-workflow">04 ML workflow</a><a href="#05-input-vectors-and-targets">05 Input vectors and targets</a><a href="#06-1-nearest-neighbor">06 1-Nearest Neighbor</a><a href="#07-k-nn-and-majority-voting">07 k-NN and majority voting</a><a href="#08-choose-k-using-validation">08 Choose k using validation</a><a href="#09-the-curse-of-dimensionality">09 The curse of dimensionality</a><a href="#10-feature-scaling">10 Feature scaling</a><a href="#11-computational-cost-and-examples">11 Computational cost and examples</a><a href="#glossary">Glossary</a><a href="#chapter-summary">Chapter summary</a><a href="#quiz">Chapter quiz</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>Study summaries based on course materials</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Search the notes</h2><button data-close-dialog aria-label="Close search">×</button></div><label for="search-input">Keyword, e.g. precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">Type a keyword to start</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">Diagram</h2><button data-close-dialog aria-label="Close image">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="reset">Fit</button><a id="image-original" target="_blank" rel="noopener">Open original ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>

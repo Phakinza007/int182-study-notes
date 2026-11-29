@@ -1,0 +1,230 @@
+{
+  "th": {
+    "6": {
+      "setup": "ร้านค้ามีข้อมูลการซื้อ ไม่มีป้ายกลุ่มลูกค้า และอยากหากลุ่มลูกค้าที่คล้ายกัน",
+      "steps": [
+        {
+          "prompt": "ดูว่ามี label หรือไม่ แล้วเลือก Classification หรือ Clustering",
+          "answer": "Clustering เพราะยังไม่มี label และต้องการค้นหากลุ่ม"
+        },
+        {
+          "prompt": "ถ้าใช้ K-means ตอนแรก แล้วภายหลังมีป้ายและใช้ k-NN ทำนายกลุ่มลูกค้าใหม่ ค่า K หรือ k นับอะไรในแต่ละกรณี?",
+          "answer": "K-means ใช้ K เป็นจำนวนกลุ่ม ส่วน k-NN ใช้ k เป็นจำนวนเพื่อนบ้านที่โหวต"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่อบอกได้ว่าการมี label และเป้าหมายของงานเปลี่ยนวิธีที่เลือกอย่างไร"
+    },
+    "7": {
+      "setup": "ตัวกรองอีเมลกำหนด spam เป็น positive ได้ TP = 12, FP = 3 และ FN = 8",
+      "steps": [
+        {
+          "prompt": "Precision เริ่มจากอีเมลที่ถูกทายว่าบวก จึงใช้ตัวหาร TP + __ ลองเติมแล้วคำนวณ",
+          "answer": "เติม FP จึงได้ 12/(12+3) = 80% แปลว่า 80% ของอีเมลที่ระบบเตือนเป็น spam จริง"
+        },
+        {
+          "prompt": "ลองคำนวณ Recall เอง แล้วบอกว่าระบบพลาด spam จริงร้อยละเท่าไร",
+          "answer": "Recall = 12/(12+8) = 60% จึงพลาด 40% ของ spam จริง แม้ Precision จะได้ 80%"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่อเลือกตัวหารจากสิ่งที่โจทย์ถามได้โดยไม่เปิดสูตร"
+    },
+    "8": {
+      "setup": "หุ่นยนต์ห้องสมุดใช้กล้องอ่านป้ายและใช้ล้อส่งหนังสือไปตามทางเดินร่วมกับคน",
+      "steps": [
+        {
+          "prompt": "กล้องกับล้อเข้า S หรือ A ใน PEAS? เริ่มจากแยกว่าชิ้นไหนรับข้อมูลและชิ้นไหนลงมือทำ",
+          "answer": "กล้องเป็น Sensor เพราะรับภาพ ส่วนล้อเป็น Actuator เพราะทำให้หุ่นยนต์เคลื่อนที่"
+        },
+        {
+          "prompt": "ถ้ากล้องมองไม่เห็นหลังมุมและคนเดินเปลี่ยนตำแหน่งตอนหุ่นยนต์วางแผน environment มีลักษณะอะไรสองอย่าง?",
+          "answer": "Partially observable เพราะเห็นไม่ครบ และ dynamic เพราะโลกเปลี่ยนระหว่างที่ agent คิดได้"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่อแยกการรับข้อมูล การกระทำ และคุณสมบัติของ environment ออกจากกันได้"
+    },
+    "9": {
+      "setup": "ใน frontier มี A ที่ g=3, h=3 และ B ที่ g=6, h=2",
+      "steps": [
+        {
+          "prompt": "Greedy ดู h อย่างเดียว โหนดไหนจึงดูใกล้ goal กว่า?",
+          "answer": "B เพราะ h ของ B เท่ากับ 2 ต่ำกว่า 3 ของ A"
+        },
+        {
+          "prompt": "ลองเลือกโหนดที่ A* จะขยาย แล้วอธิบายว่าทำไมผลต่างจาก Greedy",
+          "answer": "A เพราะ g+h ของ A เท่ากับ 6 ส่วนของ B เท่ากับ 8 ต้นทุนที่ B จ่ายมาแล้วทำให้ผลรวมสูงกว่า"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่อเขียนกฎเลือกโหนดของ Greedy กับ A* จากความจำได้"
+    },
+    "10": {
+      "setup": "ต้องการทำนายเวลาเดินทางเป็นนาทีจากระยะทางและเวลาออกเดินทาง",
+      "steps": [
+        {
+          "prompt": "แยกสิ่งที่ใช้ทำนายจากสิ่งที่อยากทำนาย แล้วระบุ label กับประเภทงาน",
+          "answer": "เวลาจริงเป็น label ระยะทางและเวลาออกเดินทางเป็น features งานนี้เป็น regression เพราะผลลัพธ์เป็นปริมาณ"
+        },
+        {
+          "prompt": "ถ้าใช้ชุด test เปรียบเทียบโมเดลหลายตัวแล้วเลือกตัวคะแนนสูงสุด ชุดนั้นทำหน้าที่อะไรในทางปฏิบัติ?",
+          "answer": "ทำหน้าที่เป็น validation เพราะถูกใช้เลือกโมเดล ต้องกันข้อมูลอีกชุดสำหรับวัดผลท้ายสุด"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่ออธิบาย Train → Validation → Test ว่าฝึก → เลือก → วัดผลได้"
+    },
+    "11": {
+      "setup": "weight เดิม = 0.9, learning rate = 0.2 และ gradient = −0.5",
+      "steps": [
+        {
+          "prompt": "คูณ learning rate กับ gradient ก่อน ผลคูณเท่าไรและมีเครื่องหมายอะไร?",
+          "answer": "0.2 × (−0.5) = −0.1 เป็นค่าลบ"
+        },
+        {
+          "prompt": "หาค่า weight ใหม่ แล้วบอกว่าขั้นใดคำนวณ gradient และขั้นใดใช้ค่านั้นปรับ weight",
+          "answer": "weight ใหม่ = 0.9 − (−0.1) = 1.0 Backpropagation คำนวณ gradient ส่วน gradient descent ใช้อัปเดต"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่ออัปเดต weight ได้ทั้งกรณี gradient บวกและลบ"
+    },
+    "12": {
+      "setup": "ระบบคัดกรองทุนได้คะแนนรวมดี แต่ปฏิเสธผู้สมัครที่เข้าเกณฑ์ผิดพลาดบ่อยในบางกลุ่ม",
+      "steps": [
+        {
+          "prompt": "เริ่มจากดูว่าใครได้รับผลเสีย ควรตรวจตัวเลขอะไรเพิ่ม?",
+          "answer": "เปรียบเทียบอัตราการปฏิเสธผิดในแต่ละกลุ่ม เพราะ accuracy รวมอาจกลบความต่าง"
+        },
+        {
+          "prompt": "ถ้าต้องระบุผู้รับเรื่องแก้ไข และเปิดเผยข้อมูลกับข้อจำกัดของระบบ ให้จับคู่ทั้งสองอย่างกับ ART",
+          "answer": "มอบหมายผู้รับเรื่องคือ Responsibility ส่วนเปิดเผยข้อมูลและข้อจำกัดคือ Transparency การอธิบายเหตุผลและให้ทักท้วงได้เกี่ยวข้องกับ Accountability"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่อแยกได้ว่าใครดูแล ต้องเปิดเผยอะไร และต้องอธิบายการตัดสินใจอย่างไร"
+    },
+    "13": {
+      "setup": "ข้อมูลเดินทางของนักศึกษามีประเภทการเดินทาง เวลาเป็นนาที และระยะทางเป็นกิโลเมตร",
+      "steps": [
+        {
+          "prompt": "ถ้าถามว่านักศึกษาใช้รถไฟ รถเมล์ หรือเดินมากกว่ากัน แกน X เป็นหมวดหรือช่วงตัวเลข และใช้กราฟอะไร?",
+          "answer": "เป็นหมวด ใช้ bar chart ให้แต่ละแท่งแทนจำนวนคนในหมวดนั้น"
+        },
+        {
+          "prompt": "ถ้าจะดูการกระจายของเวลาเดินทาง แล้วดูว่าระยะทางสัมพันธ์กับเวลาไหม ควรใช้กราฟอะไรตามลำดับ?",
+          "answer": "ใช้ histogram สำหรับการกระจายของเวลา และ scatter plot สำหรับระยะทางกับเวลา แต่ละจุดแทนการเดินทางหนึ่งครั้ง"
+        }
+      ],
+      "ready": "พร้อมทำ Quiz เมื่ออธิบายได้ว่าแกน แท่ง หรือจุดแต่ละอย่างแทนอะไร"
+    }
+  },
+  "en": {
+    "6": {
+      "setup": "A store has purchase data without customer group labels and wants to find groups of similar customers.",
+      "steps": [
+        {
+          "prompt": "Check whether labels are available. Choose classification or clustering.",
+          "answer": "Clustering, because the goal is to discover groups without labels."
+        },
+        {
+          "prompt": "If the store uses K-means first and later uses labeled data with k-NN to predict a new customer’s group, what does K or k count in each case?",
+          "answer": "K-means uses K for the number of clusters. k-NN uses k for the number of voting neighbors."
+        }
+      ],
+      "ready": "You are ready when you can explain how the availability of labels and the goal determine the method."
+    },
+    "7": {
+      "setup": "A spam filter treats spam as positive, with TP = 12, FP = 3, and FN = 8.",
+      "steps": [
+        {
+          "prompt": "Precision starts with predicted positives. Complete the denominator TP + __ and calculate it.",
+          "answer": "Fill in FP. Precision = 12/(12+3) = 80% of flagged emails are actually spam."
+        },
+        {
+          "prompt": "Calculate recall on your own. What percentage of actual spam does the filter miss?",
+          "answer": "Recall = 12/(12+8) = 60%, so the filter misses 40% of actual spam despite its 80% precision."
+        }
+      ],
+      "ready": "You are ready when you can choose the right denominator from the wording without looking up the formula."
+    },
+    "8": {
+      "setup": "A library robot uses a camera to read signs and wheels to deliver books along corridors shared with people.",
+      "steps": [
+        {
+          "prompt": "Assign the camera and wheels to S or A in PEAS. Which receives information, and which acts?",
+          "answer": "The camera is a sensor because it receives images. The wheels are actuators because they move the robot."
+        },
+        {
+          "prompt": "The camera cannot see around corners, and people move while the robot plans. Which two properties describe the environment?",
+          "answer": "It is partially observable because the robot cannot see everything, and dynamic because the world changes during planning."
+        }
+      ],
+      "ready": "You are ready when you can distinguish observations, actions, and properties of the environment."
+    },
+    "9": {
+      "setup": "The frontier contains A with g=3, h=3 and B with g=6, h=2.",
+      "steps": [
+        {
+          "prompt": "Greedy uses h alone. Which node looks closer to the goal?",
+          "answer": "B, because its h is 2 rather than A’s 3."
+        },
+        {
+          "prompt": "Choose the node A* expands, and explain why it differs from Greedy’s choice.",
+          "answer": "A. Its g+h is 6, while B’s is 8. B’s higher cost so far outweighs its smaller heuristic."
+        }
+      ],
+      "ready": "You are ready when you can recall the selection rules for Greedy and A*."
+    },
+    "10": {
+      "setup": "You want to predict travel time in minutes from distance and departure time.",
+      "steps": [
+        {
+          "prompt": "Separate inputs from what you want to predict. Identify the label and the task type.",
+          "answer": "Actual travel time is the label. Distance and departure time are features. The task is regression because the result is a quantity."
+        },
+        {
+          "prompt": "If you compare several models on the test set and select the highest score, what role did that split actually play?",
+          "answer": "It acted as validation because it was used to select a model. Hold data apart for final evaluation."
+        }
+      ],
+      "ready": "You are ready when you can explain train → validation → test as fit → select → evaluate."
+    },
+    "11": {
+      "setup": "The current weight is 0.9, the learning rate is 0.2, and the gradient is −0.5.",
+      "steps": [
+        {
+          "prompt": "Multiply the learning rate by the gradient first. What is the product and its sign?",
+          "answer": "0.2 × (−0.5) = −0.1, which is negative."
+        },
+        {
+          "prompt": "Find the updated weight. Which step computes the gradient, and which applies it?",
+          "answer": "The new weight is 0.9 − (−0.1) = 1.0. Backpropagation computes the gradient. Gradient descent applies it."
+        }
+      ],
+      "ready": "You are ready when you can update a weight for both positive and negative gradients."
+    },
+    "12": {
+      "setup": "A scholarship screening system scores well overall but often rejects eligible applicants from one group.",
+      "steps": [
+        {
+          "prompt": "Start by asking who is affected. What additional figures should you examine?",
+          "answer": "Compare wrongful rejection rates across groups because aggregate accuracy can hide differences."
+        },
+        {
+          "prompt": "Match two actions to ART: assigning someone to fix mistakes and disclosing the system’s data and limitations.",
+          "answer": "Assigning someone to fix mistakes is responsibility. Disclosure is transparency. Justifying decisions and allowing appeals concerns accountability."
+        }
+      ],
+      "ready": "You are ready when you can distinguish who is responsible, what is disclosed, and how decisions are justified."
+    },
+    "13": {
+      "setup": "Student travel data includes mode of travel, time in minutes, and distance in kilometers.",
+      "steps": [
+        {
+          "prompt": "To compare how many students take the train, bus, or walk, are the X-axis values categories or numerical intervals? Which chart fits?",
+          "answer": "They are categories. Use a bar chart with one bar for each mode’s count."
+        },
+        {
+          "prompt": "Which charts show the distribution of travel time and the relationship between distance and time, respectively?",
+          "answer": "Use a histogram for the time distribution and a scatter plot for the relationship. Each point represents one trip."
+        }
+      ],
+      "ready": "You are ready when you can explain what each axis, bar, or point represents."
+    }
+  }
+}

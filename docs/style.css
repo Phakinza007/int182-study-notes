@@ -77,3 +77,8 @@ dialog{border:1px solid var(--line);border-radius:var(--radius);padding:24px;bac
 .prose .lesson-guide ol { padding-inline-start: 24px; }
 .prose .lesson-goal strong, .prose .lesson-takeaway strong { margin-inline-end: 4px; color: var(--accent); }
 .prose .lesson-takeaway { border-top: 1px solid #bbcabb; padding-top: 12px; margin-bottom: 0; }
+
+.guided-practice details { margin: 8px 0 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--wash); }
+.guided-practice summary { cursor: pointer; min-height: 28px; color: var(--accent); font-weight: 600; }
+.guided-practice details > p { margin: 6px 0 0; }
+.guided-practice .guided-ready { color: var(--muted); }

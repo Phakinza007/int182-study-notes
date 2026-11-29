@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">เริ่มเรียน</h2>
     <p class="lesson-goal"><strong>เป้าหมาย</strong> เดินตามลำดับการฝึก Neural Network และคำนวณการปรับ weight หนึ่งครั้ง</p>
     <p>แต่ละชั้นรับค่า input มาคำนวณผลรวมถ่วงน้ำหนักและผ่าน activation เมื่อมี prediction จึงคำนวณ loss จาก target แล้วจึงย้อนหา gradient เพื่อใช้เปลี่ยนพารามิเตอร์</p>
-    <h3>ตามดู weight หนึ่งตัวระหว่างการฝึก</h3>
+    <h3>ทำให้ดู · ตามดู weight หนึ่งตัวระหว่างการฝึก</h3>
     <ol><li>Forward pass ให้ค่าทำนาย จากนั้น loss วัดว่าค่าทำนายต่างจากคำตอบแค่ไหน</li><li>สมมติ backpropagation ให้ gradient ของ weight ตัวหนึ่งเท่ากับ +0.5 และ weight เดิมเท่ากับ 1.2</li><li>ใช้ learning rate 0.2 จะได้ weight ใหม่ = 1.2 − 0.2×0.5 = 1.1 จากนั้นใช้ค่าที่ปรับแล้วในรอบต่อไป</li></ol>
     <p class="lesson-takeaway"><strong>จุดที่ต้องแยกให้ออก</strong> Backpropagation มีหน้าที่คำนวณ gradient ส่วน gradient descent มีหน้าที่ใช้ gradient ปรับ weight</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">พาทำ</h2>
+    <p>weight เดิม = 0.9, learning rate = 0.2 และ gradient = −0.5</p>
+    <ol><li>
+    <p>คูณ learning rate กับ gradient ก่อน ผลคูณเท่าไรและมีเครื่องหมายอะไร?</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 1</summary>
+      <p>0.2 × (−0.5) = −0.1 เป็นค่าลบ</p>
+    </details>
+  </li><li>
+    <p>หาค่า weight ใหม่ แล้วบอกว่าขั้นใดคำนวณ gradient และขั้นใดใช้ค่านั้นปรับ weight</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 2</summary>
+      <p>weight ใหม่ = 0.9 − (−0.1) = 1.0 Backpropagation คำนวณ gradient ส่วน gradient descent ใช้อัปเดต</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">พร้อมทำ Quiz เมื่ออัปเดต weight ได้ทั้งกรณี gradient บวกและลบ</p>
+    <p><a href="#quiz">ไปทำ Quiz ด้วยตัวเอง ↓</a></p>
   </section><blockquote>
 <p>อ้างอิงสไลด์ Lecture 11 An Introduction to Neural Networks และ transcript คาบ G2 วันที่ 30 ต.ค. 2026 เลขหน้าด้านล่างนับจากหน้าแรกของ PDF</p>
 </blockquote>
@@ -89,7 +107,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>คำถาม</th><th>จุดจำ</th></tr></thead><tbody><tr><td>Perceptron เดี่ยวแยก XOR ได้ไหม</td><td>ไม่ได้ด้วยเส้นแบ่งเดียว</td></tr><tr><td>ทำไม hidden layer ใช้ nonlinear activation</td><td>ให้โมเดลแทนความสัมพันธ์ที่ซับซ้อนขึ้น</td></tr><tr><td>Backpropagation ทำอะไร</td><td>คำนวณ gradients</td></tr><tr><td>Gradient descent ทำอะไร</td><td>ใช้ gradients อัปเดต weights</td></tr><tr><td>Training loss ลด แต่ validation loss สูงขึ้น</td><td>สัญญาณของ overfitting</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Quiz ท้ายบท</h2>
+    <h2 id="quiz-title">ทำเอง · Quiz ท้ายบท</h2>
     <p>เลือกคำตอบทั้ง 11 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="0">
@@ -186,7 +204,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>เปิด JavaScript เพื่อใช้ตัวตรวจคะแนน</p></noscript>
-  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w10-ml-data-preparation.html"><small>← บทก่อนหน้า</small>Machine Learning และการเตรียมข้อมูล</a><a href="w12-ai-trends-and-ethics.html"><small>บทถัดไป →</small>AI Trends, Generative AI และ AI Ethics</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#01-perceptron-และเส้นแบ่งคลาส">01 Perceptron และเส้นแบ่งคลาส</a><a href="#02-จาก-neuron-เดียวเป็นหลายชั้น">02 จาก neuron เดียวเป็นหลายชั้น</a><a href="#03-โมเดลเรียนรู้อย่างไร">03 โมเดลเรียนรู้อย่างไร</a><a href="#04-จับคู่สถาปัตยกรรมกับงาน">04 จับคู่สถาปัตยกรรมกับงาน</a><a href="#05-อ่าน-training-curves">05 อ่าน training curves</a><a href="#06-ตารางสรุปก่อนสอบ">06 ตารางสรุปก่อนสอบ</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w10-ml-data-preparation.html"><small>← บทก่อนหน้า</small>Machine Learning และการเตรียมข้อมูล</a><a href="w12-ai-trends-and-ethics.html"><small>บทถัดไป →</small>AI Trends, Generative AI และ AI Ethics</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#guided-practice">พาทำ</a><a href="#01-perceptron-และเส้นแบ่งคลาส">01 Perceptron และเส้นแบ่งคลาส</a><a href="#02-จาก-neuron-เดียวเป็นหลายชั้น">02 จาก neuron เดียวเป็นหลายชั้น</a><a href="#03-โมเดลเรียนรู้อย่างไร">03 โมเดลเรียนรู้อย่างไร</a><a href="#04-จับคู่สถาปัตยกรรมกับงาน">04 จับคู่สถาปัตยกรรมกับงาน</a><a href="#05-อ่าน-training-curves">05 อ่าน training curves</a><a href="#06-ตารางสรุปก่อนสอบ">06 ตารางสรุปก่อนสอบ</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>

@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">เริ่มเรียน</h2>
     <p class="lesson-goal"><strong>เป้าหมาย</strong> อ่าน Confusion Matrix แล้วเลือก metric ให้ตรงกับข้อผิดพลาดที่สนใจ</p>
     <p>ตั้ง positive class ก่อน แล้วแยกตัวอย่างตามค่าจริงและค่าที่ทาย Precision เริ่มจากสิ่งที่ทายว่าบวก ส่วน Recall เริ่มจากสิ่งที่เป็นบวกจริง ตัวหารต่างกันเพราะถามคนละคำถาม</p>
-    <h3>วัดผลตัวกรองอีเมลขยะ</h3>
+    <h3>ทำให้ดู · วัดผลตัวกรองอีเมลขยะ</h3>
     <ol><li>ให้ spam เป็น positive มีอีเมลขยะจริง 20 ฉบับ ระบบจับได้ 15 ฉบับ และเตือนผิดกับอีเมลปกติอีก 10 ฉบับ จึงได้ TP = 15, FN = 5 และ FP = 10</li><li>Precision = 15/(15+10) = 60% จึงแปลว่าในอีเมลที่ถูกเตือนทั้งหมด 60% เป็น spam จริง</li><li>Recall = 15/(15+5) = 75% จึงแปลว่าระบบจับได้ 75% ของ spam ที่มี แม้ Precision ต่ำกว่าเพราะมีอีเมลปกติถูกเตือนผิด</li></ol>
     <p class="lesson-takeaway"><strong>จุดที่ต้องแยกให้ออก</strong> ถ้ากลัวพลาด spam ให้ดู Recall ถ้ากลัวอีเมลปกติถูกเตือนผิด ให้ดู Precision และจำนวน FP</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">พาทำ</h2>
+    <p>ตัวกรองอีเมลกำหนด spam เป็น positive ได้ TP = 12, FP = 3 และ FN = 8</p>
+    <ol><li>
+    <p>Precision เริ่มจากอีเมลที่ถูกทายว่าบวก จึงใช้ตัวหาร TP + __ ลองเติมแล้วคำนวณ</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 1</summary>
+      <p>เติม FP จึงได้ 12/(12+3) = 80% แปลว่า 80% ของอีเมลที่ระบบเตือนเป็น spam จริง</p>
+    </details>
+  </li><li>
+    <p>ลองคำนวณ Recall เอง แล้วบอกว่าระบบพลาด spam จริงร้อยละเท่าไร</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 2</summary>
+      <p>Recall = 12/(12+8) = 60% จึงพลาด 40% ของ spam จริง แม้ Precision จะได้ 80%</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">พร้อมทำ Quiz เมื่อเลือกตัวหารจากสิ่งที่โจทย์ถามได้โดยไม่เปิดสูตร</p>
+    <p><a href="#quiz">ไปทำ Quiz ด้วยตัวเอง ↓</a></p>
   </section><blockquote>
 <p>สรุปจาก <code>INT182_Lecture7_Classification-ModelEvaluation_V4.pdf</code> (48 หน้า) และบันทึกคาบ G2 วันที่ 25 ก.ย. 2026 อ้างเลขหน้าจริงของ PDF เพราะหมายเลขสไลด์เดิมจากหลายแหล่งไม่ต่อกัน ตัวอย่างคำนวณด้านล่างคำนวณจากข้อมูลในสไลด์</p>
 </blockquote>
@@ -333,7 +351,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>สิ่งที่ต้องจำ</th></tr></thead><tbody><tr><td>Confusion Matrix</td><td>กำหนด positive; แยก actual/predicted แล้วนับ TP/TN/FP/FN</td></tr><tr><td>Metrics</td><td>ดูตัวหารและต้นทุนของความผิดพลาด</td></tr><tr><td>Accuracy</td><td>อาจหลอกตาเมื่อคลาสไม่สมดุล</td></tr><tr><td>Estimation</td><td>แบ่งข้อมูล, หมุน folds, รักษาสัดส่วนคลาส</td></tr><tr><td>ROC-AUC</td><td>TPR เทียบ FPR หลาย threshold; ยังต้องเลือก operating point</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Quiz ท้ายบท</h2>
+    <h2 id="quiz-title">ทำเอง · Quiz ท้ายบท</h2>
     <p>เลือกคำตอบทั้ง 14 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="1">
@@ -454,7 +472,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>เปิด JavaScript เพื่อใช้ตัวตรวจคะแนน</p></noscript>
-  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w06-classification-and-model-validation.html"><small>← บทก่อนหน้า</small>Classification &amp; Clustering หลัง Exam#1</a><a href="w08-introduction-to-ai-and-agents.html"><small>บทถัดไป →</small>พื้นฐาน AI, Rational Agents และ PEAS</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#01-การจำแนกและความสามารถกับข้อมูลใหม่">01 การจำแนกและความสามารถกับข้อมูลใหม่</a><a href="#02-underfitting-overfitting-และ-occams-razor">02 Underfitting, overfitting และ Occam’s Razor</a><a href="#03-confusion-matrix-ดูจริงและทาย">03 Confusion Matrix: ดูจริงและทาย</a><a href="#04-สูตรที่ต้องอ่านความหมายออก">04 สูตรที่ต้องอ่านความหมายออก</a><a href="#05-ทำไม-accuracy-สูงยังพลาดได้">05 ทำไม Accuracy สูงยังพลาดได้</a><a href="#06-ต้นทุนและเป้าหมายธุรกิจ">06 ต้นทุนและเป้าหมายธุรกิจ</a><a href="#07-แบ่งข้อมูลอย่างไรให้คะแนนน่าเชื่อถือ">07 แบ่งข้อมูลอย่างไรให้คะแนนน่าเชื่อถือ</a><a href="#08-learning-curve">08 Learning Curve</a><a href="#09-roc-threshold-และ-auc">09 ROC, threshold และ AUC</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w06-classification-and-model-validation.html"><small>← บทก่อนหน้า</small>Classification &amp; Clustering หลัง Exam#1</a><a href="w08-introduction-to-ai-and-agents.html"><small>บทถัดไป →</small>พื้นฐาน AI, Rational Agents และ PEAS</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#guided-practice">พาทำ</a><a href="#01-การจำแนกและความสามารถกับข้อมูลใหม่">01 การจำแนกและความสามารถกับข้อมูลใหม่</a><a href="#02-underfitting-overfitting-และ-occams-razor">02 Underfitting, overfitting และ Occam’s Razor</a><a href="#03-confusion-matrix-ดูจริงและทาย">03 Confusion Matrix: ดูจริงและทาย</a><a href="#04-สูตรที่ต้องอ่านความหมายออก">04 สูตรที่ต้องอ่านความหมายออก</a><a href="#05-ทำไม-accuracy-สูงยังพลาดได้">05 ทำไม Accuracy สูงยังพลาดได้</a><a href="#06-ต้นทุนและเป้าหมายธุรกิจ">06 ต้นทุนและเป้าหมายธุรกิจ</a><a href="#07-แบ่งข้อมูลอย่างไรให้คะแนนน่าเชื่อถือ">07 แบ่งข้อมูลอย่างไรให้คะแนนน่าเชื่อถือ</a><a href="#08-learning-curve">08 Learning Curve</a><a href="#09-roc-threshold-และ-auc">09 ROC, threshold และ AUC</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>

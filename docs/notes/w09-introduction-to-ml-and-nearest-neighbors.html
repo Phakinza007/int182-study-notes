@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">เริ่มเรียน</h2>
     <p class="lesson-goal"><strong>เป้าหมาย</strong> แทนปัญหาเป็น state และแยกเกณฑ์เลือกโหนดของ BFS, DFS, Greedy และ A*</p>
     <p>ก่อนหาเส้นทาง ให้ระบุสถานะเริ่มต้น การกระทำที่ทำได้ สถานะหลังการกระทำ วิธีตรวจ goal และต้นทุน การเลือกโหนดถัดไปขึ้นกับว่าอัลกอริทึมมองความลึกหรือใช้ค่าประมาณต้นทุน</p>
-    <h3>เลือกจุดที่จะสำรวจต่อในเขาวงกต</h3>
+    <h3>ทำให้ดู · เลือกจุดที่จะสำรวจต่อในเขาวงกต</h3>
     <ol><li>สมมติจุด A ใช้ต้นทุนมาแล้ว g = 2 และเหลืออีกประมาณ h = 4 ส่วน B ใช้มาแล้ว g = 7 และเหลือ h = 1</li><li>Greedy ดูเฉพาะ h จึงเลือก B เพราะ 1 &lt; 4 ส่วน A* ดู g+h จึงเลือก A เพราะ 6 &lt; 8</li><li>ถ้าใช้ BFS จะเลือกโหนดตื้นก่อนด้วย queue ส่วน DFS เลือกโหนดลึกก่อนด้วย stack การจะรับประกันเส้นทางต้นทุนต่ำสุดต้องดูเงื่อนไขของอัลกอริทึมด้วย</li></ol>
     <p class="lesson-takeaway"><strong>จุดที่ต้องแยกให้ออก</strong> h น้อยคือดูเหมือนใกล้เป้าหมาย ส่วน g+h น้อยคือดูคุ้มกว่าเมื่อรวมต้นทุนที่จ่ายมาแล้ว</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">พาทำ</h2>
+    <p>ใน frontier มี A ที่ g=3, h=3 และ B ที่ g=6, h=2</p>
+    <ol><li>
+    <p>Greedy ดู h อย่างเดียว โหนดไหนจึงดูใกล้ goal กว่า?</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 1</summary>
+      <p>B เพราะ h ของ B เท่ากับ 2 ต่ำกว่า 3 ของ A</p>
+    </details>
+  </li><li>
+    <p>ลองเลือกโหนดที่ A* จะขยาย แล้วอธิบายว่าทำไมผลต่างจาก Greedy</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 2</summary>
+      <p>A เพราะ g+h ของ A เท่ากับ 6 ส่วนของ B เท่ากับ 8 ต้นทุนที่ B จ่ายมาแล้วทำให้ผลรวมสูงกว่า</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">พร้อมทำ Quiz เมื่อเขียนกฎเลือกโหนดของ Greedy กับ A* จากความจำได้</p>
+    <p><a href="#quiz">ไปทำ Quiz ด้วยตัวเอง ↓</a></p>
   </section><blockquote>
 <p>อ้างอิง transcript ของ G1 วันที่ 7 ต.ค., เอกสาร AI Search ของ Lecture 9 และสไลด์ Intro ML ของ University of Toronto</p>
 </blockquote>
@@ -265,7 +283,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>ประเด็นสำคัญ</th></tr></thead><tbody><tr><td>ML</td><td>ผลงานใน T วัดด้วย P ดีขึ้นจาก E</td></tr><tr><td>Search</td><td>แทน state/actions/transition/goal/cost จากช่วง transcript</td></tr><tr><td>k-NN</td><td>Represent → distance → k neighbors → vote</td></tr><tr><td>เลือก k</td><td>ใช้ validation; final test ใช้หลังเลือกเสร็จ</td></tr><tr><td>Pitfalls</td><td>Noise, มิติสูง, scale และต้นทุน query</td></tr><tr><td>Phase 2</td><td>บันทึก G1 กล่าวถึงส่ง 21 ต.ค./นำเสนอ 22 ต.ค.; ตรวจประกาศของกลุ่ม</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Quiz ท้ายบท</h2>
+    <h2 id="quiz-title">ทำเอง · Quiz ท้ายบท</h2>
     <p>เลือกคำตอบทั้ง 14 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="0">
@@ -386,7 +404,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>เปิด JavaScript เพื่อใช้ตัวตรวจคะแนน</p></noscript>
-  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w08-introduction-to-ai-and-agents.html"><small>← บทก่อนหน้า</small>พื้นฐาน AI, Rational Agents และ PEAS</a><a href="w10-ml-data-preparation.html"><small>บทถัดไป →</small>Machine Learning และการเตรียมข้อมูล</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#01-ai-search-แทนปัญหาเป็น-states-และ-actions">01 AI Search: แทนปัญหาเป็น states และ actions</a><a href="#02-machine-learning-คืออะไร">02 Machine Learning คืออะไร</a><a href="#03-ประเภทการเรียนรู้และการประยุกต์">03 ประเภทการเรียนรู้และการประยุกต์</a><a href="#04-ml-workflow">04 ML Workflow</a><a href="#05-input-vectors-และ-targets">05 Input vectors และ targets</a><a href="#06-1-nearest-neighbor">06 1-Nearest Neighbor</a><a href="#07-k-nn-และ-majority-vote">07 k-NN และ majority vote</a><a href="#08-เลือก-k-ด้วย-validation">08 เลือก k ด้วย Validation</a><a href="#09-curse-of-dimensionality">09 Curse of Dimensionality</a><a href="#10-feature-scaling">10 Feature scaling</a><a href="#11-ค่าใช้จ่ายในการคำนวณและตัวอย่าง">11 ค่าใช้จ่ายในการคำนวณและตัวอย่าง</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w08-introduction-to-ai-and-agents.html"><small>← บทก่อนหน้า</small>พื้นฐาน AI, Rational Agents และ PEAS</a><a href="w10-ml-data-preparation.html"><small>บทถัดไป →</small>Machine Learning และการเตรียมข้อมูล</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#guided-practice">พาทำ</a><a href="#01-ai-search-แทนปัญหาเป็น-states-และ-actions">01 AI Search: แทนปัญหาเป็น states และ actions</a><a href="#02-machine-learning-คืออะไร">02 Machine Learning คืออะไร</a><a href="#03-ประเภทการเรียนรู้และการประยุกต์">03 ประเภทการเรียนรู้และการประยุกต์</a><a href="#04-ml-workflow">04 ML Workflow</a><a href="#05-input-vectors-และ-targets">05 Input vectors และ targets</a><a href="#06-1-nearest-neighbor">06 1-Nearest Neighbor</a><a href="#07-k-nn-และ-majority-vote">07 k-NN และ majority vote</a><a href="#08-เลือก-k-ด้วย-validation">08 เลือก k ด้วย Validation</a><a href="#09-curse-of-dimensionality">09 Curse of Dimensionality</a><a href="#10-feature-scaling">10 Feature scaling</a><a href="#11-ค่าใช้จ่ายในการคำนวณและตัวอย่าง">11 ค่าใช้จ่ายในการคำนวณและตัวอย่าง</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>

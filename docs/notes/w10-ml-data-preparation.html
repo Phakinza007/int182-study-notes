@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">เริ่มเรียน</h2>
     <p class="lesson-goal"><strong>เป้าหมาย</strong> ระบุ features และ label แล้วแบ่งข้อมูลให้เหมาะกับการฝึกและประเมิน</p>
     <p>ใน supervised learning โมเดลเห็น input คู่กับคำตอบตอนฝึก ชนิดของคำตอบกำหนดประเภทโจทย์ ถ้าคำตอบเป็นหมวดคือ classification ถ้าเป็นปริมาณคือ regression</p>
-    <h3>ออกแบบการทำนายราคาบ้าน</h3>
+    <h3>ทำให้ดู · ออกแบบการทำนายราคาบ้าน</h3>
     <ol><li>กำหนดพื้นที่และจำนวนห้องเป็น features กำหนดราคาขายเป็น label เพราะเป็นค่าที่ต้องการทำนาย</li><li>ถ้าจำนวนห้องบางแถวว่าง ให้ตรวจความหมายของค่าว่างก่อน เพราะข้อมูลที่ไม่ได้บันทึกไม่เท่ากับบ้านมีศูนย์ห้อง</li><li>ฝึกโมเดลบน training set ใช้ validation เปรียบเทียบโมเดลหรือเลือกค่า k แล้วใช้ test set ที่กันไว้ประเมินหลังเลือกเสร็จ</li></ol>
     <p class="lesson-takeaway"><strong>จุดที่ต้องแยกให้ออก</strong> หน้าที่ของชุดข้อมูลจำได้เป็นลำดับ ฝึก → เลือก → วัดผล</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">พาทำ</h2>
+    <p>ต้องการทำนายเวลาเดินทางเป็นนาทีจากระยะทางและเวลาออกเดินทาง</p>
+    <ol><li>
+    <p>แยกสิ่งที่ใช้ทำนายจากสิ่งที่อยากทำนาย แล้วระบุ label กับประเภทงาน</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 1</summary>
+      <p>เวลาจริงเป็น label ระยะทางและเวลาออกเดินทางเป็น features งานนี้เป็น regression เพราะผลลัพธ์เป็นปริมาณ</p>
+    </details>
+  </li><li>
+    <p>ถ้าใช้ชุด test เปรียบเทียบโมเดลหลายตัวแล้วเลือกตัวคะแนนสูงสุด ชุดนั้นทำหน้าที่อะไรในทางปฏิบัติ?</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 2</summary>
+      <p>ทำหน้าที่เป็น validation เพราะถูกใช้เลือกโมเดล ต้องกันข้อมูลอีกชุดสำหรับวัดผลท้ายสุด</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">พร้อมทำ Quiz เมื่ออธิบาย Train → Validation → Test ว่าฝึก → เลือก → วัดผลได้</p>
+    <p><a href="#quiz">ไปทำ Quiz ด้วยตัวเอง ↓</a></p>
   </section><blockquote>
 <p>อ้างอิงคาบ G2 วันที่ 16 ต.ค. 2026, สไลด์ Intro ML ของ University of Toronto, เอกสารเสริม Andrew Ng ชุด 1–2 และแบบฝึก Data Prep for ML Training ของ Lecture 10</p>
 </blockquote>
@@ -101,7 +119,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>ถ้าโจทย์ถาม</th><th>คำตอบที่ควรนึกถึง</th></tr></thead><tbody><tr><td>ทำนายหมวด แม้ใช้เลขแทน label</td><td>Classification</td></tr><tr><td>ทำนายปริมาณ เช่น ราคา</td><td>Regression</td></tr><tr><td>ข้อมูลมีช่องว่าง</td><td>ตรวจความหมายก่อนจัดการ</td></tr><tr><td>เปรียบเทียบและเลือกโมเดล</td><td>Validation</td></tr><tr><td>วัดผลหลังเลือกโมเดลแล้ว</td><td>Test</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Quiz ท้ายบท</h2>
+    <h2 id="quiz-title">ทำเอง · Quiz ท้ายบท</h2>
     <p>เลือกคำตอบทั้ง 10 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="1">
@@ -190,7 +208,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>เปิด JavaScript เพื่อใช้ตัวตรวจคะแนน</p></noscript>
-  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w09-introduction-to-ml-and-nearest-neighbors.html"><small>← บทก่อนหน้า</small>พื้นฐาน Machine Learning, k-NN และ AI Search</a><a href="w11-neural-networks.html"><small>บทถัดไป →</small>Neural Networks และ Deep Learning</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#01-เริ่มจากสิ่งที่ต้องการทำนาย">01 เริ่มจากสิ่งที่ต้องการทำนาย</a><a href="#02-เตรียมข้อมูลก่อนฝึก">02 เตรียมข้อมูลก่อนฝึก</a><a href="#03-train-validation-และ-test">03 Train, validation และ test</a><a href="#04-ตารางสรุปก่อนสอบ">04 ตารางสรุปก่อนสอบ</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w09-introduction-to-ml-and-nearest-neighbors.html"><small>← บทก่อนหน้า</small>พื้นฐาน Machine Learning, k-NN และ AI Search</a><a href="w11-neural-networks.html"><small>บทถัดไป →</small>Neural Networks และ Deep Learning</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#guided-practice">พาทำ</a><a href="#01-เริ่มจากสิ่งที่ต้องการทำนาย">01 เริ่มจากสิ่งที่ต้องการทำนาย</a><a href="#02-เตรียมข้อมูลก่อนฝึก">02 เตรียมข้อมูลก่อนฝึก</a><a href="#03-train-validation-และ-test">03 Train, validation และ test</a><a href="#04-ตารางสรุปก่อนสอบ">04 ตารางสรุปก่อนสอบ</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>

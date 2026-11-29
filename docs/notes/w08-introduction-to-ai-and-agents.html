@@ -5,9 +5,27 @@
     <h2 id="lesson-guide-title">เริ่มเรียน</h2>
     <p class="lesson-goal"><strong>เป้าหมาย</strong> อธิบายการทำงานของ Agent และใช้ PEAS กำหนดโจทย์</p>
     <p>Agent รับข้อมูลจาก environment ผ่าน sensors แล้วเลือกการกระทำผ่าน actuators คำว่า rational หมายถึงเลือกสิ่งที่คาดว่าจะทำผลงานได้ดีที่สุดตามข้อมูลที่มีและเกณฑ์ที่กำหนด</p>
-    <h3>ออกแบบหุ่นยนต์ดูดฝุ่นให้มีเป้าหมายชัด</h3>
+    <h3>ทำให้ดู · ออกแบบหุ่นยนต์ดูดฝุ่นให้มีเป้าหมายชัด</h3>
     <ol><li>P คือเกณฑ์ผลงาน เช่น ความสะอาด เวลา และการหลบชน ส่วน E คือห้อง พื้น และสิ่งกีดขวาง</li><li>A คือสิ่งที่ใช้ลงมือทำ เช่น ล้อและมอเตอร์ดูดฝุ่น ส่วน S คือสิ่งที่ใช้รับข้อมูล เช่น เซนเซอร์ชนหรือเซนเซอร์วัดระยะ</li><li>ถ้าเซนเซอร์เห็นได้แค่บริเวณใกล้ตัว หุ่นยนต์รับรู้ห้องได้ไม่ครบ จึงอาจต้องเก็บ internal state ว่าทำความสะอาดจุดไหนไปแล้ว</li></ol>
     <p class="lesson-takeaway"><strong>จุดที่ต้องแยกให้ออก</strong> เซนเซอร์รับข้อมูล ส่วน actuator เปลี่ยนสิ่งที่เกิดขึ้นใน environment</p>
+  </section><section id="guided-practice" class="guided-practice" aria-labelledby="guided-practice-title">
+    <h2 id="guided-practice-title">พาทำ</h2>
+    <p>หุ่นยนต์ห้องสมุดใช้กล้องอ่านป้ายและใช้ล้อส่งหนังสือไปตามทางเดินร่วมกับคน</p>
+    <ol><li>
+    <p>กล้องกับล้อเข้า S หรือ A ใน PEAS? เริ่มจากแยกว่าชิ้นไหนรับข้อมูลและชิ้นไหนลงมือทำ</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 1</summary>
+      <p>กล้องเป็น Sensor เพราะรับภาพ ส่วนล้อเป็น Actuator เพราะทำให้หุ่นยนต์เคลื่อนที่</p>
+    </details>
+  </li><li>
+    <p>ถ้ากล้องมองไม่เห็นหลังมุมและคนเดินเปลี่ยนตำแหน่งตอนหุ่นยนต์วางแผน environment มีลักษณะอะไรสองอย่าง?</p>
+    <details>
+      <summary>ดูวิธีคิดขั้นที่ 2</summary>
+      <p>Partially observable เพราะเห็นไม่ครบ และ dynamic เพราะโลกเปลี่ยนระหว่างที่ agent คิดได้</p>
+    </details>
+  </li></ol>
+    <p class="guided-ready">พร้อมทำ Quiz เมื่อแยกการรับข้อมูล การกระทำ และคุณสมบัติของ environment ออกจากกันได้</p>
+    <p><a href="#quiz">ไปทำ Quiz ด้วยตัวเอง ↓</a></p>
   </section><blockquote>
 <p>สรุปจาก <code>INT182_Lecture8_Intro-AI.pdf</code> (51 หน้า) ซึ่งดัดแปลงจาก Berkeley CS188 และ Duke COMPSCI 270 พร้อมบันทึกคาบ G2 ออนไลน์ 2 ต.ค. 2026 ภาพประกอบสรุปความสัมพันธ์จากสไลด์ ข้อมูลตัวอย่างข่าวและคลิปสะท้อนบริบทที่อาจารย์ยกในคาบ ไม่ใช่การตรวจสอบข่าวปัจจุบัน</p>
 </blockquote>
@@ -287,7 +305,7 @@
 
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="ตาราง เลื่อนแนวนอนได้"><table><thead><tr><th>หัวข้อ</th><th>ประเด็นสำคัญ</th></tr></thead><tbody><tr><td>AI</td><td>มีหลายวิธี; บทนี้เน้น acting rationally</td></tr><tr><td>Agent loop</td><td>Sensors → เลือก action → Actuators → Environment</td></tr><tr><td>PEAS</td><td>ระบุเกณฑ์ผลงาน โลก การกระทำ และข้อมูลรับเข้า</td></tr><tr><td>Environment</td><td>ความไม่แน่นอน/การมองเห็น/เวลาเปลี่ยนการออกแบบ</td></tr><tr><td>Agent design</td><td>Reflex → มี state → ใช้ goals</td></tr><tr><td>Phase 2</td><td>แสดง data, algorithms, software, references, pipeline และ evaluation</td></tr></tbody></table></div></article><section id="quiz" class="chapter-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Quiz ท้ายบท</h2>
+    <h2 id="quiz-title">ทำเอง · Quiz ท้ายบท</h2>
     <p>เลือกคำตอบทั้ง 11 ข้อ แล้วกดตรวจคะแนนเพื่อดูเฉลยพร้อมเหตุผล</p>
     <form data-chapter-quiz>
       <fieldset class="quiz-question" data-answer="2">
@@ -384,7 +402,7 @@
       <output role="status" aria-live="polite" tabindex="-1"></output></div>
     </form>
     <noscript><p>เปิด JavaScript เพื่อใช้ตัวตรวจคะแนน</p></noscript>
-  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w07-classification-performance-metrics.html"><small>← บทก่อนหน้า</small>Classification Performance Metrics และการเลือกวิธีประเมิน</a><a href="w09-introduction-to-ml-and-nearest-neighbors.html"><small>บทถัดไป →</small>พื้นฐาน Machine Learning, k-NN และ AI Search</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#01-ai-ในวิชานี้หมายถึงอะไร">01 AI ในวิชานี้หมายถึงอะไร</a><a href="#02-ประวัติและรากฐาน">02 ประวัติและรากฐาน</a><a href="#03-agent-และ-rational-agent">03 Agent และ Rational Agent</a><a href="#04-peas-ระบุงานให้ชัดก่อนออกแบบ">04 PEAS: ระบุงานให้ชัดก่อนออกแบบ</a><a href="#05-ชนิดของ-environment-เปลี่ยนการออกแบบ">05 ชนิดของ Environment เปลี่ยนการออกแบบ</a><a href="#06-reflex-state-และ-goal-based-agents">06 Reflex, state และ goal-based agents</a><a href="#07-นิยาม-ai-สี่มุมมอง">07 นิยาม AI สี่มุมมอง</a><a href="#08-traditional-ai-และส่วนที่เกี่ยวข้อง">08 Traditional AI และส่วนที่เกี่ยวข้อง</a><a href="#09-ความสามารถและข้อจำกัด">09 ความสามารถและข้อจำกัด</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
+  </section><nav class="pagination" aria-label="บทก่อนหน้าและถัดไป"><a href="w07-classification-performance-metrics.html"><small>← บทก่อนหน้า</small>Classification Performance Metrics และการเลือกวิธีประเมิน</a><a href="w09-introduction-to-ml-and-nearest-neighbors.html"><small>บทถัดไป →</small>พื้นฐาน Machine Learning, k-NN และ AI Search</a></nav></main><aside class="toc-sidebar"><nav class="toc" aria-label="สารบัญบทนี้"><strong>ในบทนี้</strong><a href="#lesson-guide">เริ่มเรียน</a><a href="#guided-practice">พาทำ</a><a href="#01-ai-ในวิชานี้หมายถึงอะไร">01 AI ในวิชานี้หมายถึงอะไร</a><a href="#02-ประวัติและรากฐาน">02 ประวัติและรากฐาน</a><a href="#03-agent-และ-rational-agent">03 Agent และ Rational Agent</a><a href="#04-peas-ระบุงานให้ชัดก่อนออกแบบ">04 PEAS: ระบุงานให้ชัดก่อนออกแบบ</a><a href="#05-ชนิดของ-environment-เปลี่ยนการออกแบบ">05 ชนิดของ Environment เปลี่ยนการออกแบบ</a><a href="#06-reflex-state-และ-goal-based-agents">06 Reflex, state และ goal-based agents</a><a href="#07-นิยาม-ai-สี่มุมมอง">07 นิยาม AI สี่มุมมอง</a><a href="#08-traditional-ai-และส่วนที่เกี่ยวข้อง">08 Traditional AI และส่วนที่เกี่ยวข้อง</a><a href="#09-ความสามารถและข้อจำกัด">09 ความสามารถและข้อจำกัด</a><a href="#อภิธานศัพท์-glossary">อภิธานศัพท์ (Glossary)</a><a href="#สรุปท้ายบท">สรุปท้ายบท</a><a href="#quiz">Quiz ท้ายบท</a></nav></aside></div>
 <footer class="site-footer"><span>INT182 · Data Science & AI<br>สรุปเพื่อทบทวนจากเอกสารประกอบการเรียน</span><a href="https://github.com/Phakinza007/int182-study-notes">GitHub ↗</a></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">ค้นหาในสรุป</h2><button data-close-dialog aria-label="ปิดการค้นหา">×</button></div><label for="search-input">คำค้น เช่น precision, PEAS, kNN</label><input id="search-input" type="search" autocomplete="off"><p id="search-status" role="status">พิมพ์คำเพื่อเริ่มค้นหา</p><ul id="search-results"></ul></dialog>
 <dialog id="image-dialog" aria-labelledby="image-title"><div class="dialog-heading"><h2 id="image-title">ภาพประกอบ</h2><button data-close-dialog aria-label="ปิดภาพ">×</button></div><div class="image-controls"><button data-zoom="out" aria-label="ย่อภาพ">−</button><button data-zoom="in" aria-label="ขยายภาพ">+</button><button data-zoom="reset">พอดีจอ</button><a id="image-original" target="_blank" rel="noopener">เปิดภาพต้นฉบับ ↗</a></div><div class="image-stage"><img id="zoom-image" alt=""></div><p id="image-caption"></p></dialog>
