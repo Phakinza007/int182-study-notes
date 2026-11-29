@@ -70,3 +70,10 @@ dialog{border:1px solid var(--line);border-radius:var(--radius);padding:24px;bac
 .quiz-actions button[type="submit"] { background: var(--accent); color: white; border-color: var(--accent); }
 .quiz-actions output { font-weight: 600; }
 @media print { .quiz-actions,.quiz-jump { display: none !important; } }
+
+.prose .lesson-guide { margin: 22px 0 34px; padding: clamp(16px,3vw,24px); border: 1px solid #bbcabb; border-radius: var(--radius); background: var(--wash); }
+.prose .lesson-guide h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose .lesson-guide h3 { margin: 18px 0 8px; }
+.prose .lesson-guide ol { padding-inline-start: 24px; }
+.prose .lesson-goal strong, .prose .lesson-takeaway strong { margin-inline-end: 4px; color: var(--accent); }
+.prose .lesson-takeaway { border-top: 1px solid #bbcabb; padding-top: 12px; margin-bottom: 0; }

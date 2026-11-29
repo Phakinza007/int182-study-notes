@@ -18,6 +18,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const node = (tagName, properties, children = []) => ({type:'element', tagName, properties, children});
 const text = value => ({type:'text', value});
 const examWeeks = [6, 7, 8, 9, 10, 11, 12, 13];
+const guides = JSON.parse(await readFile('content/lesson-guides.json', 'utf8'));
 const quizzes = JSON.parse(await readFile('content/final-exam-quizzes.json', 'utf8'));
 const notes = [];
 for (const file of (await readdir('content')).filter(f => /^w\d+.*\.md$/.test(f)).sort()) {
@@ -30,6 +31,10 @@ for (const file of (await readdir('content')).filter(f => /^w\d+.*\.md$/.test(f)
 }
 for (const week of examWeeks) {
   for (const lang of ['th', 'en']) {
+    const guide = guides[lang]?.[week];
+    if (!guide?.goal || !guide.overview || !guide.example || !guide.takeaway || !guide.steps?.length) {
+      throw new Error(`Missing ${lang} teaching guide for week ${week}`);
+    }
     const questions = quizzes[lang]?.[week];
     if (!questions?.length || questions.some(q =>
       !q.q || !q.why || q.options?.length !== 4 || new Set(q.options).size !== 4 || q.options.some(option => !option.trim()) ||
@@ -109,6 +114,17 @@ await writeFile(`${out}/.nojekyll`,'');
 
 const quizHeading = lang => t(lang, 'Quiz ท้ายบท', 'Chapter quiz');
 
+function renderLessonGuide(guide, lang) {
+  return `<section id="lesson-guide" class="lesson-guide" aria-labelledby="lesson-guide-title">
+    <h2 id="lesson-guide-title">${t(lang,'เริ่มเรียน','Start the lesson')}</h2>
+    <p class="lesson-goal"><strong>${t(lang,'เป้าหมาย','Learning goal')}</strong> ${esc(guide.goal)}</p>
+    <p>${esc(guide.overview)}</p>
+    <h3>${esc(guide.example)}</h3>
+    <ol>${guide.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+    <p class="lesson-takeaway"><strong>${t(lang,'จุดที่ต้องแยกให้ออก','Key distinction')}</strong> ${esc(guide.takeaway)}</p>
+  </section>`;
+}
+
 function renderQuiz(week, lang) {
   const questions = quizzes[lang][week];
   const fields = questions.map((question, index) => {
@@ -142,12 +158,13 @@ for (const note of notes) {
   const processor = unified().use(remarkParse).use(remarkGfm).use(remarkCloze).use(remarkRehype,{allowDangerousHtml:true}).use(rehypeRaw).use(rehypeSanitize,{...defaultSchema,tagNames:[...defaultSchema.tagNames,'mark']}).use(rehypeSlug).use(decorate(note)).use(rehypeStringify);
   const html = String(await processor.process(note.markdown));
   const lang = note.lang;
+  const guide = guides[lang][note.week];
   const sidebar = `<details class="week-menu" open><summary>${t(lang,'ทุกสัปดาห์','All weeks')}</summary><nav aria-label="${t(lang,'เลือกสัปดาห์','Choose a week')}">${notes.filter(n=>n.lang===lang).map(n=>`<a href="${n.slug}.html" ${n.week===note.week?'aria-current="page"':''}><span class="week-no">${String(n.week).padStart(2,'0')}</span><span>${esc(n.title)}</span></a>`).join('')}</nav></details>`;
-  const toc = `<nav class="toc" aria-label="${t(lang,'สารบัญบทนี้','On this page')}"><strong>${t(lang,'ในบทนี้','On this page')}</strong>${note.headings.map(h=>`<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}<a href="#quiz">${quizHeading(lang)}</a></nav>`;
+  const toc = `<nav class="toc" aria-label="${t(lang,'สารบัญบทนี้','On this page')}"><strong>${t(lang,'ในบทนี้','On this page')}</strong><a href="#lesson-guide">${t(lang,'เริ่มเรียน','Start the lesson')}</a>${note.headings.map(h=>`<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}<a href="#quiz">${quizHeading(lang)}</a></nav>`;
   const prev = find(note.week-1,lang), next = find(note.week+1,lang);
-  const body = `<div class="reader-layout"><aside class="reader-sidebar">${sidebar}</aside><main id="main" class="reader"><div class="note-meta">${note.week===13?'DATA VISUALIZATION':`WEEK ${String(note.week).padStart(2,'0')}`} <span>${esc(note.date)}</span></div><h1>${esc(note.title)}</h1><div class="reader-actions"><button data-read-week="${note.week}" aria-pressed="false">${t(lang,'ทำเครื่องหมายว่าอ่านแล้ว','Mark as read')}</button><button data-print>${t(lang,'พิมพ์บทนี้','Print this note')}</button><a class="quiz-jump" href="#quiz">${quizHeading(lang)} ↓</a></div><article class="prose">${html}</article>${renderQuiz(note.week,lang)}<nav class="pagination" aria-label="${t(lang,'บทก่อนหน้าและถัดไป','Previous and next notes')}">${prev?`<a href="${prev.slug}.html"><small>← ${t(lang,'บทก่อนหน้า','Previous')}</small>${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><small>${t(lang,'บทถัดไป','Next')} →</small>${esc(next.title)}</a>`:'<span></span>'}</nav></main><aside class="toc-sidebar">${toc}</aside></div>`;
+  const body = `<div class="reader-layout"><aside class="reader-sidebar">${sidebar}</aside><main id="main" class="reader"><div class="note-meta">${note.week===13?'DATA VISUALIZATION':`WEEK ${String(note.week).padStart(2,'0')}`} <span>${esc(note.date)}</span></div><h1>${esc(note.title)}</h1><div class="reader-actions"><button data-read-week="${note.week}" aria-pressed="false">${t(lang,'ทำเครื่องหมายว่าอ่านแล้ว','Mark as read')}</button><button data-print>${t(lang,'พิมพ์บทนี้','Print this note')}</button><a class="quiz-jump" href="#quiz">${quizHeading(lang)} ↓</a></div><article class="prose">${renderLessonGuide(guide,lang)}${html}</article>${renderQuiz(note.week,lang)}<nav class="pagination" aria-label="${t(lang,'บทก่อนหน้าและถัดไป','Previous and next notes')}">${prev?`<a href="${prev.slug}.html"><small>← ${t(lang,'บทก่อนหน้า','Previous')}</small>${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="${next.slug}.html"><small>${t(lang,'บทถัดไป','Next')} →</small>${esc(next.title)}</a>`:'<span></span>'}</nav></main><aside class="toc-sidebar">${toc}</aside></div>`;
   await writeFile(`${out}/notes/${note.slug}.html`,shell({lang,title:note.title,base:'../',toggle:`${find(note.week,lang==='th'?'en':'th').slug}.html`,body,page:'note'}));
-  search.push({title:note.title,week:note.week,lang:note.lang,url:href(note),body:note.plain});
+  search.push({title:note.title,week:note.week,lang:note.lang,url:href(note),body:[guide.goal,guide.overview,guide.example,...guide.steps,guide.takeaway,note.plain].join(' ')});
 }
 
 const outlineTopics = {

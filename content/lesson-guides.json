@@ -1,0 +1,182 @@
+{
+  "th": {
+    "6": {
+      "goal": "แยกโจทย์ Classification กับ Clustering จากข้อมูลที่มี",
+      "overview": "เริ่มจากถามว่าเรามีคำตอบตัวอย่างอยู่แล้วหรือยัง ถ้ามี label และอยากทำนายประเภทของข้อมูลใหม่ เราใช้ classification ถ้ายังไม่มี label แต่อยากสำรวจว่าข้อมูลคล้ายกันเป็นกลุ่มอย่างไร เราใช้ clustering",
+      "example": "ดอกไม้ชุดเดียวกัน สองคำถาม",
+      "steps": [
+        "วัดความยาวและความกว้างของกลีบให้เป็น features ถ้ามีชื่อชนิดกำกับแต่ละตัวอย่าง ชื่อชนิดคือ label",
+        "ถ้าต้องทายชนิดของดอกใหม่ด้วย k-NN ให้วัดระยะจากดอกใหม่นี้ไปยังตัวอย่างที่มี label แล้วให้เพื่อนบ้านใกล้ที่สุดโหวต",
+        "ถ้าไม่มีชื่อชนิดและต้องการจัดกลุ่ม ใช้แนวคิด K-means ที่อาจารย์ทวน โดย centroid เป็นตัวแทนตำแหน่งของกลุ่ม ผลที่ได้คือกลุ่ม ไม่ใช่ชื่อชนิดที่ยืนยันแล้ว"
+      ],
+      "takeaway": "k ใน k-NN คือจำนวนเพื่อนบ้าน ส่วน K ใน K-means คือจำนวนกลุ่ม"
+    },
+    "7": {
+      "goal": "อ่าน Confusion Matrix แล้วเลือก metric ให้ตรงกับข้อผิดพลาดที่สนใจ",
+      "overview": "ตั้ง positive class ก่อน แล้วแยกตัวอย่างตามค่าจริงและค่าที่ทาย Precision เริ่มจากสิ่งที่ทายว่าบวก ส่วน Recall เริ่มจากสิ่งที่เป็นบวกจริง ตัวหารต่างกันเพราะถามคนละคำถาม",
+      "example": "วัดผลตัวกรองอีเมลขยะ",
+      "steps": [
+        "ให้ spam เป็น positive มีอีเมลขยะจริง 20 ฉบับ ระบบจับได้ 15 ฉบับ และเตือนผิดกับอีเมลปกติอีก 10 ฉบับ จึงได้ TP = 15, FN = 5 และ FP = 10",
+        "Precision = 15/(15+10) = 60% จึงแปลว่าในอีเมลที่ถูกเตือนทั้งหมด 60% เป็น spam จริง",
+        "Recall = 15/(15+5) = 75% จึงแปลว่าระบบจับได้ 75% ของ spam ที่มี แม้ Precision ต่ำกว่าเพราะมีอีเมลปกติถูกเตือนผิด"
+      ],
+      "takeaway": "ถ้ากลัวพลาด spam ให้ดู Recall ถ้ากลัวอีเมลปกติถูกเตือนผิด ให้ดู Precision และจำนวน FP"
+    },
+    "8": {
+      "goal": "อธิบายการทำงานของ Agent และใช้ PEAS กำหนดโจทย์",
+      "overview": "Agent รับข้อมูลจาก environment ผ่าน sensors แล้วเลือกการกระทำผ่าน actuators คำว่า rational หมายถึงเลือกสิ่งที่คาดว่าจะทำผลงานได้ดีที่สุดตามข้อมูลที่มีและเกณฑ์ที่กำหนด",
+      "example": "ออกแบบหุ่นยนต์ดูดฝุ่นให้มีเป้าหมายชัด",
+      "steps": [
+        "P คือเกณฑ์ผลงาน เช่น ความสะอาด เวลา และการหลบชน ส่วน E คือห้อง พื้น และสิ่งกีดขวาง",
+        "A คือสิ่งที่ใช้ลงมือทำ เช่น ล้อและมอเตอร์ดูดฝุ่น ส่วน S คือสิ่งที่ใช้รับข้อมูล เช่น เซนเซอร์ชนหรือเซนเซอร์วัดระยะ",
+        "ถ้าเซนเซอร์เห็นได้แค่บริเวณใกล้ตัว หุ่นยนต์รับรู้ห้องได้ไม่ครบ จึงอาจต้องเก็บ internal state ว่าทำความสะอาดจุดไหนไปแล้ว"
+      ],
+      "takeaway": "เซนเซอร์รับข้อมูล ส่วน actuator เปลี่ยนสิ่งที่เกิดขึ้นใน environment"
+    },
+    "9": {
+      "goal": "แทนปัญหาเป็น state และแยกเกณฑ์เลือกโหนดของ BFS, DFS, Greedy และ A*",
+      "overview": "ก่อนหาเส้นทาง ให้ระบุสถานะเริ่มต้น การกระทำที่ทำได้ สถานะหลังการกระทำ วิธีตรวจ goal และต้นทุน การเลือกโหนดถัดไปขึ้นกับว่าอัลกอริทึมมองความลึกหรือใช้ค่าประมาณต้นทุน",
+      "example": "เลือกจุดที่จะสำรวจต่อในเขาวงกต",
+      "steps": [
+        "สมมติจุด A ใช้ต้นทุนมาแล้ว g = 2 และเหลืออีกประมาณ h = 4 ส่วน B ใช้มาแล้ว g = 7 และเหลือ h = 1",
+        "Greedy ดูเฉพาะ h จึงเลือก B เพราะ 1 < 4 ส่วน A* ดู g+h จึงเลือก A เพราะ 6 < 8",
+        "ถ้าใช้ BFS จะเลือกโหนดตื้นก่อนด้วย queue ส่วน DFS เลือกโหนดลึกก่อนด้วย stack การจะรับประกันเส้นทางต้นทุนต่ำสุดต้องดูเงื่อนไขของอัลกอริทึมด้วย"
+      ],
+      "takeaway": "h น้อยคือดูเหมือนใกล้เป้าหมาย ส่วน g+h น้อยคือดูคุ้มกว่าเมื่อรวมต้นทุนที่จ่ายมาแล้ว"
+    },
+    "10": {
+      "goal": "ระบุ features และ label แล้วแบ่งข้อมูลให้เหมาะกับการฝึกและประเมิน",
+      "overview": "ใน supervised learning โมเดลเห็น input คู่กับคำตอบตอนฝึก ชนิดของคำตอบกำหนดประเภทโจทย์ ถ้าคำตอบเป็นหมวดคือ classification ถ้าเป็นปริมาณคือ regression",
+      "example": "ออกแบบการทำนายราคาบ้าน",
+      "steps": [
+        "กำหนดพื้นที่และจำนวนห้องเป็น features กำหนดราคาขายเป็น label เพราะเป็นค่าที่ต้องการทำนาย",
+        "ถ้าจำนวนห้องบางแถวว่าง ให้ตรวจความหมายของค่าว่างก่อน เพราะข้อมูลที่ไม่ได้บันทึกไม่เท่ากับบ้านมีศูนย์ห้อง",
+        "ฝึกโมเดลบน training set ใช้ validation เปรียบเทียบโมเดลหรือเลือกค่า k แล้วใช้ test set ที่กันไว้ประเมินหลังเลือกเสร็จ"
+      ],
+      "takeaway": "หน้าที่ของชุดข้อมูลจำได้เป็นลำดับ ฝึก → เลือก → วัดผล"
+    },
+    "11": {
+      "goal": "เดินตามลำดับการฝึก Neural Network และคำนวณการปรับ weight หนึ่งครั้ง",
+      "overview": "แต่ละชั้นรับค่า input มาคำนวณผลรวมถ่วงน้ำหนักและผ่าน activation เมื่อมี prediction จึงคำนวณ loss จาก target แล้วจึงย้อนหา gradient เพื่อใช้เปลี่ยนพารามิเตอร์",
+      "example": "ตามดู weight หนึ่งตัวระหว่างการฝึก",
+      "steps": [
+        "Forward pass ให้ค่าทำนาย จากนั้น loss วัดว่าค่าทำนายต่างจากคำตอบแค่ไหน",
+        "สมมติ backpropagation ให้ gradient ของ weight ตัวหนึ่งเท่ากับ +0.5 และ weight เดิมเท่ากับ 1.2",
+        "ใช้ learning rate 0.2 จะได้ weight ใหม่ = 1.2 − 0.2×0.5 = 1.1 จากนั้นใช้ค่าที่ปรับแล้วในรอบต่อไป"
+      ],
+      "takeaway": "Backpropagation มีหน้าที่คำนวณ gradient ส่วน gradient descent มีหน้าที่ใช้ gradient ปรับ weight"
+    },
+    "12": {
+      "goal": "แยก AI Trends จากประเด็นจริยธรรม และใช้ ART วิเคราะห์งานหนึ่งชิ้น",
+      "overview": "สไลด์แสดงตัวอย่างที่ประสิทธิภาพสูงขึ้น ต้นทุนลดลง และช่องว่างระหว่างโมเดลชั้นนำแคบลง เมื่อนำ AI ไปใช้จริงต้องพิจารณาผลกระทบต่อคนด้วย ทั้งความเป็นธรรม ความเป็นส่วนตัว และความรับผิดชอบ",
+      "example": "ตรวจระบบคัดกรองใบสมัครที่คะแนนรวมดูดี",
+      "steps": [
+        "แยกผลและข้อผิดพลาดตามกลุ่มที่เกี่ยวข้อง เพราะคะแนนรวมอาจซ่อนกลุ่มที่ถูกปฏิเสธผิดบ่อย",
+        "Accountability ช่วยระบุว่าจะอธิบายเหตุผลและให้ผู้สมัครทักท้วงได้อย่างไร ส่วน Responsibility ระบุว่าใครดูแลและแก้ไขข้อผิดพลาด",
+        "Transparency ช่วยกำหนดว่าจะเปิดเผยข้อมูล กระบวนการ และข้อจำกัดอะไร ส่วน Privacy ให้ตรวจว่าเก็บข้อมูลไปเพื่ออะไรและใครมีสิทธิ์เข้าถึง"
+      ],
+      "takeaway": "ดูผลของระบบต่อคนแต่ละกลุ่มและระบุคนที่มีหน้าที่รับมือเมื่อระบบผิดพลาด"
+    },
+    "13": {
+      "goal": "เลือกกราฟจากคำถาม ชนิดข้อมูล และสิ่งที่ต้องอ่านบนแกน",
+      "overview": "เริ่มจากสิ่งที่อยากให้คนดูเห็น หมวดหมู่ใช้เปรียบเทียบคนละแบบกับการกระจายตัวเลข ส่วนความสัมพันธ์ต้องมีค่าตัวเลขสองตัวต่อจุด กราฟที่เลือกจึงขึ้นกับคำถาม แม้ใช้ชุดข้อมูลเดียวกัน",
+      "example": "ข้อมูลนักศึกษาชุดเดียวกัน เลือกกราฟสามแบบ",
+      "steps": [
+        "ถามว่าคนอยู่สาขาไหนมากที่สุด ใช้ bar chart เพราะแต่ละแท่งคือหมวดสาขา",
+        "ถามว่าอายุกระจายอย่างไร ใช้ histogram เพราะแต่ละแท่งแทนช่วงอายุ เช่น 18–19 และ 20–21 ปี",
+        "ถามว่าชั่วโมงอ่านหนังสือสัมพันธ์กับคะแนนไหม ใช้ scatter plot หนึ่งจุดแทนชั่วโมงและคะแนนของนักศึกษาหนึ่งคน"
+      ],
+      "takeaway": "อ่านชื่อกราฟ แกน หน่วย และสเกลก่อนตีความ จุดที่เรียงเป็นแนวแสดงความสัมพันธ์ แต่ตัวกราฟอย่างเดียวไม่ยืนยันเหตุและผล"
+    }
+  },
+  "en": {
+    "6": {
+      "goal": "Distinguish classification from clustering by looking at the available data.",
+      "overview": "Start by asking whether the examples already have answers. Use classification to predict a known category from labeled examples. Use clustering to explore groups of similar examples when training labels are absent.",
+      "example": "One flower dataset, two questions",
+      "steps": [
+        "Use petal length and width as features. If each example has a species name, that name is its label.",
+        "To classify a new flower with k-NN, measure its distance to labeled examples and let the nearest neighbors vote.",
+        "If species names are absent and the goal is grouping, use the K-means idea revisited in class. A centroid represents a group’s location. The output is a grouping, not a verified species name."
+      ],
+      "takeaway": "In k-NN, k counts neighbors. In K-means, K counts clusters."
+    },
+    "7": {
+      "goal": "Read a confusion matrix and choose a metric for the error you care about.",
+      "overview": "Define the positive class first, then separate cases by actual and predicted labels. Precision starts with predicted positives. Recall starts with actual positives. Their denominators differ because they answer different questions.",
+      "example": "Evaluate a spam filter",
+      "steps": [
+        "Take spam as positive. Of 20 spam emails, the system catches 15 and incorrectly flags 10 normal emails. Thus TP = 15, FN = 5, and FP = 10.",
+        "Precision = 15/(15+10) = 60%, so 60% of flagged emails really are spam.",
+        "Recall = 15/(15+5) = 75%, so the system catches 75% of all spam. Precision is lower because some normal emails are flagged."
+      ],
+      "takeaway": "If missing spam is the main concern, look at recall. If flagging normal mail is the main concern, look at precision and the number of false positives."
+    },
+    "8": {
+      "goal": "Explain how an agent works and use PEAS to define its task.",
+      "overview": "An agent senses its environment and acts through actuators. A rational choice is expected to perform best under the available information and the specified performance measure.",
+      "example": "Define a robot vacuum’s task",
+      "steps": [
+        "P is the performance measure, such as cleanliness, time, and avoiding collisions. E is the room, floor, and obstacles.",
+        "A covers actuators such as wheels and the suction motor. S covers sensors such as bump or distance sensors.",
+        "If sensors only see nearby areas, the room is partially observable. The robot may keep an internal state of what it has already cleaned."
+      ],
+      "takeaway": "Sensors receive information. Actuators change what happens in the environment."
+    },
+    "9": {
+      "goal": "Represent a problem as states and distinguish how BFS, DFS, Greedy, and A* choose nodes.",
+      "overview": "Before searching, specify the start state, actions, resulting states, goal test, and costs. Which node comes next depends on whether the algorithm uses depth or a cost estimate.",
+      "example": "Choose the next point to explore in a maze",
+      "steps": [
+        "Suppose A has cost so far g = 2 and estimated remaining cost h = 4. B has g = 7 and h = 1.",
+        "Greedy uses h alone, so it chooses B because 1 < 4. A* uses g+h and chooses A because 6 < 8.",
+        "BFS uses a queue to explore shallow nodes first. DFS uses a stack to go deeper first. A minimum-cost guarantee depends on the algorithm’s assumptions."
+      ],
+      "takeaway": "A smaller h suggests the goal is closer. A smaller g+h accounts for both the cost so far and the estimate remaining."
+    },
+    "10": {
+      "goal": "Identify features and labels, then split data for training and evaluation.",
+      "overview": "In supervised learning, the model sees inputs paired with answers during training. The kind of answer determines the task. Categories give classification; numerical quantities give regression.",
+      "example": "Set up a house-price prediction task",
+      "steps": [
+        "Use floor area and room count as features. The selling price is the label because it is the value to predict.",
+        "If room count is missing, examine what the missing value means. An unrecorded count is not a house with zero rooms.",
+        "Fit models on the training set, compare models or choose k on validation, and use the held-out test set after selection."
+      ],
+      "takeaway": "Remember the roles in order: fit → select → evaluate."
+    },
+    "11": {
+      "goal": "Follow the neural network training loop and calculate one weight update.",
+      "overview": "Each layer combines its inputs using weights and applies an activation. Once the network predicts, compute the loss against the target and work backward to find gradients for the parameter updates.",
+      "example": "Follow one weight through training",
+      "steps": [
+        "The forward pass produces a prediction. The loss measures its discrepancy from the target.",
+        "Suppose backpropagation gives a gradient of +0.5 for a weight that currently equals 1.2.",
+        "At a learning rate of 0.2, the new weight is 1.2 − 0.2×0.5 = 1.1. The next round uses the updated value."
+      ],
+      "takeaway": "Backpropagation computes the gradient. Gradient descent uses it to update the weight."
+    },
+    "12": {
+      "goal": "Distinguish AI trends from ethical questions and apply ART to one use case.",
+      "overview": "The slides show examples of improving performance, falling costs, and narrowing gaps between leading models. Using AI also raises questions about its effects on people, including fairness, privacy, and responsibility.",
+      "example": "Inspect an applicant screening system with good overall scores",
+      "steps": [
+        "Inspect outcomes and errors across relevant groups. A good overall score can hide a group that is often rejected incorrectly.",
+        "Accountability asks how decisions are justified and contested. Responsibility assigns someone to oversee the system and fix mistakes.",
+        "Transparency considers which data, processes, and limitations to disclose. Privacy asks why information is collected and who may access it."
+      ],
+      "takeaway": "Check who is affected, how errors differ across groups, and who responds when the system is wrong."
+    },
+    "13": {
+      "goal": "Choose a chart by the question, the type of data, and what the axes should show.",
+      "overview": "Start with the comparison you want readers to make. Categories call for a different view from a numerical distribution. A relationship needs two measurements per point. The chart depends on the question even for the same dataset.",
+      "example": "Choose three views of the same student dataset",
+      "steps": [
+        "To compare enrollment across programs, use a bar chart. Each bar is a program.",
+        "To see the distribution of ages, use a histogram. Bars represent numeric intervals such as 18–19 and 20–21 years.",
+        "To examine the relationship between study hours and scores, use a scatter plot. One dot represents both measurements for one student."
+      ],
+      "takeaway": "Read the title, axes, units, and scales before interpreting. A pattern can show an association; the chart alone does not establish cause and effect."
+    }
+  }
+}
